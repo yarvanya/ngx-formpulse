@@ -1,0 +1,114 @@
+<header class="validator-header">
+  <span class="validator-icon" aria-hidden="true"><mat-icon>account_balance</mat-icon></span>
+  <div>
+    <h1>fpIban</h1>
+    <p class="page-lead">IBANs of the 97 countries of the official IBAN Registry, pasted however the banking app shows them.</p>
+    <mat-chip-set aria-label="Highlights">
+      <mat-chip disableRipple>Reactive Forms</mat-chip>
+      <mat-chip disableRipple>Signal Forms</mat-chip>
+      <mat-chip disableRipple>7 languages</mat-chip>
+      <mat-chip disableRipple>National check digits</mat-chip>
+      <mat-chip disableRipple>Reason of failure</mat-chip>
+    </mat-chip-set>
+  </div>
+</header>
+
+<mat-tab-group mat-stretch-tabs="false" mat-align-tabs="start" animationDuration="150ms" class="validator-tabs">
+  <mat-tab label="Description">
+    <div class="tab-body">
+      <mat-card appearance="outlined" class="content-card">
+        <mat-card-content>
+          <h2>What it does</h2>
+          <ul class="feature-list">
+            <li>Checks the country code, the country's IBAN length and structure, and the mod 97 check digits.</li>
+            <li>For 17 countries (Belgium, Spain, France, Poland, Norway and others) it also checks the national check digits.</li>
+            <li>Accepts the print notation <code>UA21 3223 1300 …</code> and lower case; <code>strict: true</code> accepts only the electronic notation.</li>
+            <li>Limits the value to one country, a list of countries, or the SEPA zone with <code>sepa: true</code>.</li>
+            <li>Tells what is wrong: the error has a <code>reason</code> and a message that says what to fix.</li>
+            <li>Empty values are valid; a value of spaces only is invalid. The control value is never modified.</li>
+          </ul>
+        </mat-card-content>
+      </mat-card>
+
+      <div class="card-grid">
+        <fp-code-example title="Reactive Forms" [code]="importReactive" />
+        <fp-code-example title="Signal Forms" [code]="importSignals" />
+      </div>
+
+      <mat-card appearance="outlined" class="content-card">
+        <mat-card-content>
+          <h2>Error object</h2>
+          <p>Every failure reports a typed error with its reason and a ready, localized message.</p>
+          <fp-code-example title="Error" [code]="errorExample" />
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card appearance="filled" class="standards-note">
+        <aside aria-label="IBAN discrimination note">
+          <mat-card-content>
+            <h2>IBAN discrimination</h2>
+            <p>{{ discriminationNote }}</p>
+          </mat-card-content>
+        </aside>
+      </mat-card>
+
+      <fp-source-note sourceName="ibantools" sourceUrl="https://github.com/Simplify/ibantools" license="MIT; reference: SWIFT IBAN Registry (ISO 13616)" />
+    </div>
+  </mat-tab>
+
+  <mat-tab label="API">
+    <div class="tab-body">
+      <fp-iban-api />
+    </div>
+  </mat-tab>
+
+  <mat-tab label="Examples">
+    <div class="tab-body">
+      <mat-card appearance="outlined" class="content-card">
+        <mat-card-content>
+          <h2>Options</h2>
+          <div class="options-panel">
+            <mat-form-field appearance="outline" subscriptSizing="dynamic">
+              <mat-label>Countries (none = any)</mat-label>
+              <mat-select multiple [value]="countries()" (valueChange)="countries.set($event)">
+                @for (countryOption of countryOptions; track countryOption.value) {
+                  <mat-option [value]="countryOption.value">{{ countryOption.name }}</mat-option>
+                }
+              </mat-select>
+            </mat-form-field>
+            <fp-locale-switcher [(locale)]="locale" />
+            <mat-slide-toggle [checked]="isSepa()" (change)="isSepa.set($event.checked)">SEPA countries only</mat-slide-toggle>
+            <mat-slide-toggle [checked]="isStrict()" (change)="isStrict.set($event.checked)">Strict matching</mat-slide-toggle>
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+      <div class="card-grid">
+        <mat-card appearance="outlined" class="example-card">
+          <mat-card-header>
+            <mat-card-title>Reactive Forms</mat-card-title>
+            <mat-card-subtitle>FormControl + fpIban</mat-card-subtitle>
+          </mat-card-header>
+          <mat-card-content>
+            <fp-reactive-live-field label="IBAN (Reactive Forms)" [control]="reactiveControl" />
+            <fp-code-example title="Reactive Forms" [code]="reactiveCode()" />
+          </mat-card-content>
+        </mat-card>
+        <mat-card appearance="outlined" class="example-card">
+          <mat-card-header>
+            <mat-card-title>Signal Forms</mat-card-title>
+            <mat-card-subtitle>form() + fpIban</mat-card-subtitle>
+          </mat-card-header>
+          <mat-card-content>
+            <fp-signal-live-field label="IBAN (Signal Forms)" [field]="signalForm.iban" />
+            <fp-code-example title="Signal Forms" [code]="signalCode()" />
+          </mat-card-content>
+        </mat-card>
+      </div>
+
+      <h2>Test cases</h2>
+      <p>Every unit-test case. Apply one to fill both fields and set its options.</p>
+      <fp-cases-table [rows]="caseRows" (applied)="applyCase($event)" />
+    </div>
+  </mat-tab>
+</mat-tab-group>

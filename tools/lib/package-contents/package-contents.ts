@@ -3,7 +3,8 @@ export const REQUIRED_PACKAGE_FILES: readonly string[] = [
   'README.md',
   'LICENSE',
   'NOTICE',
-  'third-party-licenses/google-libaddressinput-LICENSE.txt'
+  'third-party-licenses/google-libaddressinput-LICENSE.txt',
+  'third-party-licenses/ibantools-LICENSE.txt'
 ];
 
 export function listMissingPackageFiles(existing_files: ReadonlySet<string>, required_files: readonly string[] = REQUIRED_PACKAGE_FILES): string[] {

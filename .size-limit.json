@@ -52,5 +52,16 @@
     ],
     "gzip": true,
     "limit": "2.5 KB"
+  },
+  {
+    "name": "core + fpIban (validator and data for 97 countries)",
+    "path": "dist/ngx-formpulse/fesm2022/ngx-formpulse.mjs",
+    "import": "{provideFormPulse, fpIban}",
+    "ignore": [
+      "@angular/core",
+      "@angular/forms"
+    ],
+    "gzip": true,
+    "limit": "5 KB"
   }
 ]

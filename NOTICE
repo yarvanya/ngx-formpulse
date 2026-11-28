@@ -20,3 +20,20 @@ Modifications: patterns are anchored; examples that do not match their own
 country pattern are removed; a needless escape before the end of a character
 class (\-]) is written as -]; regions outside ISO 3166-1 (AC, TA, XK) are skipped.
 License text: third-party-licenses/google-libaddressinput-LICENSE.txt
+
+-------------------------------------------------------------------------------
+ibantools
+https://github.com/Simplify/ibantools
+Copyright (c) Saša Jovanić
+Dual licensed under MIT or MPL-2.0; used under the MIT License
+
+Source file: src/ibantools.ts
+Commit: d42c8af6f6dd8ee29033bc98cc41baf8323b0744 (retrieved 2026-11-28)
+Used for: IBAN lengths, BBAN structures, SEPA membership and national
+check-digit algorithms of fpIban
+(projects/ngx-formpulse/lib/validators/iban/iban.data.ts and
+projects/ngx-formpulse/lib/validators/iban/iban-national-checks.ts).
+Modifications: only countries of the official IBAN Registry are kept; every
+BBAN pattern is anchored; the national check-digit algorithms are rewritten in
+TypeScript with the same results.
+License text: third-party-licenses/ibantools-LICENSE.txt

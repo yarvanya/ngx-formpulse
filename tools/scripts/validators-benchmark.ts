@@ -2,6 +2,7 @@ import {isEmptyValue} from '../../projects/ngx-formpulse/lib/core/empty-value';
 import {resolveMessage} from '../../projects/ngx-formpulse/lib/core/message-resolver';
 import {FpCountry} from '../../projects/ngx-formpulse/lib/enums/fp-country';
 import {checkEmail} from '../../projects/ngx-formpulse/lib/validators/email/email';
+import {checkIban} from '../../projects/ngx-formpulse/lib/validators/iban/iban';
 import {checkPostCode} from '../../projects/ngx-formpulse/lib/validators/post-code/post-code';
 import {checkRequired} from '../../projects/ngx-formpulse/lib/validators/required/required';
 import {type BenchmarkCase, runBenchmarks} from '../lib/benchmark/benchmark-runner';
@@ -41,6 +42,14 @@ const BENCHMARK_CASES: readonly BenchmarkCase[] = [
   {
     name: 'fpRequired (missing with message)',
     run: () => checkRequired('   ', {})
+  },
+  {
+    name: 'fpIban (French, valid with national check)',
+    run: () => checkIban('FR14 2004 1010 0505 0001 3M02 606', null, {})
+  },
+  {
+    name: 'fpIban (typo with message)',
+    run: () => checkIban('UA213223130000026007233566002', null, {})
   },
   {
     name: 'isEmptyValue',

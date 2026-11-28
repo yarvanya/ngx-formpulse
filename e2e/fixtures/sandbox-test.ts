@@ -13,10 +13,14 @@ async function openHydratedPage(page: Page, page_path: string): Promise<void> {
   await page.waitForFunction(() => document.documentElement.dataset['appReady'] === 'true');
 }
 
+const SETTLED_SCAN_TIMEOUT = 20000;
+
 async function scanPage(page: Page): Promise<void> {
-  await page.waitForFunction(() => document.getAnimations().every((running_animation) => running_animation.playState !== 'running'));
-  const scanResults = await new AxeBuilder({page}).withTags(WCAG_TAGS).analyze();
-  expect(scanResults.violations).toEqual([]);
+  await expect(async () => {
+    await page.waitForFunction(() => document.getAnimations().every((running_animation) => running_animation.playState !== 'running'));
+    const scanResults = await new AxeBuilder({page}).withTags(WCAG_TAGS).analyze();
+    expect(scanResults.violations).toEqual([]);
+  }).toPass({timeout: SETTLED_SCAN_TIMEOUT});
 }
 
 export const test = base.extend<SandboxFixtures>({

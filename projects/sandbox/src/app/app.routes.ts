@@ -17,6 +17,11 @@ export const routes: Routes = [
     loadComponent: async () => (await import('./validators/email/email-page')).EmailPage
   },
   {
+    path: 'validators/iban',
+    title: 'fpIban | FormPulse',
+    loadComponent: async () => (await import('./validators/iban/iban-page')).IbanPage
+  },
+  {
     path: 'validators/post-code',
     title: 'fpPostCode | FormPulse',
     loadComponent: async () => (await import('./validators/post-code/post-code-page')).PostCodePage
