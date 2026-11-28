@@ -55,6 +55,37 @@ form(model, (path) => {
 - Empty values are valid; a value of spaces only is invalid. Surrounding spaces are ignored unless `strict: true`.
 - Checks the format, not that the mailbox exists.
 
+### fpIban
+
+Validates an IBAN of the 97 countries of the official IBAN Registry: length, structure, mod 97 and, for 17 countries, national check digits. The error tells the reason.
+
+```ts
+import {FormControl} from '@angular/forms';
+import {FpCountry, fpIban} from 'ngx-formpulse';
+
+new FormControl('', [fpIban()]);
+new FormControl('', [fpIban(FpCountry.UA)]);
+new FormControl('', [fpIban([FpCountry.PL, FpCountry.DE], {strict: true})]);
+new FormControl('', [fpIban({sepa: true})]);
+```
+
+Signal Forms:
+
+```ts
+import {form} from '@angular/forms/signals';
+import {fpIban} from 'ngx-formpulse/signals';
+
+form(model, (path) => {
+  fpIban(path.iban, () => model().payoutCountries);
+});
+```
+
+- Error `errors.fpIban`: `{reason, country, length, message}`; `reason` is `characters`, `country`, `countryNotAllowed`, `length`, `structure` or `checksum`.
+- Accepts the print notation (`UA21 3223 1300 …`, non-breaking spaces, lower case); `strict: true` accepts only the electronic notation. Hyphens are always invalid.
+- `countries`: one `FpCountry`, a list, or `null` for any registry country; `sepa: true` limits to the SEPA zone. In the EU, euro payees must accept IBANs of every SEPA country (SEPA Regulation 260/2012, Art. 9).
+- Empty values are valid; a value of spaces only is invalid. Checks the format, not that the account exists.
+- Data: [ibantools](https://github.com/Simplify/ibantools) (MIT), see `NOTICE`.
+
 ### fpPostCode
 
 Validates a postal code against the format of one country, or of any supported country.

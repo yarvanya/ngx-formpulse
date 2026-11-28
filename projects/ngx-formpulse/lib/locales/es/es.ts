@@ -16,6 +16,15 @@ import {FpLocale, type FpLocalePack} from 'ngx-formpulse';
 export const fpLocaleEs = {
   locale: FpLocale.Es,
   messages: {
+    fpIban: ({reason, length}) => (reason === 'length'
+      ? `Este IBAN debe tener ${String(length)} caracteres.`
+      : {
+          characters: 'Un IBAN solo contiene letras y números.',
+          checksum: 'Este IBAN no es válido. Comprueba que cada carácter esté bien escrito.',
+          country: 'Comprueba el código de país al inicio del IBAN.',
+          countryNotAllowed: 'No se aceptan IBAN de este país.',
+          structure: 'Algunos caracteres de este IBAN no están en su sitio.'
+        }[reason]),
     fpPostCode: ({examples: [example]}) => (example === undefined
       ? 'Introduce un código postal válido.'
       : `Introduce un código postal válido, por ejemplo ${example}.`),
