@@ -28,4 +28,16 @@ describe('fpLocaleFr', () => {
   it('translates fpRequired', () => {
     expect(fpLocaleFr.messages.fpRequired).toBe('Ce champ est obligatoire.');
   });
+
+  it('translates fpIban for a wrong length', () => {
+    expect(fpLocaleFr.messages.fpIban({reason: 'length', country: null, length: 22})).toBe('Cet IBAN doit comporter 22 caractères.');
+  });
+
+  it('translates fpIban for every other reason', () => {
+    expect(fpLocaleFr.messages.fpIban({reason: 'characters', country: null, length: null})).toBe('Un IBAN ne contient que des lettres et des chiffres.');
+    expect(fpLocaleFr.messages.fpIban({reason: 'checksum', country: null, length: null})).toBe('Cet IBAN n’est pas valide. Vérifiez que chaque caractère est correctement saisi.');
+    expect(fpLocaleFr.messages.fpIban({reason: 'country', country: null, length: null})).toBe('Vérifiez le code pays au début de l’IBAN.');
+    expect(fpLocaleFr.messages.fpIban({reason: 'countryNotAllowed', country: null, length: null})).toBe('Les IBAN de ce pays ne sont pas acceptés.');
+    expect(fpLocaleFr.messages.fpIban({reason: 'structure', country: null, length: null})).toBe('Certains caractères de cet IBAN ne sont pas à leur place.');
+  });
 });
