@@ -7,6 +7,11 @@ All notable changes to `ngx-formpulse` are documented here. The project follows
 
 ### Added
 
+- FP-5: `fpMobilePhone` validator for Reactive Forms and Signal Forms: mobile-number rules of 242 countries from
+  Google libphonenumber as per-country exports in `ngx-formpulse/mobile-phones` (only imported countries are bundled),
+  formatting options (calling code, +/00 prefix, separators, parentheses, national prefix), `reason` of failure with
+  an example written the allowed way, messages in
+  7 locales, and a sandbox page.
 - FP-4: `fpIban` validator for Reactive Forms and Signal Forms: 97 IBAN Registry countries from ibantools (MIT),
   length, BBAN structure, mod 97 and national check digits for 17 countries, print notation, country / list / SEPA
   restriction, `reason` of failure with its own message in 7 locales, and a sandbox page.

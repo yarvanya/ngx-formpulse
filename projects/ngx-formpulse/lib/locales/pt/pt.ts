@@ -25,6 +25,21 @@ export const fpLocalePt = {
           countryNotAllowed: 'Não são aceites IBAN deste país.',
           structure: 'Alguns caracteres deste IBAN não estão no lugar certo.'
         }[reason]),
+    fpMobilePhone: ({reason, example}) => {
+      const exampleText = example === null ? '' : `, por exemplo ${example}`;
+      const formatText = `Introduza o número no formato permitido${exampleText}.`;
+      return {
+        callingCode: formatText,
+        characters: 'Um número de telefone contém apenas algarismos, espaços, hífenes, pontos, parênteses e um + inicial.',
+        country: 'Não são aceites telemóveis deste país.',
+        internationalPrefix: formatText,
+        length: `Este número tem uma quantidade de algarismos errada${exampleText}.`,
+        nationalPrefix: formatText,
+        notMobile: 'Este não é um número de telemóvel.',
+        parentheses: `Introduza o número sem parênteses${exampleText}.`,
+        separator: `Este número contém um separador não permitido${exampleText}.`
+      }[reason];
+    },
     fpPostCode: ({examples: [example]}) => (example === undefined
       ? 'Insira um código postal válido.'
       : `Insira um código postal válido, por exemplo ${example}.`),

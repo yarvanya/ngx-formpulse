@@ -63,5 +63,33 @@
     ],
     "gzip": true,
     "limit": "5 KB"
+  },
+  {
+    "name": "core + fpMobilePhone + one country (UA)",
+    "path": [
+      "dist/ngx-formpulse/fesm2022/ngx-formpulse.mjs",
+      "dist/ngx-formpulse/fesm2022/ngx-formpulse-mobile-phones.mjs"
+    ],
+    "import": {
+      "dist/ngx-formpulse/fesm2022/ngx-formpulse.mjs": "{provideFormPulse, fpMobilePhone}",
+      "dist/ngx-formpulse/fesm2022/ngx-formpulse-mobile-phones.mjs": "{fpMobilePhoneUa}"
+    },
+    "ignore": [
+      "@angular/core",
+      "@angular/forms",
+      "ngx-formpulse"
+    ],
+    "gzip": true,
+    "limit": "4 KB"
+  },
+  {
+    "name": "mobile-phone rules of every country (fpMobilePhoneAll)",
+    "path": "dist/ngx-formpulse/fesm2022/ngx-formpulse-mobile-phones.mjs",
+    "import": "{fpMobilePhoneAll}",
+    "ignore": [
+      "ngx-formpulse"
+    ],
+    "gzip": true,
+    "limit": "12 KB"
   }
 ]

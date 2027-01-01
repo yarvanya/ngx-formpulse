@@ -1,5 +1,6 @@
 import type {FpEmailError} from '../validators/email/email';
 import type {FpIbanError} from '../validators/iban/iban';
+import type {FpMobilePhoneError} from '../validators/mobile-phone/mobile-phone';
 import type {FpPostCodeError} from '../validators/post-code/post-code';
 import type {FpRequiredError} from '../validators/required/required';
 
@@ -19,6 +20,7 @@ import type {FpRequiredError} from '../validators/required/required';
 export interface FpErrorMap {
   readonly fpEmail: FpEmailError;
   readonly fpIban: FpIbanError;
+  readonly fpMobilePhone: FpMobilePhoneError;
   readonly fpPostCode: FpPostCodeError;
   readonly fpRequired: FpRequiredError;
 }
