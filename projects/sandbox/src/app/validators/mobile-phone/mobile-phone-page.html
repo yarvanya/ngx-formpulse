@@ -1,0 +1,136 @@
+<header class="validator-header">
+  <span class="validator-icon" aria-hidden="true"><mat-icon>smartphone</mat-icon></span>
+  <div>
+    <h1>fpMobilePhone</h1>
+    <p class="page-lead">Mobile numbers only, of the countries you serve, written the way you allow.</p>
+    <mat-chip-set aria-label="Highlights">
+      <mat-chip disableRipple>Reactive Forms</mat-chip>
+      <mat-chip disableRipple>Signal Forms</mat-chip>
+      <mat-chip disableRipple>7 languages</mat-chip>
+      <mat-chip disableRipple>Google libphonenumber</mat-chip>
+      <mat-chip disableRipple>Only your countries in the bundle</mat-chip>
+    </mat-chip-set>
+  </div>
+</header>
+
+<mat-tab-group mat-stretch-tabs="false" mat-align-tabs="start" animationDuration="150ms" class="validator-tabs">
+  <mat-tab label="Description">
+    <div class="tab-body">
+      <mat-card appearance="outlined" class="content-card">
+        <mat-card-content>
+          <h2>What it does</h2>
+          <ul class="feature-list">
+            <li>Accepts only mobile numbers of the countries whose rules you pass; landlines are invalid.</li>
+            <li>Rules come from Google libphonenumber, one import per country, so only your countries reach the bundle.</li>
+            <li>You decide how the number may be written: with or without <code>+380</code>, <code>+</code> or <code>00</code>, spaces, hyphens, dots, parentheses and the leading <code>0</code>.</li>
+            <li>In the US, Canada and other North American countries mobile and landline numbers share ranges, so any valid number passes.</li>
+            <li>Tells what is wrong: the error has a <code>reason</code>, the country and an example number.</li>
+            <li>Empty values are valid; a value of spaces only is invalid. The control value is never modified.</li>
+          </ul>
+        </mat-card-content>
+      </mat-card>
+
+      <div class="card-grid">
+        <fp-code-example title="Reactive Forms" [code]="importReactive" />
+        <fp-code-example title="Signal Forms" [code]="importSignals" />
+      </div>
+
+      <mat-card appearance="outlined" class="content-card">
+        <mat-card-content>
+          <h2>Error object</h2>
+          <p>Every failure reports a typed error with its reason, the country, an example and a localized message.</p>
+          <fp-code-example title="Error" [code]="errorExample" />
+        </mat-card-content>
+      </mat-card>
+
+      <fp-source-note sourceName="Google libphonenumber" sourceUrl="https://github.com/google/libphonenumber" license="Apache-2.0" />
+    </div>
+  </mat-tab>
+
+  <mat-tab label="API">
+    <div class="tab-body">
+      <fp-mobile-phone-api />
+    </div>
+  </mat-tab>
+
+  <mat-tab label="Examples">
+    <div class="tab-body">
+      <mat-card appearance="outlined" class="content-card">
+        <mat-card-content>
+          <h2>Options</h2>
+          <div class="options-panel">
+            <mat-form-field appearance="outline" subscriptSizing="dynamic">
+              <mat-label>Countries</mat-label>
+              <mat-select multiple [disabled]="isAllCountries()" [value]="selectedRules()" (valueChange)="selectedRules.set($event)">
+                @for (countryOption of countryOptions; track countryOption.rule.country) {
+                  <mat-option [value]="countryOption.rule">{{ countryOption.name }}</mat-option>
+                }
+              </mat-select>
+            </mat-form-field>
+            <mat-slide-toggle [checked]="isAllCountries()" (change)="isAllCountries.set($event.checked)">All countries (fpMobilePhoneAll)</mat-slide-toggle>
+            <fp-locale-switcher [(locale)]="locale" />
+          </div>
+          <h3 class="options-heading" id="phone-format-heading">How the number may be written</h3>
+          <div class="options-panel" role="group" aria-labelledby="phone-format-heading">
+            <mat-form-field appearance="outline" subscriptSizing="dynamic">
+              <mat-label>Calling code (+380)</mat-label>
+              <mat-select [value]="callingCode()" (valueChange)="callingCode.set($event)">
+                @for (requirementOption of requirementOptions; track requirementOption.value) {
+                  <mat-option [value]="requirementOption.value">{{ requirementOption.label }}</mat-option>
+                }
+              </mat-select>
+            </mat-form-field>
+            <mat-form-field appearance="outline" subscriptSizing="dynamic">
+              <mat-label>National prefix (0 in 050)</mat-label>
+              <mat-select [value]="nationalPrefix()" (valueChange)="nationalPrefix.set($event)">
+                @for (requirementOption of requirementOptions; track requirementOption.value) {
+                  <mat-option [value]="requirementOption.value">{{ requirementOption.label }}</mat-option>
+                }
+              </mat-select>
+            </mat-form-field>
+            <mat-slide-toggle [checked]="isParenthesesAllowed()" (change)="isParenthesesAllowed.set($event.checked)">Parentheses (050)</mat-slide-toggle>
+          </div>
+          <h3 class="options-heading" id="phone-prefix-heading">Calling code starts with</h3>
+          <div class="options-panel" role="group" aria-labelledby="phone-prefix-heading">
+            @for (prefixOption of prefixOptions; track prefixOption.value) {
+              <mat-slide-toggle [checked]="internationalPrefixes().includes(prefixOption.value)" (change)="togglePrefix(prefixOption.value, $event.checked)">{{ prefixOption.label }}</mat-slide-toggle>
+            }
+          </div>
+          <h3 class="options-heading" id="phone-separator-heading">Separators between digits</h3>
+          <div class="options-panel" role="group" aria-labelledby="phone-separator-heading">
+            @for (separatorOption of separatorOptions; track separatorOption.value) {
+              <mat-slide-toggle [checked]="separators().includes(separatorOption.value)" (change)="toggleSeparator(separatorOption.value, $event.checked)">{{ separatorOption.label }}</mat-slide-toggle>
+            }
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+      <div class="card-grid">
+        <mat-card appearance="outlined" class="example-card">
+          <mat-card-header>
+            <mat-card-title>Reactive Forms</mat-card-title>
+            <mat-card-subtitle>FormControl + fpMobilePhone</mat-card-subtitle>
+          </mat-card-header>
+          <mat-card-content>
+            <fp-reactive-live-field label="Mobile phone (Reactive Forms)" [control]="reactiveControl" />
+            <fp-code-example title="Reactive Forms" [code]="reactiveCode()" />
+          </mat-card-content>
+        </mat-card>
+        <mat-card appearance="outlined" class="example-card">
+          <mat-card-header>
+            <mat-card-title>Signal Forms</mat-card-title>
+            <mat-card-subtitle>form() + fpMobilePhone</mat-card-subtitle>
+          </mat-card-header>
+          <mat-card-content>
+            <fp-signal-live-field label="Mobile phone (Signal Forms)" [field]="signalForm.phone" />
+            <fp-code-example title="Signal Forms" [code]="signalCode()" />
+          </mat-card-content>
+        </mat-card>
+      </div>
+
+      <h2>Test cases</h2>
+      <p>Every unit-test case. Apply one to fill both fields and set its countries and options.</p>
+      <fp-cases-table [rows]="caseRows" (applied)="applyCase($event)" />
+    </div>
+  </mat-tab>
+</mat-tab-group>
