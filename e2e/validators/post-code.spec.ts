@@ -56,7 +56,7 @@ test.describe('fpPostCode page', () => {
     await openTab(page, 'API');
     const messagesTable = page.getByRole('table', {name: 'Built-in fpPostCode messages'});
     await expect(messagesTable.getByRole('row')).toHaveCount(MESSAGE_TABLE_ROW_COUNT);
-    await expect(messagesTable).toContainText('Введіть коректний поштовий індекс, наприклад 15432.');
+    await expect(messagesTable).toContainText('Введіть правильний поштовий індекс, наприклад 15432.');
   });
 
   test('searches the FpCountry enum', async ({page}) => {
@@ -81,7 +81,7 @@ test.describe('fpPostCode page', () => {
   });
 
   test('credits the data source in a new tab', async ({page}) => {
-    const sourceLink = page.getByRole('complementary', {name: 'Data source'}).getByRole('link', {name: 'Google libaddressinput (opens in a new tab)'});
+    const sourceLink = page.getByRole('complementary', {name: 'Data source'}).getByRole('link', {name: 'Google address metadata (opens in a new tab)'});
     await expect(sourceLink).toHaveAttribute('target', '_blank');
     await expect(page.getByText('FormPulse checks the format, not that the value exists.')).toBeVisible();
   });
@@ -137,7 +137,7 @@ test.describe('fpPostCode page', () => {
     test('shows the message in the selected language', async ({page}) => {
       await selectOption(page, 'Message language', 'Ukrainian');
       await typeInBothFields(page, '0100');
-      await expectBothErrors(page, 'Введіть коректний поштовий індекс, наприклад 15432.');
+      await expectBothErrors(page, 'Введіть правильний поштовий індекс, наприклад 15432.');
       await expect(page.getByRole('figure').filter({hasText: 'Reactive Forms'})).toContainText('fpPostCode(FpCountry.UA, {locale: FpLocale.Uk})');
     });
 
