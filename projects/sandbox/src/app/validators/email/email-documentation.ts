@@ -60,7 +60,7 @@ export const EMAIL_IMPORT_ROWS: readonly ApiRow[] = [
 
 export const EMAIL_RULES = [
   'Empty values (\'\', null, undefined) are valid. A value of spaces only and a value that is not a string are invalid.',
-  'Tolerant by default: surrounding spaces are ignored; strict: true checks the value exactly as entered. Letter case never matters.',
+  'Tolerant by default: surrounding whitespace (spaces, tabs, line breaks) is ignored; strict: true checks the value exactly as entered. Letter case never matters.',
   'Exactly one @ splits the address into the part before @ and the domain.',
   'Before @: 1–64 characters of letters, digits and ! # $ % & \' * + - / = ? ^ _ ` { | } ~; dots only between characters (no dot at the start, at the end or twice in a row).',
   'Domain: at least two labels separated by dots; each label has 1–63 letters, digits or hyphens and does not start or end with a hyphen. No underscores.',

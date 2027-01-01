@@ -62,7 +62,7 @@ export const POST_CODE_ERROR_ROWS: readonly ApiRow[] = [
 export const POST_CODE_IMPORT_ROWS: readonly ApiRow[] = [
   {name: 'fpPostCode', type: 'ngx-formpulse', required: 'Reactive Forms', defaultValue: '—', description: 'Validator factory returning a ValidatorFn.'},
   {name: 'fpPostCode', type: 'ngx-formpulse/signals', required: 'Signal Forms', defaultValue: '—', description: 'Schema rule applied with validate() inside form().'},
-  {name: 'FpCountry', type: 'ngx-formpulse', required: 'Both', defaultValue: '—', description: 'ISO 3166-1 alpha-2 country codes.'},
+  {name: 'FpCountry', type: 'ngx-formpulse', required: 'Both', defaultValue: '—', description: 'ISO 3166-1 alpha-2 country codes and XK (Kosovo).'},
   {name: 'FpLocale', type: 'ngx-formpulse', required: 'Both', defaultValue: '—', description: 'Message languages.'},
   {name: 'FpPostCodeOptions', type: 'ngx-formpulse', required: 'Both', defaultValue: '—', description: 'Options type.'},
   {name: 'FpPostCodeError', type: 'ngx-formpulse', required: 'Both', defaultValue: '—', description: 'Error type.'},
@@ -76,7 +76,7 @@ export const POST_CODE_BEHAVIOUR = [
   'A value that is not a string is invalid.',
   'Tolerant by default: surrounding spaces are trimmed and ASCII letters are upper-cased before matching; strict: true matches exactly as entered.',
   'With a country, the value must match that country\'s pattern; a country without postal codes accepts any other value.',
-  'Without a country (or with null), the value must match the pattern of at least one of the 174 supported countries.',
+  'Without a country (or with null), the value must match the pattern of at least one supported country.',
   'In Signal Forms the country and the options can be functions, read on every validation, so the rule follows another field of the form.',
   'The control value is never modified, and the validator never throws.'
 ];

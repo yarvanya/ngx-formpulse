@@ -44,6 +44,7 @@ const MESSAGE_COLUMNS: readonly ReferenceColumn[] = [
   {key: 'characters', header: 'characters', isCode: false},
   {key: 'country', header: 'country', isCode: false},
   {key: 'countryNotAllowed', header: 'countryNotAllowed', isCode: false},
+  {key: 'notation', header: 'notation (strict)', isCode: false},
   {key: 'length', header: 'length (UA)', isCode: false},
   {key: 'structure', header: 'structure', isCode: false},
   {key: 'checksum', header: 'checksum', isCode: false}
@@ -85,7 +86,8 @@ function toMessageRow(locale: FpLocale): ReferenceRow {
   return {
     language: LANGUAGE_NAMES.of(locale) ?? locale,
     ...messages,
-    countryNotAllowed: readIbanMessage(fpIban(FpCountry.PL, {locale})(new FormControl('UA213223130000026007233566001')))
+    countryNotAllowed: readIbanMessage(fpIban(FpCountry.PL, {locale})(new FormControl('UA213223130000026007233566001'))),
+    notation: readIbanMessage(fpIban({locale, strict: true})(new FormControl('ua213223130000026007233566001')))
   };
 }
 

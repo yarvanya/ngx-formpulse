@@ -26,13 +26,12 @@ export const REQUIRED_ERROR_EXAMPLE = [
 ].join('\n');
 
 export const REQUIRED_MARKER_EXAMPLE = [
-  '<mat-form-field>',
-  '  <mat-label>Name <span aria-hidden="true">*</span></mat-label>',
-  '  <input matInput [formControl]="name">',
-  '</mat-form-field>',
+  'name = new FormControl(\'\', [fpRequired(), Validators.required]);',
   '',
-  '<label for="quantity">Quantity <span aria-hidden="true">*</span></label>',
-  '<input id="quantity" type="number" aria-required="true" [formControl]="quantity">'
+  '<mat-form-field>',
+  '  <mat-label>Name</mat-label>',
+  '  <input matInput [formControl]="name">',
+  '</mat-form-field>'
 ].join('\n');
 
 export const REQUIRED_REACTIVE_SIGNATURE = 'fpRequired(validator_options?: FpRequiredOptions): ValidatorFn';
@@ -68,15 +67,16 @@ export const REQUIRED_IMPORT_ROWS: readonly ApiRow[] = [
 ];
 
 export const REQUIRED_RULES = [
-  'Missing: null, undefined, an empty string and a string of spaces only (spaces, non-breaking spaces, tabs, line breaks).',
-  'Numbers: every number is filled, including 0, -0 and Infinity; NaN is missing.',
+  'Missing: null, undefined, an empty string and a string of spaces only (spaces, non-breaking spaces, tabs, line breaks, zero-width characters).',
+  'Numbers: every number is filled, including 0, -0 and Infinity; NaN is missing. Boxed values (new String, new Number) follow the same rules.',
   'Booleans: true and false are filled, so a "yes / no" question can be required. An untouched checkbox (null) is missing.',
-  'Collections: an empty array, Set, Map or FileList is missing; one with at least one item is filled.',
+  'Collections: an empty array, typed array, ArrayBuffer, Set, Map or FileList is missing, also one from another frame; one with at least one item is filled.',
   'Dates: an invalid Date is missing; a valid Date is filled.',
   'Any other value is filled, including {} and 0n: only your code knows whether an object is "empty".',
   'The control value is never modified; there is no strict option.',
   'Signal Forms: fpRequired also marks the field as required, so field().required() is true and the input gets the required attribute.',
-  'Reactive Forms: Angular shows the required marker only for its own Validators.required, so add a visual asterisk yourself and, on a plain input, aria-required.'
+  'Reactive Forms: for the required marker use [fpRequired(), Validators.required] with fpRequired first; Angular Material then shows the asterisk and sets aria-required, and the message comes from fpRequired.',
+  'Conditionally required in Signal Forms: wrap fpRequired in applyWhen(path, condition, schema).'
 ];
 
 export const REQUIRED_MESSAGE_FORMS = [

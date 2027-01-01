@@ -11,7 +11,7 @@ import {MatTabsModule} from '@angular/material/tabs';
 import {IBAN_CASES, IBAN_RULES, type IbanCase} from '@formpulse/cases';
 import {FpCountry, type FpIbanCountries, type FpIbanOptions, FpLocale, fpIban} from 'ngx-formpulse';
 import {fpIban as fpSignalIban} from 'ngx-formpulse/signals';
-import {isString} from '../../utilities/core.utility';
+import {isNumber, isString} from '../../utilities/core.utility';
 import {CasesTable, type ValidatorCaseRow} from '../../validator-page/cases-table';
 import {CodeExample} from '../../validator-page/code-example';
 import {LocaleSwitcher} from '../../validator-page/locale-switcher';
@@ -73,7 +73,8 @@ function toCaseRow(iban_case: IbanCase): ValidatorCaseRow {
     description: iban_case.reason === null ? iban_case.description : `${iban_case.description} (${iban_case.reason})`,
     value: JSON.stringify(iban_case.value),
     options: optionParts.join(', '),
-    isValid: iban_case.reason === null
+    isValid: iban_case.reason === null,
+    isTextValue: !isNumber(iban_case.value)
   };
 }
 

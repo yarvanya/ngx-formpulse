@@ -38,11 +38,11 @@
         <mat-card-content>
           <h2>Required marker in Reactive Forms</h2>
           <p>
-            Angular shows the asterisk only for its own <code>Validators.required</code>, and the <code>required</code>
-            attribute would add that validator too. Add a visual asterisk to the label; on a plain input also set
-            <code>aria-required</code> (Angular Material manages it on its own fields).
+            Angular Material shows the asterisk and sets <code>aria-required</code> only for Angular's own
+            <code>Validators.required</code>. Add it after <code>fpRequired</code>: the message then comes from
+            <code>fpRequired</code>, and <code>Validators.required</code> never rejects <code>0</code> or <code>false</code>. The fields below use this recipe.
           </p>
-          <fp-code-example title="Template" [code]="markerExample" />
+          <fp-code-example title="Control and template" [code]="markerExample" />
         </mat-card-content>
       </mat-card>
 
@@ -82,21 +82,21 @@
           </mat-card-header>
           <mat-card-content class="required-fields">
             <mat-form-field appearance="outline" subscriptSizing="dynamic">
-              <mat-label>Name (Reactive Forms) <span aria-hidden="true">*</span></mat-label>
+              <mat-label>Name (Reactive Forms)</mat-label>
               <input matInput type="text" autocomplete="off" [formControl]="nameControl">
               <fp-validity-indicator matSuffix [isValid]="nameErrors() === null" />
               <mat-error>{{ nameErrors() | formControlsErrorsResolver }}</mat-error>
             </mat-form-field>
 
             <mat-form-field appearance="outline" subscriptSizing="dynamic">
-              <mat-label>Quantity (Reactive Forms) <span aria-hidden="true">*</span></mat-label>
+              <mat-label>Quantity (Reactive Forms)</mat-label>
               <input matInput type="number" autocomplete="off" [formControl]="quantityControl">
               <fp-validity-indicator matSuffix [isValid]="quantityErrors() === null" />
               <mat-error>{{ quantityErrors() | formControlsErrorsResolver }}</mat-error>
             </mat-form-field>
 
             <mat-form-field appearance="outline" subscriptSizing="dynamic">
-              <mat-label>Languages (Reactive Forms) <span aria-hidden="true">*</span></mat-label>
+              <mat-label>Languages (Reactive Forms)</mat-label>
               <mat-select multiple [formControl]="languagesControl">
                 @for (languageOption of languageOptions; track languageOption.value) {
                   <mat-option [value]="languageOption.value">{{ languageOption.label }}</mat-option>

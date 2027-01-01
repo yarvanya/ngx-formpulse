@@ -12,7 +12,7 @@ import {MOBILE_PHONE_CASES, type MobilePhoneCase} from '@formpulse/cases';
 import {FpLocale, fpMobilePhone, type FpMobilePhoneOptions, type FpMobilePhoneRule, FpPhonePrefix, FpPhoneRequirement, FpPhoneSeparator} from 'ngx-formpulse';
 import {fpMobilePhoneAll, fpMobilePhoneUa} from 'ngx-formpulse/mobile-phones';
 import {fpMobilePhone as fpSignalMobilePhone} from 'ngx-formpulse/signals';
-import {isString} from '../../utilities/core.utility';
+import {isNumber, isString} from '../../utilities/core.utility';
 import {CasesTable, type ValidatorCaseRow} from '../../validator-page/cases-table';
 import {CodeExample} from '../../validator-page/code-example';
 import {LocaleSwitcher} from '../../validator-page/locale-switcher';
@@ -106,7 +106,8 @@ function toCaseRow(phone_case: MobilePhoneCase): ValidatorCaseRow {
     description: phone_case.reason === null ? phone_case.description : `${phone_case.description} (${phone_case.reason})`,
     value: JSON.stringify(phone_case.value),
     options: `${phone_case.rulesLabel}, ${phone_case.optionsLabel}`,
-    isValid: phone_case.reason === null
+    isValid: phone_case.reason === null,
+    isTextValue: !isNumber(phone_case.value)
   };
 }
 
