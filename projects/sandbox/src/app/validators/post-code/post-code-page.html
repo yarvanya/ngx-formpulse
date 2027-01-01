@@ -2,12 +2,12 @@
   <span class="validator-icon" aria-hidden="true"><mat-icon>markunread_mailbox</mat-icon></span>
   <div>
     <h1>fpPostCode</h1>
-    <p class="page-lead">Postal codes of 174 countries, checked against the format of one country or of any.</p>
+    <p class="page-lead">Postal codes of {{ validatedCountryCount }} countries, checked against the format of one country or of any.</p>
     <mat-chip-set aria-label="Highlights">
       <mat-chip disableRipple>Reactive Forms</mat-chip>
       <mat-chip disableRipple>Signal Forms</mat-chip>
       <mat-chip disableRipple>7 languages</mat-chip>
-      <mat-chip disableRipple>Google libaddressinput</mat-chip>
+      <mat-chip disableRipple>Google address metadata</mat-chip>
     </mat-chip-set>
   </div>
 </header>
@@ -43,7 +43,7 @@
         </mat-card-content>
       </mat-card>
 
-      <fp-source-note sourceName="Google libaddressinput" sourceUrl="https://github.com/google/libaddressinput" license="Apache-2.0" />
+      <fp-source-note sourceName="Google address metadata" sourceUrl="https://github.com/google/libaddressinput/wiki/AddressValidationMetadata" license="CC-BY-4.0" />
     </div>
   </mat-tab>
 

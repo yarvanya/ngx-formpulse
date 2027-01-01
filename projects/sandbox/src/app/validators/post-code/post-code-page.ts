@@ -8,10 +8,10 @@ import {MatIconModule} from '@angular/material/icon';
 import {MatSelectModule} from '@angular/material/select';
 import {MatSlideToggleModule} from '@angular/material/slide-toggle';
 import {MatTabsModule} from '@angular/material/tabs';
-import {POST_CODE_CASES, type PostCodeCase} from '@formpulse/cases';
+import {POST_CODE_CASES, POST_CODE_RULES, type PostCodeCase} from '@formpulse/cases';
 import {FpCountry, FpLocale, fpPostCode, type FpPostCodeOptions} from 'ngx-formpulse';
 import {fpPostCode as fpSignalPostCode} from 'ngx-formpulse/signals';
-import {isString} from '../../utilities/core.utility';
+import {isNumber, isString} from '../../utilities/core.utility';
 import {CasesTable, type ValidatorCaseRow} from '../../validator-page/cases-table';
 import {CodeExample} from '../../validator-page/code-example';
 import {LocaleSwitcher} from '../../validator-page/locale-switcher';
@@ -36,7 +36,8 @@ function toCaseRow(post_code_case: PostCodeCase): ValidatorCaseRow {
     description: post_code_case.description,
     value: JSON.stringify(post_code_case.value),
     options: post_code_case.strict ? `${countryLabel}, strict` : countryLabel,
-    isValid: post_code_case.isValid
+    isValid: post_code_case.isValid,
+    isTextValue: !isNumber(post_code_case.value)
   };
 }
 
@@ -73,6 +74,7 @@ function describeArguments(country: FpCountry | null, validator_options: FpPostC
 })
 export class PostCodePage {
   protected readonly anyCountry = ANY_COUNTRY;
+  protected readonly validatedCountryCount = Object.keys(POST_CODE_RULES).length;
   protected readonly importReactive = POST_CODE_IMPORT_REACTIVE;
   protected readonly importSignals = POST_CODE_IMPORT_SIGNALS;
   protected readonly errorExample = POST_CODE_ERROR_EXAMPLE;

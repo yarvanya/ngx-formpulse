@@ -2,7 +2,7 @@ const WARNING_PREFIX = '[FormPulse]';
 
 const REPORTED_WARNINGS = new Set<string>();
 
-function isDevelopmentMode(): boolean {
+export function isDevelopmentMode(): boolean {
   return typeof ngDevMode === 'undefined' || Boolean(ngDevMode);
 }
 

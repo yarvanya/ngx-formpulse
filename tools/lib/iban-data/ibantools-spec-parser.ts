@@ -8,6 +8,12 @@ export interface IbanEntry {
   readonly nationalCheck: IbanNationalCheckName | undefined;
 }
 
+export interface IbanRegistryOverrides {
+  readonly registryAdditions: ReadonlySet<string>;
+  readonly registryExclusions: ReadonlySet<string>;
+  readonly sepaAdditions: ReadonlySet<string>;
+}
+
 interface PartialEntry {
   country: string;
   length?: number;
@@ -30,6 +36,7 @@ const NATIONAL_CHECK_NAMES: Readonly<Partial<Record<string, IbanNationalCheckNam
   checkSpainBBAN: 'spanish'
 };
 
+const NO_OVERRIDES: IbanRegistryOverrides = {registryAdditions: new Set(), registryExclusions: new Set(), sepaAdditions: new Set()};
 const ENTRY_START = /^ {2}(?<country>[A-Z]{2}): \{$/;
 const SINGLE_LINE_ENTRY = /^ {2}(?<country>[A-Z]{2}): \{ (?<fields>.+) \},?$/;
 const ENTRY_END = /^ {2}\},?$/;
@@ -66,42 +73,43 @@ function applyField(partial_entry: PartialEntry, field_text: string): void {
   }
 }
 
-function toEntry(partial_entry: PartialEntry): IbanEntry | undefined {
-  if (!partial_entry.isRegistry || partial_entry.length === undefined || partial_entry.bbanPattern === undefined) {
+function toEntry(partial_entry: PartialEntry, registry_overrides: IbanRegistryOverrides): IbanEntry | undefined {
+  const isRegistry = (partial_entry.isRegistry || registry_overrides.registryAdditions.has(partial_entry.country)) && !registry_overrides.registryExclusions.has(partial_entry.country);
+  if (!isRegistry || partial_entry.length === undefined || partial_entry.bbanPattern === undefined) {
     return undefined;
   }
   return {
     country: partial_entry.country,
     length: partial_entry.length,
     bbanPattern: partial_entry.bbanPattern,
-    isSepa: partial_entry.isSepa,
+    isSepa: partial_entry.isSepa || registry_overrides.sepaAdditions.has(partial_entry.country),
     nationalCheck: partial_entry.nationalCheck
   };
 }
 
-function parseSingleLineEntry(country: string, fields_text: string): IbanEntry | undefined {
+function parseSingleLineEntry(country: string, fields_text: string, registry_overrides: IbanRegistryOverrides): IbanEntry | undefined {
   const partialEntry: PartialEntry = {country, isRegistry: false, isSepa: false};
   for (const fieldText of fields_text.split(FIELD_SEPARATOR)) {
     applyField(partialEntry, fieldText.trim().replace(TRAILING_COMMA, ''));
   }
-  return toEntry(partialEntry);
+  return toEntry(partialEntry, registry_overrides);
 }
 
-export function parseIbantoolsSpecs(source_text: string): IbanEntry[] {
+export function parseIbantoolsSpecs(source_text: string, registry_overrides: IbanRegistryOverrides = NO_OVERRIDES): IbanEntry[] {
   const entries: IbanEntry[] = [];
   let currentEntry: PartialEntry | undefined;
   for (const line of source_text.split('\n').map((source_line) => source_line.trimEnd())) {
     const singleLineMatch = SINGLE_LINE_ENTRY.exec(line)?.groups;
     const country = ENTRY_START.exec(line)?.groups?.['country'];
     if (singleLineMatch?.['country'] !== undefined && singleLineMatch['fields'] !== undefined) {
-      const entry = parseSingleLineEntry(singleLineMatch['country'], singleLineMatch['fields']);
+      const entry = parseSingleLineEntry(singleLineMatch['country'], singleLineMatch['fields'], registry_overrides);
       if (entry !== undefined) {
         entries.push(entry);
       }
     } else if (country !== undefined) {
       currentEntry = {country, isRegistry: false, isSepa: false};
     } else if (currentEntry !== undefined && ENTRY_END.test(line)) {
-      const entry = toEntry(currentEntry);
+      const entry = toEntry(currentEntry, registry_overrides);
       if (entry !== undefined) {
         entries.push(entry);
       }
@@ -110,5 +118,5 @@ export function parseIbantoolsSpecs(source_text: string): IbanEntry[] {
       applyField(currentEntry, line.trim().replace(TRAILING_COMMA, ''));
     }
   }
-  return entries.sort((first_entry, second_entry) => first_entry.country.localeCompare(second_entry.country));
+  return entries.sort((first_entry, second_entry) => (first_entry.country < second_entry.country ? -1 : 1));
 }

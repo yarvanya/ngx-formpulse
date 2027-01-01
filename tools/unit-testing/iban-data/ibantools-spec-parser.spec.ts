@@ -46,6 +46,15 @@ describe('parseIbantoolsSpecs', () => {
     expect(parseIbantoolsSpecs('  AL: { chars: 28, bban_regexp: \'^[0-9]{24}$\' },')).toEqual([]);
   });
 
+  it('applies registry additions, exclusions and SEPA additions', () => {
+    const registryOverrides = {registryAdditions: new Set(['AO']), registryExclusions: new Set(['BE']), sepaAdditions: new Set(['UA'])};
+    expect(parseIbantoolsSpecs(SOURCE_TEXT, registryOverrides)).toEqual([
+      {country: 'AO', length: 25, bbanPattern: '^[0-9]{21}$', isSepa: false, nationalCheck: undefined},
+      {country: 'AT', length: 20, bbanPattern: '^[0-9]{16}$', isSepa: true, nationalCheck: undefined},
+      {country: 'UA', length: 29, bbanPattern: '^[0-9]{6}[A-Z0-9]{19}$', isSepa: true, nationalCheck: undefined}
+    ]);
+  });
+
   it('rejects an unknown national check', () => {
     const unknownCheck = ['  BE: {', '    bban_validation_func: checkMarsBBAN,', '  },'].join('\n');
     expect(() => parseIbantoolsSpecs(unknownCheck)).toThrow('Unknown national check checkMarsBBAN.');

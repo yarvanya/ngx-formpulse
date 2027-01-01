@@ -65,15 +65,17 @@ test.describe('fpRequired page', () => {
       }
     });
 
-    test('marks the Signal Forms field as required', async ({page}) => {
+    test('marks both fields as required for assistive technology', async ({page}) => {
+      await expect(nameField(page, 'Reactive Forms')).toHaveAttribute('aria-required', 'true');
       await expect(nameField(page, 'Signal Forms')).toHaveAttribute('required', '');
       await expect(nameField(page, 'Signal Forms')).toHaveAttribute('aria-required', 'true');
     });
 
     test('accepts an unchecked checkbox and rejects an untouched one', async ({page}) => {
       for (const formSystem of FORM_SYSTEMS) {
-        await newsletterCheckbox(page, formSystem).click();
-        await newsletterCheckbox(page, formSystem).click();
+        await newsletterCheckbox(page, formSystem).check();
+        await expect(newsletterCheckbox(page, formSystem)).toBeChecked();
+        await newsletterCheckbox(page, formSystem).uncheck();
         await expect(newsletterCheckbox(page, formSystem)).not.toBeChecked();
         await expect(newsletterCheckbox(page, formSystem)).toHaveAccessibleDescription('');
       }

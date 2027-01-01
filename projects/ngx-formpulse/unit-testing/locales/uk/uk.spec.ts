@@ -14,15 +14,15 @@ describe('fpLocaleUk', () => {
   });
 
   it('translates fpPostCode with an example', () => {
-    expect(fpLocaleUk.messages.fpPostCode({country: FpCountry.UA, examples: ['01001']})).toBe('Введіть коректний поштовий індекс, наприклад 01001.');
+    expect(fpLocaleUk.messages.fpPostCode({country: FpCountry.UA, examples: ['01001']})).toBe('Введіть правильний поштовий індекс, наприклад 01001.');
   });
 
   it('translates fpPostCode without an example', () => {
-    expect(fpLocaleUk.messages.fpPostCode({country: null, examples: []})).toBe('Введіть коректний поштовий індекс.');
+    expect(fpLocaleUk.messages.fpPostCode({country: null, examples: []})).toBe('Введіть правильний поштовий індекс.');
   });
 
   it('translates fpEmail', () => {
-    expect(fpLocaleUk.messages.fpEmail).toBe('Введіть коректну адресу електронної пошти, наприклад name@example.com.');
+    expect(fpLocaleUk.messages.fpEmail).toBe('Введіть правильну адресу електронної пошти, наприклад name@example.com.');
   });
 
   it('translates fpRequired', () => {
@@ -38,6 +38,7 @@ describe('fpLocaleUk', () => {
     expect(fpLocaleUk.messages.fpIban({reason: 'checksum', country: null, length: null})).toBe('Цей IBAN недійсний. Перевірте, чи правильно введено кожен символ.');
     expect(fpLocaleUk.messages.fpIban({reason: 'country', country: null, length: null})).toBe('Перевірте код країни на початку IBAN.');
     expect(fpLocaleUk.messages.fpIban({reason: 'countryNotAllowed', country: null, length: null})).toBe('IBAN цієї країни не приймається.');
+    expect(fpLocaleUk.messages.fpIban({reason: 'notation', country: null, length: null})).toBe('Введіть IBAN без пробілів, великими літерами.');
     expect(fpLocaleUk.messages.fpIban({reason: 'structure', country: null, length: null})).toBe('Деякі символи цього IBAN стоять не на своєму місці.');
   });
 

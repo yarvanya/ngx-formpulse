@@ -23,6 +23,7 @@ export const fpLocaleUk = {
           checksum: 'Цей IBAN недійсний. Перевірте, чи правильно введено кожен символ.',
           country: 'Перевірте код країни на початку IBAN.',
           countryNotAllowed: 'IBAN цієї країни не приймається.',
+          notation: 'Введіть IBAN без пробілів, великими літерами.',
           structure: 'Деякі символи цього IBAN стоять не на своєму місці.'
         }[reason]),
     fpMobilePhone: ({reason, example}) => {
@@ -41,9 +42,9 @@ export const fpLocaleUk = {
       }[reason];
     },
     fpPostCode: ({examples: [example]}) => (example === undefined
-      ? 'Введіть коректний поштовий індекс.'
-      : `Введіть коректний поштовий індекс, наприклад ${example}.`),
-    fpEmail: 'Введіть коректну адресу електронної пошти, наприклад name@example.com.',
+      ? 'Введіть правильний поштовий індекс.'
+      : `Введіть правильний поштовий індекс, наприклад ${example}.`),
+    fpEmail: 'Введіть правильну адресу електронної пошти, наприклад name@example.com.',
     fpRequired: 'Це поле обов’язкове.'
   }
 } as const satisfies FpLocalePack;

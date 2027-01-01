@@ -8,6 +8,7 @@ export interface ValidatorCaseRow {
   readonly value: string;
   readonly options: string;
   readonly isValid: boolean;
+  readonly isTextValue?: boolean;
 }
 
 @Component({
@@ -43,9 +44,13 @@ export interface ValidatorCaseRow {
         <ng-container matColumnDef="action">
           <th mat-header-cell *matHeaderCellDef scope="col"><span class="visually-hidden">Action</span></th>
           <td mat-cell *matCellDef="let caseRow; let rowIndex = index">
-            <button mat-stroked-button type="button" (click)="applied.emit(rowIndex)">
-              Apply<span class="visually-hidden"> case: {{ caseRow.description }}</span>
-            </button>
+            @if (caseRow.isTextValue === false) {
+              <span class="not-text-value">Not text: a text field cannot hold it</span>
+            } @else {
+              <button mat-stroked-button type="button" (click)="applied.emit(rowIndex)">
+                Apply<span class="visually-hidden"> case: {{ caseRow.description }}</span>
+              </button>
+            }
           </td>
         </ng-container>
         <tr mat-header-row *matHeaderRowDef="columns"></tr>

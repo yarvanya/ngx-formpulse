@@ -23,6 +23,7 @@ export const fpLocalePl = {
           checksum: 'Ten numer IBAN jest nieprawidłowy. Sprawdź, czy każdy znak został wpisany poprawnie.',
           country: 'Sprawdź kod kraju na początku numeru IBAN.',
           countryNotAllowed: 'Numery IBAN z tego kraju nie są akceptowane.',
+          notation: 'Wpisz IBAN bez spacji, wielkimi literami.',
           structure: 'Niektóre znaki tego numeru IBAN są w niewłaściwym miejscu.'
         }[reason]),
     fpMobilePhone: ({reason, example}) => {

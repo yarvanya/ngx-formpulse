@@ -52,12 +52,12 @@ form(model, (path) => {
 - Before `@`: 1–64 characters of RFC 5322 `atext`; dots only between characters.
 - Domain: labels of letters, digits and inner hyphens (1–63 each); a top-level domain of 2+ letters or punycode (`xn--…`) is required, so `user@company` is invalid.
 - The address has at most 254 characters. ASCII only; quoted parts, IP addresses and display names are invalid.
-- Empty values are valid; a value of spaces only is invalid. Surrounding spaces are ignored unless `strict: true`.
+- Empty values are valid; a value of spaces only is invalid. Surrounding whitespace (spaces, tabs, line breaks) is ignored unless `strict: true`.
 - Checks the format, not that the mailbox exists.
 
 ### fpIban
 
-Validates an IBAN of the 97 countries of the official IBAN Registry: length, structure, mod 97 and, for 17 countries, national check digits. The error tells the reason.
+Validates an IBAN of the 89 countries of the official IBAN Registry (including XK, Kosovo): length, structure, mod 97 and, for 17 countries, national check digits. The error tells the reason.
 
 ```ts
 import {FormControl} from '@angular/forms';
@@ -80,11 +80,11 @@ form(model, (path) => {
 });
 ```
 
-- Error `errors.fpIban`: `{reason, country, length, message}`; `reason` is `characters`, `country`, `countryNotAllowed`, `length`, `structure` or `checksum`.
+- Error `errors.fpIban`: `{reason, country, length, message}`; `reason` is `characters`, `notation` (strict mode only), `country`, `countryNotAllowed`, `length`, `structure` or `checksum`.
 - Accepts the print notation (`UA21 3223 1300 …`, non-breaking spaces, lower case); `strict: true` accepts only the electronic notation. Hyphens are always invalid.
-- `countries`: one `FpCountry`, a list, or `null` for any registry country; `sepa: true` limits to the SEPA zone. In the EU, euro payees must accept IBANs of every SEPA country (SEPA Regulation 260/2012, Art. 9).
+- `countries`: one `FpCountry`, a list, or `null` for any registry country; `sepa: true` limits to the SEPA zone (41 countries and Gibraltar; a country outside it warns in development). In the EU, euro payees must accept IBANs of every SEPA country (SEPA Regulation 260/2012, Art. 9).
 - Empty values are valid; a value of spaces only is invalid. Checks the format, not that the account exists.
-- Data: [ibantools](https://github.com/Simplify/ibantools) (MIT), see `NOTICE`.
+- Data: [ibantools](https://github.com/Simplify/ibantools) (MIT) with registry and SEPA updates (BI, DJ, FK, HN added; French overseas and Åland prefixes removed; AL, MD, ME, MK, RS in SEPA), see `NOTICE`.
 
 ### fpMobilePhone
 
@@ -147,40 +147,44 @@ form(model, (path) => {
 ```
 
 - Error `errors.fpPostCode`: `{country, examples, message}`.
-- Empty values are valid; a value of spaces only is invalid. A country without postal codes accepts any other value.
+- Empty values are valid; a value of spaces only and a non-text value are invalid. A country without postal codes accepts any other text. A `{examples}` message template is empty for a country without examples.
 - The country can be `null` (any country). In Signal Forms it can be a function, e.g. `() => model().country`, so the rule follows another field.
 - Tolerant by default (surrounding spaces, letter case); `strict: true` matches exactly.
 - Checks the format, not that the postal code exists.
-- Data: [Google libaddressinput](https://github.com/google/libaddressinput) (Apache-2.0), see `NOTICE`.
+- Data: [Google address metadata](https://github.com/google/libaddressinput/wiki/AddressValidationMetadata) (libaddressinput, CC BY 4.0), retrieved 2027-01-01, see `NOTICE`. Country codes are upper case `FpCountry` members.
 
 ### fpRequired
 
 Requires a value of any type: text, numbers, checkboxes, lists, files and dates.
 
 ```ts
-import {FormControl} from '@angular/forms';
+import {FormControl, Validators} from '@angular/forms';
 import {fpRequired} from 'ngx-formpulse';
 
 new FormControl('', [fpRequired()]);
+new FormControl('', [fpRequired(), Validators.required]);
 new FormControl<number | null>(null, [fpRequired({message: 'Enter a quantity.'})]);
 ```
 
 Signal Forms (also marks the field as required, so the input gets the `required` attribute):
 
 ```ts
-import {form} from '@angular/forms/signals';
+import {applyWhen, form} from '@angular/forms/signals';
 import {fpRequired} from 'ngx-formpulse/signals';
 
 form(model, (path) => {
   fpRequired(path.name);
   fpRequired(path.languages);
+  applyWhen(path, ({value}) => value().isCompany, (company_path) => {
+    fpRequired(company_path.companyName);
+  });
 });
 ```
 
 - Error `errors.fpRequired`: `{message}`.
-- Missing: `null`, `undefined`, empty text, text of spaces only, `NaN`, an invalid `Date`, an empty array, `Set`, `Map` or `FileList`.
+- Missing: `null`, `undefined`, empty text, text of spaces or zero-width characters only, `NaN` (also boxed), an invalid `Date`, an empty array, typed array, `ArrayBuffer`, `Set`, `Map` or `FileList` (also from another frame).
 - Filled: every other value, including `0`, `false` and `{}`. An untouched checkbox (`null`) is missing; `false` is a real answer.
-- Reactive Forms: Angular shows the required marker only for its own `Validators.required`, so add a visual asterisk yourself.
+- Reactive Forms required marker: use `[fpRequired(), Validators.required]` with `fpRequired` first. Angular Material then shows the asterisk and sets `aria-required`, the message comes from `fpRequired`, and `Validators.required` never rejects `0` or `false`. Do not add the HTML `required` attribute.
 
 ## Configuration
 

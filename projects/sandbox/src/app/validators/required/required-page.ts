@@ -1,6 +1,6 @@
 import {ChangeDetectionStrategy, Component, computed, effect, type Signal, signal} from '@angular/core';
 import {toSignal} from '@angular/core/rxjs-interop';
-import {type AbstractControl, FormControl, ReactiveFormsModule, type ValidationErrors} from '@angular/forms';
+import {type AbstractControl, FormControl, ReactiveFormsModule, type ValidationErrors, Validators} from '@angular/forms';
 import {form, FormField} from '@angular/forms/signals';
 import {MatButtonModule} from '@angular/material/button';
 import {MatCardModule} from '@angular/material/card';
@@ -143,14 +143,14 @@ export class RequiredPage {
   protected readonly reactiveCode = computed(() => {
     const optionsText = describeOptions(this.locale());
     return [
-      'import {FormControl, FormGroup} from \'@angular/forms\';',
+      'import {FormControl, FormGroup, Validators} from \'@angular/forms\';',
       'import {FpLocale, fpRequired} from \'ngx-formpulse\';',
       '',
       'const orderForm = new FormGroup({',
-      `  name: new FormControl('', [fpRequired(${optionsText})]),`,
-      `  quantity: new FormControl<number | null>(null, [fpRequired(${optionsText})]),`,
-      `  isAgreed: new FormControl<boolean | null>(null, [fpRequired(${optionsText})]),`,
-      `  languages: new FormControl<string[]>([], [fpRequired(${optionsText})])`,
+      `  name: new FormControl('', [fpRequired(${optionsText}), Validators.required]),`,
+      `  quantity: new FormControl<number | null>(null, [fpRequired(${optionsText}), Validators.required]),`,
+      `  isAgreed: new FormControl<boolean | null>(null, [fpRequired(${optionsText}), Validators.required]),`,
+      `  languages: new FormControl<string[]>([], [fpRequired(${optionsText}), Validators.required])`,
       '});'
     ].join('\n');
   });
@@ -175,10 +175,12 @@ export class RequiredPage {
   constructor() {
     effect(() => {
       const requiredValidator = fpRequired(this.validatorOptions());
-      for (const formControl of [this.nameControl, this.quantityControl, this.agreementControl, this.languagesControl, this.anyValueControl]) {
-        formControl.setValidators(requiredValidator);
+      for (const formControl of [this.nameControl, this.quantityControl, this.agreementControl, this.languagesControl]) {
+        formControl.setValidators([requiredValidator, Validators.required]);
         formControl.updateValueAndValidity();
       }
+      this.anyValueControl.setValidators(requiredValidator);
+      this.anyValueControl.updateValueAndValidity();
     });
   }
 

@@ -56,7 +56,7 @@ export const IBAN_OPTION_ROWS: readonly ApiRow[] = [
   {name: 'locale', type: 'FpLocale', required: 'No', defaultValue: 'global locale', description: 'Message language for this validator only.'},
   {name: 'message', type: 'FpMessage<FpIbanError>', required: 'No', defaultValue: 'built-in', description: 'Custom message: text or a function of the error, for example of its reason.'},
   {name: 'strict', type: 'boolean', required: 'No', defaultValue: 'false', description: 'Accept only the electronic notation: upper case, no spaces.'},
-  {name: 'sepa', type: 'boolean', required: 'No', defaultValue: 'false', description: 'Accept only IBANs of the 37 SEPA countries; combined with countries, both must hold.'}
+  {name: 'sepa', type: 'boolean', required: 'No', defaultValue: 'false', description: 'Accept only IBANs of the SEPA zone (41 countries and Gibraltar); combined with countries, both must hold.'}
 ];
 
 export const IBAN_ERROR_ROWS: readonly ApiRow[] = [
@@ -67,7 +67,8 @@ export const IBAN_ERROR_ROWS: readonly ApiRow[] = [
 ];
 
 export const IBAN_REASON_ROWS: readonly ApiRow[] = [
-  {name: '\'characters\'', type: 'checked first', required: 'Always', defaultValue: '—', description: 'A character other than letters and digits, a blank value, or (strict) not the electronic notation.'},
+  {name: '\'characters\'', type: 'checked first', required: 'Always', defaultValue: '—', description: 'A character other than letters, digits and spaces (strict: capital letters and digits), or a blank value.'},
+  {name: '\'notation\'', type: 'then', required: 'With strict', defaultValue: '—', description: 'Spaces or lower-case letters in an otherwise well-formed IBAN: strict mode needs the electronic notation.'},
   {name: '\'country\'', type: 'then', required: 'Always', defaultValue: '—', description: 'The first two letters are not a country of the IBAN Registry.'},
   {name: '\'countryNotAllowed\'', type: 'then', required: 'With countries or sepa', defaultValue: '—', description: 'The country is outside the requested country, list or SEPA zone.'},
   {name: '\'length\'', type: 'then', required: 'Always', defaultValue: '—', description: 'The length differs from the country\'s IBAN length.'},
@@ -78,7 +79,7 @@ export const IBAN_REASON_ROWS: readonly ApiRow[] = [
 export const IBAN_IMPORT_ROWS: readonly ApiRow[] = [
   {name: 'fpIban', type: 'ngx-formpulse', required: 'Reactive Forms', defaultValue: '—', description: 'Validator factory returning a ValidatorFn.'},
   {name: 'fpIban', type: 'ngx-formpulse/signals', required: 'Signal Forms', defaultValue: '—', description: 'Schema rule applied with validate() inside form().'},
-  {name: 'FpCountry', type: 'ngx-formpulse', required: 'Optional', defaultValue: '—', description: 'ISO 3166-1 alpha-2 country codes.'},
+  {name: 'FpCountry', type: 'ngx-formpulse', required: 'Optional', defaultValue: '—', description: 'ISO 3166-1 alpha-2 country codes and XK (Kosovo).'},
   {name: 'FpIbanOptions', type: 'ngx-formpulse', required: 'Both', defaultValue: '—', description: 'Options type.'},
   {name: 'FpIbanCountries', type: 'ngx-formpulse', required: 'Both', defaultValue: '—', description: 'Country, list of countries or null.'},
   {name: 'FpIbanError', type: 'ngx-formpulse', required: 'Both', defaultValue: '—', description: 'Error type.'},
@@ -89,7 +90,7 @@ export const IBAN_RULES_TEXT = [
   'Empty values (\'\', null, undefined) are valid. A value of spaces only and a value that is not a string are invalid.',
   'Tolerant by default: whitespace (spaces, non-breaking spaces, tabs) is removed and ASCII letters are upper-cased, so the print notation and lower case pass. strict: true accepts only the electronic notation.',
   'Hyphens, dots and any other character are always invalid: they are not part of either notation.',
-  'The first two letters name a country of the official IBAN Registry (97 countries); unofficial formats are invalid.',
+  'The first two letters name a country of the official IBAN Registry (89 countries); unofficial formats such as GF, RE or AX (their accounts use FR and FI IBANs) are invalid.',
   'The length equals the country\'s IBAN length, and the national part (BBAN) has the country\'s structure of letters and digits.',
   'The check digits satisfy ISO 7064 mod 97-10; for 17 countries the national check digits inside the BBAN are checked too.',
   'countries limits the value to one country or a list; sepa: true limits it to the SEPA zone.',
@@ -133,7 +134,7 @@ export const COMPARISON_ROWS: readonly ReferenceRow[] = [
   {library: 'Symfony Iban', spaces: 'Accepted (also NBSP)', lowerCase: 'Accepted', countries: 'Registry', nationalCheck: 'No', reason: 'Several codes'},
   {library: 'iban.js', spaces: 'Stripped (any non-alphanumeric)', lowerCase: 'Accepted', countries: 'Registry and extra', nationalCheck: 'No', reason: 'No'},
   {library: 'ibantools', spaces: 'Electronic only', lowerCase: 'No', countries: '97 registry and 29 unofficial', nationalCheck: '17 countries', reason: 'Error codes'},
-  {library: 'fpIban', spaces: 'Accepted; strict = electronic', lowerCase: 'Accepted; strict = upper only', countries: '97 registry; country, list or SEPA', nationalCheck: '17 countries', reason: 'reason and message'}
+  {library: 'fpIban', spaces: 'Accepted; strict = electronic', lowerCase: 'Accepted; strict = upper only', countries: '89 registry; country, list or SEPA', nationalCheck: '17 countries', reason: 'reason and message'}
 ];
 
 export const IBAN_DISCRIMINATION_NOTE = [

@@ -22,7 +22,7 @@ describe('checkEmail', () => {
 
   it('uses the locale pack of the inline locale', () => {
     setFormPulseConfig({locales: [fpLocaleUk]});
-    expect(checkEmail(INVALID_EMAIL, {locale: FpLocale.Uk})).toEqual({message: 'Введіть коректну адресу електронної пошти, наприклад name@example.com.'});
+    expect(checkEmail(INVALID_EMAIL, {locale: FpLocale.Uk})).toEqual({message: 'Введіть правильну адресу електронної пошти, наприклад name@example.com.'});
   });
 
   it('prefers an inline message', () => {

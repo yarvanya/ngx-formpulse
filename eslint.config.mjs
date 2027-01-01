@@ -104,6 +104,7 @@ export default tseslint.config(
     rules: {
       ...sharedRules,
       'no-magic-numbers': 'off',
+      '@typescript-eslint/unbound-method': ['error', {ignoreStatic: true}],
       '@typescript-eslint/no-magic-numbers': ['error', {
         ignore: ALLOWED_NUMBERS,
         ignoreEnums: true,

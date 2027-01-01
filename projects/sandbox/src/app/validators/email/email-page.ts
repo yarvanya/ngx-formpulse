@@ -9,7 +9,7 @@ import {MatTabsModule} from '@angular/material/tabs';
 import {EMAIL_CASES, type EmailCase} from '@formpulse/cases';
 import {fpEmail, type FpEmailOptions, FpLocale} from 'ngx-formpulse';
 import {fpEmail as fpSignalEmail} from 'ngx-formpulse/signals';
-import {isString} from '../../utilities/core.utility';
+import {isNumber, isString} from '../../utilities/core.utility';
 import {CasesTable, type ValidatorCaseRow} from '../../validator-page/cases-table';
 import {CodeExample} from '../../validator-page/code-example';
 import {LocaleSwitcher} from '../../validator-page/locale-switcher';
@@ -25,7 +25,7 @@ function describeValue(case_value: EmailCase['value']): string {
   if (isString(case_value) && case_value.length > MAX_SHOWN_VALUE_LENGTH) {
     return `"${case_value.slice(0, SHOWN_VALUE_PREFIX_LENGTH)}…" (${String(case_value.length)} characters)`;
   }
-  return JSON.stringify(case_value);
+  return case_value === undefined ? 'undefined' : JSON.stringify(case_value);
 }
 
 function toCaseRow(email_case: EmailCase): ValidatorCaseRow {
@@ -33,7 +33,8 @@ function toCaseRow(email_case: EmailCase): ValidatorCaseRow {
     description: email_case.description,
     value: describeValue(email_case.value),
     options: email_case.strict ? 'strict' : '',
-    isValid: email_case.isValid
+    isValid: email_case.isValid,
+    isTextValue: !isNumber(email_case.value)
   };
 }
 

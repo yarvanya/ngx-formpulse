@@ -87,7 +87,7 @@ test.describe('fpIban page', () => {
     test('rejects the print notation in strict mode', async ({page}) => {
       await typeInBothFields(page, UKRAINIAN_PRINT_IBAN);
       await page.getByRole('switch', {name: 'Strict matching'}).click();
-      await expectBothErrors(page, 'An IBAN contains only letters and digits.');
+      await expectBothErrors(page, 'Enter the IBAN without spaces, in capital letters.');
       await expect(page.getByRole('figure').filter({hasText: 'Signal Forms'})).toContainText('fpIban(path.iban, {strict: true})');
     });
 

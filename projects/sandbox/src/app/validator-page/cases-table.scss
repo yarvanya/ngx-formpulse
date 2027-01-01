@@ -25,3 +25,8 @@ table {
 .result-valid {
   color: var(--fp-valid);
 }
+
+.not-text-value {
+  font-size: 0.875rem;
+  color: var(--mat-sys-on-surface-variant);
+}

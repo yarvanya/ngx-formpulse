@@ -1,12 +1,12 @@
 import {FpCountry} from '../../../lib/enums/fp-country';
 import {POST_CODE_DATA_SOURCE, POST_CODE_RULES} from '../../../lib/validators/post-code/post-code.data';
 
-const MINIMUM_COUNTRY_COUNT = 170;
+const COUNTRY_COUNT = 180;
 const COUNTRY_CODES = new Set<string>(Object.values(FpCountry));
 
 describe('POST_CODE_RULES', () => {
   it('covers the countries with postal codes in the data source', () => {
-    expect(Object.keys(POST_CODE_RULES).length).toBeGreaterThan(MINIMUM_COUNTRY_COUNT);
+    expect(Object.keys(POST_CODE_RULES)).toHaveLength(COUNTRY_COUNT);
   });
 
   it('uses only FpCountry codes', () => {
@@ -32,7 +32,7 @@ describe('POST_CODE_RULES', () => {
 });
 
 describe('POST_CODE_DATA_SOURCE', () => {
-  it('records Google libaddressinput under Apache-2.0', () => {
-    expect(POST_CODE_DATA_SOURCE).toMatchObject({name: 'Google libaddressinput', license: 'Apache-2.0', commit: '5ef3a927bdd6002bf25c5c09029347bebf57a57b'});
+  it('records the Google address metadata under CC-BY-4.0', () => {
+    expect(POST_CODE_DATA_SOURCE).toMatchObject({name: 'Google address metadata (libaddressinput)', url: 'https://chromium-i18n.appspot.com/ssl-address/data', license: 'CC-BY-4.0'});
   });
 });

@@ -38,6 +38,7 @@ describe('fpLocalePl', () => {
     expect(fpLocalePl.messages.fpIban({reason: 'checksum', country: null, length: null})).toBe('Ten numer IBAN jest nieprawidłowy. Sprawdź, czy każdy znak został wpisany poprawnie.');
     expect(fpLocalePl.messages.fpIban({reason: 'country', country: null, length: null})).toBe('Sprawdź kod kraju na początku numeru IBAN.');
     expect(fpLocalePl.messages.fpIban({reason: 'countryNotAllowed', country: null, length: null})).toBe('Numery IBAN z tego kraju nie są akceptowane.');
+    expect(fpLocalePl.messages.fpIban({reason: 'notation', country: null, length: null})).toBe('Wpisz IBAN bez spacji, wielkimi literami.');
     expect(fpLocalePl.messages.fpIban({reason: 'structure', country: null, length: null})).toBe('Niektóre znaki tego numeru IBAN są w niewłaściwym miejscu.');
   });
 

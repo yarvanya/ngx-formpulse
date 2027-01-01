@@ -5,6 +5,21 @@ All notable changes to `ngx-formpulse` are documented here. The project follows
 
 ## Unreleased
 
+### Changed
+
+- FP-6: `FpCountry` includes `XK` (Kosovo); fpIban, fpPostCode and fpMobilePhone (`fpMobilePhoneXk`) validate it.
+- FP-6: fpPostCode uses the current Google address metadata (CC BY 4.0) instead of outdated test data: 180 countries,
+  e.g. South Korean five-digit codes and Irish Eircodes; a non-text value is invalid for every country; the country
+  check runs only in development mode.
+- FP-6: fpIban follows the IBAN Registry (89 countries: BI, DJ, FK, HN added; French overseas and Åland prefixes
+  removed) and the SEPA zone (AL, MD, ME, MK, RS added); Czech and Slovak check digits use the full weighted sum;
+  letters in a BBAN no longer cause a false `checksum`; new reason `notation` for spaces or lower case in strict
+  mode; development warning for `sepa: true` with a country outside SEPA.
+- FP-6: fpRequired treats typed arrays, `ArrayBuffer`, boxed values, collections from another frame and text of
+  zero-width characters by their content; the Reactive Forms recipe for the required marker is
+  `[fpRequired(), Validators.required]`.
+- FP-6: wording: pt "Introduza", uk "правильний"/"правильну", "surrounding whitespace" in fpEmail docs.
+
 ### Added
 
 - FP-5: `fpMobilePhone` validator for Reactive Forms and Signal Forms: mobile-number rules of 242 countries from

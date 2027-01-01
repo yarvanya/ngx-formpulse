@@ -31,9 +31,8 @@ const CROATIAN_BANK_CONTROL = 6;
 const CROATIAN_ACCOUNT_START = 7;
 const CROATIAN_ACCOUNT_CONTROL = 16;
 const CZECH_SLOVAK_PREFIX_START = 4;
-const CZECH_SLOVAK_PREFIX_CONTROL = 9;
 const CZECH_SLOVAK_SUFFIX_START = 10;
-const CZECH_SLOVAK_SUFFIX_CONTROL = 19;
+const CZECH_SLOVAK_END = 20;
 const ESTONIAN_START = 2;
 const ESTONIAN_CONTROL = 15;
 const NORWEGIAN_CONTROL = 10;
@@ -72,7 +71,7 @@ export function computeModulo97(digits: string): number {
 }
 
 function checkModulo97(bban: string): boolean {
-  return computeModulo97(bban) === 1;
+  return computeModulo97(toIbanDigits(bban)) === 1;
 }
 
 function checkBelgian(bban: string): boolean {
@@ -108,10 +107,9 @@ function checkCroatian(bban: string): boolean {
 }
 
 function checkCzechSlovak(bban: string): boolean {
-  const prefix = bban.slice(CZECH_SLOVAK_PREFIX_START, CZECH_SLOVAK_PREFIX_CONTROL);
-  const suffix = bban.slice(CZECH_SLOVAK_SUFFIX_START, CZECH_SLOVAK_SUFFIX_CONTROL);
-  return digitAt(bban, CZECH_SLOVAK_PREFIX_CONTROL) === elevenDigit(weightedSum(prefix, CZECH_SLOVAK_PREFIX_WEIGHTS))
-    && digitAt(bban, CZECH_SLOVAK_SUFFIX_CONTROL) === elevenDigit(weightedSum(suffix, CZECH_SLOVAK_SUFFIX_WEIGHTS));
+  const prefix = bban.slice(CZECH_SLOVAK_PREFIX_START, CZECH_SLOVAK_SUFFIX_START);
+  const accountNumber = bban.slice(CZECH_SLOVAK_SUFFIX_START, CZECH_SLOVAK_END);
+  return weightedSum(prefix, CZECH_SLOVAK_PREFIX_WEIGHTS) % MOD_11 === 0 && weightedSum(accountNumber, CZECH_SLOVAK_SUFFIX_WEIGHTS) % MOD_11 === 0;
 }
 
 function checkEstonian(bban: string): boolean {

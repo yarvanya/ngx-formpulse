@@ -21,7 +21,7 @@
     "limit": "1 KB"
   },
   {
-    "name": "core + fpPostCode (validator and data for 174 countries)",
+    "name": "core + fpPostCode (validator and data for 180 countries)",
     "path": "dist/ngx-formpulse/fesm2022/ngx-formpulse.mjs",
     "import": "{provideFormPulse, fpPostCode}",
     "ignore": [
@@ -29,7 +29,7 @@
       "@angular/forms"
     ],
     "gzip": true,
-    "limit": "6 KB"
+    "limit": "6.5 KB"
   },
   {
     "name": "core + fpEmail (validator and the shared message runtime)",
@@ -54,7 +54,7 @@
     "limit": "2.5 KB"
   },
   {
-    "name": "core + fpIban (validator and data for 97 countries)",
+    "name": "core + fpIban (validator and data for 89 countries)",
     "path": "dist/ngx-formpulse/fesm2022/ngx-formpulse.mjs",
     "import": "{provideFormPulse, fpIban}",
     "ignore": [

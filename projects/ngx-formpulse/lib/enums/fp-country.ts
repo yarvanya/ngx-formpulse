@@ -1,5 +1,6 @@
 /**
- * Country codes accepted by FormPulse validators: every officially assigned ISO 3166-1 alpha-2 code.
+ * Country codes accepted by FormPulse validators: every officially assigned ISO 3166-1 alpha-2 code, plus `XK`
+ * (Kosovo), the user-assigned code used by SWIFT, the IBAN Registry, the EU and address and phone data.
  *
  * Countries are always passed as enum members, never as free-form strings.
  *
@@ -255,6 +256,7 @@ export enum FpCountry {
   VU = 'VU',
   WF = 'WF',
   WS = 'WS',
+  XK = 'XK',
   YE = 'YE',
   YT = 'YT',
   ZA = 'ZA',

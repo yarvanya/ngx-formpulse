@@ -56,7 +56,7 @@ test.describe('fpEmail page', () => {
     await expect(page.getByRole('table', {name: 'Email rules compared'})).toContainText('Top-level domain required (user@company)');
     const messagesTable = page.getByRole('table', {name: 'Built-in fpEmail messages'});
     await expect(messagesTable.getByRole('row')).toHaveCount(MESSAGE_TABLE_ROW_COUNT);
-    await expect(messagesTable).toContainText('Введіть коректну адресу електронної пошти, наприклад name@example.com.');
+    await expect(messagesTable).toContainText('Введіть правильну адресу електронної пошти, наприклад name@example.com.');
   });
 
   test.describe('Examples', () => {
@@ -74,6 +74,7 @@ test.describe('fpEmail page', () => {
     test('rejects an address without a top-level domain', async ({page}) => {
       await typeInBothFields(page, 'name@company');
       await expect(page.getByLabel(REACTIVE_LABEL)).toHaveAttribute('aria-invalid', 'true');
+      await expect(page.getByLabel(SIGNAL_LABEL)).toHaveAttribute('aria-invalid', 'true');
       await expectBothErrors(page, ENGLISH_MESSAGE);
     });
 
@@ -93,7 +94,7 @@ test.describe('fpEmail page', () => {
     test('shows the message in the selected language', async ({page}) => {
       await selectOption(page, 'Message language', 'Ukrainian');
       await typeInBothFields(page, 'name@company');
-      await expectBothErrors(page, 'Введіть коректну адресу електронної пошти, наприклад name@example.com.');
+      await expectBothErrors(page, 'Введіть правильну адресу електронної пошти, наприклад name@example.com.');
       await expect(page.getByRole('figure').filter({hasText: 'Reactive Forms'})).toContainText('fpEmail({locale: FpLocale.Uk})');
     });
 
