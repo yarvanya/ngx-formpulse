@@ -4,10 +4,11 @@ import type {FpIbanError} from '../../lib/validators/iban/iban';
 import type {FpMobilePhoneError} from '../../lib/validators/mobile-phone/mobile-phone';
 import type {FpPostCodeError} from '../../lib/validators/post-code/post-code';
 import type {FpRequiredError} from '../../lib/validators/required/required';
+import type {FpUrlError} from '../../lib/validators/url/url';
 
 describe('FpErrorMap', () => {
   it('lists every validator key', () => {
-    expectTypeOf<FpValidatorKey>().toEqualTypeOf<'fpEmail' | 'fpIban' | 'fpMobilePhone' | 'fpPostCode' | 'fpRequired'>();
+    expectTypeOf<FpValidatorKey>().toEqualTypeOf<'fpEmail' | 'fpIban' | 'fpMobilePhone' | 'fpPostCode' | 'fpRequired' | 'fpUrl'>();
   });
 
   it('maps each key to its error type', () => {
@@ -16,5 +17,6 @@ describe('FpErrorMap', () => {
     expectTypeOf<FpErrorMap['fpMobilePhone']>().toEqualTypeOf<FpMobilePhoneError>();
     expectTypeOf<FpErrorMap['fpPostCode']>().toEqualTypeOf<FpPostCodeError>();
     expectTypeOf<FpErrorMap['fpRequired']>().toEqualTypeOf<FpRequiredError>();
+    expectTypeOf<FpErrorMap['fpUrl']>().toEqualTypeOf<FpUrlError>();
   });
 });

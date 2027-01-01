@@ -6,10 +6,11 @@ import type {FpIbanError} from '../../lib/validators/iban/iban';
 import type {FpMobilePhoneError} from '../../lib/validators/mobile-phone/mobile-phone';
 import type {FpPostCodeError} from '../../lib/validators/post-code/post-code';
 import type {FpRequiredError} from '../../lib/validators/required/required';
+import type {FpUrlError} from '../../lib/validators/url/url';
 
 describe('FpLocalePack', () => {
   it('requires a message for every validator', () => {
-    expectTypeOf<FpLocaleMessages>().toEqualTypeOf<{readonly fpEmail: FpMessage<FpEmailError>; readonly fpIban: FpMessage<FpIbanError>; readonly fpMobilePhone: FpMessage<FpMobilePhoneError>; readonly fpPostCode: FpMessage<FpPostCodeError>; readonly fpRequired: FpMessage<FpRequiredError>}>();
+    expectTypeOf<FpLocaleMessages>().toEqualTypeOf<{readonly fpEmail: FpMessage<FpEmailError>; readonly fpIban: FpMessage<FpIbanError>; readonly fpMobilePhone: FpMessage<FpMobilePhoneError>; readonly fpPostCode: FpMessage<FpPostCodeError>; readonly fpRequired: FpMessage<FpRequiredError>; readonly fpUrl: FpMessage<FpUrlError>}>();
     expectTypeOf({}).not.toExtend<FpLocaleMessages>();
   });
 
