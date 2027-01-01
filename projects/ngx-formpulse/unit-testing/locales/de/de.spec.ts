@@ -70,4 +70,15 @@ describe('fpLocaleDe', () => {
     expect(fpLocaleDe.messages.fpUrl({reason: 'port', protocols})).toBe('Geben Sie einen Port von 1 bis 65535 ein.');
     expect(fpLocaleDe.messages.fpUrl({reason: 'format', protocols})).toBe('Geben Sie eine Webadresse ein, z. B. https://example.com.');
   });
+
+  it('translates fpPassword needs with plural forms', () => {
+    const requirements = {minLength: 12, maxLength: 64, minLowercase: 1, minUppercase: 2, minDigits: 5, minSymbols: 1, maxRepeatedCharacters: null};
+    expect(fpLocaleDe.messages.fpPassword({reasons: ['minLength', 'lowercase', 'uppercase', 'digit', 'symbol'], requirements})).toBe('Verwenden Sie mindestens 12 Zeichen, 1 Kleinbuchstaben, 2 Großbuchstaben, 5 Ziffern und 1 Sonderzeichen.');
+  });
+
+  it('translates every other fpPassword reason', () => {
+    const requirements = {minLength: 8, maxLength: 64, minLowercase: 0, minUppercase: 0, minDigits: 0, minSymbols: 0, maxRepeatedCharacters: 3};
+    expect(fpLocaleDe.messages.fpPassword({reasons: ['maxLength', 'whitespace', 'unicode', 'repeated', 'common'], requirements})).toBe('Verwenden Sie höchstens 64 Zeichen. Entfernen Sie die Leerzeichen. Verwenden Sie nur lateinische Buchstaben, Ziffern und Sonderzeichen. Wiederholen Sie ein Zeichen nicht mehr als 3 Mal hintereinander. Dieses Passwort ist zu verbreitet, wählen Sie ein anderes.');
+    expect(fpLocaleDe.messages.fpPassword({reasons: ['format'], requirements})).toBe('Geben Sie ein Passwort ein.');
+  });
 });
