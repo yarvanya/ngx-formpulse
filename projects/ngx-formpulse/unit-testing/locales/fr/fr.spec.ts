@@ -38,6 +38,7 @@ describe('fpLocaleFr', () => {
     expect(fpLocaleFr.messages.fpIban({reason: 'checksum', country: null, length: null})).toBe('Cet IBAN n’est pas valide. Vérifiez que chaque caractère est correctement saisi.');
     expect(fpLocaleFr.messages.fpIban({reason: 'country', country: null, length: null})).toBe('Vérifiez le code pays au début de l’IBAN.');
     expect(fpLocaleFr.messages.fpIban({reason: 'countryNotAllowed', country: null, length: null})).toBe('Les IBAN de ce pays ne sont pas acceptés.');
+    expect(fpLocaleFr.messages.fpIban({reason: 'notation', country: null, length: null})).toBe('Saisissez l’IBAN sans espaces, en majuscules.');
     expect(fpLocaleFr.messages.fpIban({reason: 'structure', country: null, length: null})).toBe('Certains caractères de cet IBAN ne sont pas à leur place.');
   });
 

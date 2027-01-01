@@ -44,5 +44,10 @@ export const POST_CODE_CASES: readonly PostCodeCase[] = [
   {description: 'British postcode with a non-ASCII long s', value: 'ſw1a 1aa', country: FpCountry.GB, strict: false, isValid: false},
   {description: 'British postcode with two inner spaces', value: 'SW1A  1AA', country: FpCountry.GB, strict: false, isValid: false},
   {description: 'British postcode in lower case in any-country mode', value: 'sw1a 1aa', country: null, strict: false, isValid: true},
-  {description: 'any value for a country missing from the data', value: 'ANYTHING', country: FpCountry.CU, strict: false, isValid: true}
+  {description: 'a number for a country without postal codes', value: UNSUPPORTED_NUMBER_VALUE, country: FpCountry.AE, strict: false, isValid: false},
+  {description: 'South Korean postal code of five digits', value: '03187', country: FpCountry.KR, strict: false, isValid: true},
+  {description: 'South Korean postal code of the old six-digit format', value: '110-110', country: FpCountry.KR, strict: false, isValid: false},
+  {description: 'Irish Eircode', value: 'A65 F4E2', country: FpCountry.IE, strict: false, isValid: true},
+  {description: 'Irish Eircode of wrong length', value: 'A65 F4E', country: FpCountry.IE, strict: false, isValid: false},
+  {description: 'Kosovo postal code', value: '10000', country: FpCountry.XK, strict: false, isValid: true}
 ];

@@ -64,7 +64,7 @@ describe('fpIban (Signal Forms)', () => {
     const ibanField = createIbanField('de89 3704 0044 0532 0130 00', (schema_path) => {
       fpIban(schema_path, FpCountry.DE, () => ({strict: isStrict()}));
     });
-    expect(ibanField().errors()).toMatchObject([{reason: 'characters'}]);
+    expect(ibanField().errors()).toMatchObject([{reason: 'notation'}]);
     isStrict.set(false);
     expect(ibanField().errors()).toEqual([]);
   });

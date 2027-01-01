@@ -19,6 +19,7 @@ describe('checkPostCode', () => {
   });
 
   afterEach(() => {
+    vi.unstubAllGlobals();
     resetFormPulseConfig();
     resetDevelopmentWarnings();
     vi.restoreAllMocks();
@@ -44,19 +45,21 @@ describe('checkPostCode', () => {
     expect(checkPostCode('   ', FpCountry.AE, {})).toEqual({country: FpCountry.AE, examples: [], message: 'Enter a valid postal code.'});
   });
 
-  it('uses the generic message when the country has no examples', () => {
-    expect(checkPostCode('1234', FpCountry.CC, {})?.message).toBe('Enter a valid postal code.');
-  });
-
   it('uses the inline message and locale', () => {
     setFormPulseConfig({locales: [fpLocaleUk]});
-    expect(checkPostCode(INVALID_UKRAINIAN_VALUE, FpCountry.UA, {locale: FpLocale.Uk})?.message).toBe(`Введіть коректний поштовий індекс, наприклад ${UKRAINIAN_FIRST_EXAMPLE}.`);
+    expect(checkPostCode(INVALID_UKRAINIAN_VALUE, FpCountry.UA, {locale: FpLocale.Uk})?.message).toBe(`Введіть правильний поштовий індекс, наприклад ${UKRAINIAN_FIRST_EXAMPLE}.`);
     expect(checkPostCode(INVALID_UKRAINIAN_VALUE, FpCountry.UA, {message: 'Wrong code, try {examples}.'})?.message).toBe('Wrong code, try 15432, 01055, 01001.');
   });
 
   it.each(['constructor', '__proto__', 'XX'])('accepts any value and warns for the unknown country "%s" without throwing', (untyped_country) => {
     expect(checkWithUntypedCountry(untyped_country)).toBeNull();
     expect(console.warn).toHaveBeenCalledExactlyOnceWith(`[FormPulse] fpPostCode received "${untyped_country}", which is not an FpCountry member, so any value is accepted.`);
+  });
+
+  it('skips the country check in production mode', () => {
+    vi.stubGlobal('ngDevMode', false);
+    expect(checkWithUntypedCountry('XX')).toBeNull();
+    expect(console.warn).not.toHaveBeenCalled();
   });
 
   it('does not warn for a known country', () => {

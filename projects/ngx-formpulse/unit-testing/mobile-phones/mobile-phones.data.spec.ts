@@ -3,7 +3,7 @@ import {FpPhonePrefix, FpPhoneRequirement} from '../../lib/enums/fp-phone-format
 import {fpMobilePhoneAll, fpMobilePhoneUa, MOBILE_PHONE_DATA_SOURCE} from '../../lib/mobile-phones/mobile-phones.data';
 import {checkMobilePhone, type FpMobilePhoneOptions} from '../../lib/validators/mobile-phone/mobile-phone';
 
-const COUNTRY_COUNT = 242;
+const COUNTRY_COUNT = 243;
 const INVALID_PHONE_TEXT = 'phone';
 const UKRAINIAN_MOBILE_LENGTH = 9;
 const COUNTRY_CODES = new Set<string>(Object.values(FpCountry));

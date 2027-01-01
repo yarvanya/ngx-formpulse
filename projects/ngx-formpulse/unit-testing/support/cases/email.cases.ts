@@ -1,6 +1,6 @@
 export interface EmailCase {
   readonly description: string;
-  readonly value: string | number | null;
+  readonly value: string | number | null | undefined;
   readonly strict: boolean;
   readonly isValid: boolean;
 }
@@ -12,6 +12,7 @@ const LAST_LABEL_LENGTH_AT_EMAIL_LIMIT = 57;
 
 const LONGEST_LOCAL_PART = 'a'.repeat(MAX_LOCAL_PART_LENGTH);
 const LONGEST_LABEL = 'b'.repeat(MAX_LABEL_LENGTH);
+const LONGEST_TOP_LEVEL_DOMAIN = 'c'.repeat(MAX_LABEL_LENGTH);
 const DOMAIN_AT_EMAIL_LIMIT = `${LONGEST_LABEL}.${LONGEST_LABEL}.${'c'.repeat(LAST_LABEL_LENGTH_AT_EMAIL_LIMIT)}.com`;
 const DOMAIN_OVER_EMAIL_LIMIT = `${LONGEST_LABEL}.${LONGEST_LABEL}.${'c'.repeat(LAST_LABEL_LENGTH_AT_EMAIL_LIMIT + 1)}.com`;
 
@@ -55,8 +56,15 @@ export const EMAIL_CASES: readonly EmailCase[] = [
   {description: 'Cyrillic top-level domain', value: 'name@example.укр', strict: false, isValid: false},
   {description: 'surrounding spaces', value: ' name@example.com ', strict: false, isValid: true},
   {description: 'surrounding spaces in strict mode', value: ' name@example.com ', strict: true, isValid: false},
+  {description: 'surrounding tab and line break', value: '\tname@example.com\n', strict: false, isValid: true},
+  {description: 'plain address in strict mode', value: 'name@example.com', strict: true, isValid: true},
+  {description: 'top-level domain of 63 letters', value: `name@example.${LONGEST_TOP_LEVEL_DOMAIN}`, strict: false, isValid: true},
+  {description: 'top-level domain of 64 letters', value: `name@example.${LONGEST_TOP_LEVEL_DOMAIN}c`, strict: false, isValid: false},
+  {description: 'punycode top-level domain ending with a hyphen', value: 'name@example.xn--j1amh-', strict: false, isValid: false},
+  {description: 'bare punycode prefix as top-level domain', value: 'name@example.xn--', strict: false, isValid: false},
   {description: 'spaces only', value: '   ', strict: false, isValid: false},
   {description: 'an empty value', value: '', strict: false, isValid: true},
   {description: 'null', value: null, strict: false, isValid: true},
+  {description: 'undefined', value: undefined, strict: false, isValid: true},
   {description: 'a number instead of text', value: UNSUPPORTED_NUMBER_VALUE, strict: false, isValid: false}
 ];

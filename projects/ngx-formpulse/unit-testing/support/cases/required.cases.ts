@@ -13,6 +13,10 @@ const NEGATIVE_NUMBER = -5;
 const INVALID_DATE_TEXT = 'not a date';
 const VALID_DATE_TEXT = '2026-11-28';
 
+function createForeignCollection(tag: string, size: number): object {
+  return {size, [Symbol.toStringTag]: tag};
+}
+
 function createFileList(file_count: number): ArrayLike<string> {
   const fileList = {length: file_count, [Symbol.toStringTag]: 'FileList'};
   return fileList;
@@ -49,5 +53,17 @@ export const REQUIRED_CASES: readonly RequiredCase[] = [
   {description: 'valid date', value: new Date(VALID_DATE_TEXT), valueLabel: `new Date('${VALID_DATE_TEXT}')`, kind: 'other', isValid: true},
   {description: 'empty object', value: {}, valueLabel: '{}', kind: 'other', isValid: true},
   {description: 'selected record', value: {id: 1}, valueLabel: '{id: 1}', kind: 'other', isValid: true},
-  {description: 'zero as a big integer', value: 0n, valueLabel: '0n', kind: 'other', isValid: true}
+  {description: 'zero as a big integer', value: 0n, valueLabel: '0n', kind: 'other', isValid: true},
+  {description: 'zero-width characters only', value: '\u200B\u200D\uFEFF', valueLabel: '\'\\u200B\\u200D\\uFEFF\'', kind: 'text', isValid: false},
+  {description: 'text with a zero-width joiner', value: 'a\u200Db', valueLabel: '\'a\\u200Db\'', kind: 'text', isValid: true},
+  {description: 'empty typed array', value: new Uint8Array(), valueLabel: 'new Uint8Array()', kind: 'other', isValid: false},
+  {description: 'typed array with a byte', value: new Uint8Array([0]), valueLabel: 'new Uint8Array([0])', kind: 'other', isValid: true},
+  {description: 'empty ArrayBuffer', value: new ArrayBuffer(0), valueLabel: 'new ArrayBuffer(0)', kind: 'other', isValid: false},
+  {description: 'ArrayBuffer with a byte', value: new ArrayBuffer(1), valueLabel: 'new ArrayBuffer(1)', kind: 'other', isValid: true},
+  {description: 'boxed empty text', value: new String(''), valueLabel: 'new String(\'\')', kind: 'other', isValid: false},
+  {description: 'boxed text', value: new String('Ivan'), valueLabel: 'new String(\'Ivan\')', kind: 'other', isValid: true},
+  {description: 'boxed not a number', value: new Number(Number.NaN), valueLabel: 'new Number(NaN)', kind: 'other', isValid: false},
+  {description: 'boxed zero', value: new Number(0), valueLabel: 'new Number(0)', kind: 'other', isValid: true},
+  {description: 'empty Set from another frame', value: createForeignCollection('Set', 0), valueLabel: 'Set of another frame (0 items)', kind: 'other', isValid: false},
+  {description: 'Map from another frame with an entry', value: createForeignCollection('Map', 1), valueLabel: 'Map of another frame (1 entry)', kind: 'other', isValid: true}
 ];

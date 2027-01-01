@@ -14,15 +14,15 @@ describe('fpLocalePt', () => {
   });
 
   it('translates fpPostCode with an example', () => {
-    expect(fpLocalePt.messages.fpPostCode({country: FpCountry.UA, examples: ['01001']})).toBe('Insira um código postal válido, por exemplo 01001.');
+    expect(fpLocalePt.messages.fpPostCode({country: FpCountry.UA, examples: ['01001']})).toBe('Introduza um código postal válido, por exemplo 01001.');
   });
 
   it('translates fpPostCode without an example', () => {
-    expect(fpLocalePt.messages.fpPostCode({country: null, examples: []})).toBe('Insira um código postal válido.');
+    expect(fpLocalePt.messages.fpPostCode({country: null, examples: []})).toBe('Introduza um código postal válido.');
   });
 
   it('translates fpEmail', () => {
-    expect(fpLocalePt.messages.fpEmail).toBe('Insira um endereço de e-mail válido, por exemplo name@example.com.');
+    expect(fpLocalePt.messages.fpEmail).toBe('Introduza um endereço de e-mail válido, por exemplo name@example.com.');
   });
 
   it('translates fpRequired', () => {
@@ -38,6 +38,7 @@ describe('fpLocalePt', () => {
     expect(fpLocalePt.messages.fpIban({reason: 'checksum', country: null, length: null})).toBe('Este IBAN não é válido. Verifique se cada carácter foi introduzido corretamente.');
     expect(fpLocalePt.messages.fpIban({reason: 'country', country: null, length: null})).toBe('Verifique o código do país no início do IBAN.');
     expect(fpLocalePt.messages.fpIban({reason: 'countryNotAllowed', country: null, length: null})).toBe('Não são aceites IBAN deste país.');
+    expect(fpLocalePt.messages.fpIban({reason: 'notation', country: null, length: null})).toBe('Introduza o IBAN sem espaços, em maiúsculas.');
     expect(fpLocalePt.messages.fpIban({reason: 'structure', country: null, length: null})).toBe('Alguns caracteres deste IBAN não estão no lugar certo.');
   });
 

@@ -58,8 +58,8 @@ describe('checkIban', () => {
     expect(checkIban('QQ213223130000026007233566001', null, {})).toMatchObject({reason: 'country', country: null, length: null});
   });
 
-  it('reports no country for a Kosovo IBAN outside the allowed countries', () => {
-    expect(checkIban('XK051212012345678906', FpCountry.DE, {})).toMatchObject({reason: 'countryNotAllowed', country: null, length: KOSOVO_IBAN_LENGTH});
+  it('reports Kosovo for a Kosovo IBAN outside the allowed countries', () => {
+    expect(checkIban('XK051212012345678906', FpCountry.DE, {})).toMatchObject({reason: 'countryNotAllowed', country: FpCountry.XK, length: KOSOVO_IBAN_LENGTH});
   });
 
   it('treats an empty list as any country', () => {
@@ -69,6 +69,16 @@ describe('checkIban', () => {
   it('combines a country list with the SEPA zone', () => {
     expect(checkIban(UKRAINIAN_IBAN, [FpCountry.UA, FpCountry.DE], {sepa: true})?.reason).toBe('countryNotAllowed');
     expect(checkIban('DE89370400440532013000', [FpCountry.UA, FpCountry.DE], {sepa: true})).toBeNull();
+  });
+
+  it('warns once about a requested country outside the SEPA zone when sepa is set', () => {
+    expect(checkIban(UKRAINIAN_IBAN, FpCountry.UA, {sepa: true})?.reason).toBe('countryNotAllowed');
+    checkIban(UKRAINIAN_IBAN, FpCountry.UA, {sepa: true});
+    expect(console.warn).toHaveBeenCalledExactlyOnceWith('[FormPulse] fpIban received UA with sepa: true, but UA is outside the SEPA zone, so no IBAN of it is valid.');
+  });
+
+  it('reports the notation reason with the country in strict mode', () => {
+    expect(checkIban('UA21 3223 1300 0002 6007 2335 6600 1', null, {strict: true})).toMatchObject({reason: 'notation', country: FpCountry.UA, message: 'Enter the IBAN without spaces, in capital letters.'});
   });
 
   it('warns once about a requested country without IBANs and rejects every value', () => {
