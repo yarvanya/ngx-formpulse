@@ -36,7 +36,7 @@ describe('fpPostCode (Reactive Forms)', () => {
     expectTypeOf(fpPostCode).toBeCallableWith(FpCountry.UA, {strict: true, locale: FpLocale.Uk});
     expectTypeOf(fpPostCode).toBeCallableWith(null, {strict: true});
     expectTypeOf(fpPostCode).toBeCallableWith({message: 'Wrong code.'});
-    expectTypeOf<'UA'>().not.toExtend<FpCountry | FpPostCodeOptions | null | undefined>();
+    expectTypeOf<'UK'>().not.toExtend<FpCountry | FpPostCodeOptions | null | undefined>();
     expectTypeOf<{strict: 'yes'}>().not.toExtend<FpPostCodeOptions>();
     expectTypeOf(fpPostCode(FpCountry.UA)).toEqualTypeOf<ValidatorFn>();
   });

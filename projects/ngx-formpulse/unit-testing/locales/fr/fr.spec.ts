@@ -6,7 +6,7 @@ import {fpLocaleFr} from '../../../lib/locales/fr/fr';
 describe('fpLocaleFr', () => {
   it('declares the fr locale', () => {
     expect(fpLocaleFr.locale).toBe(FpLocale.Fr);
-    expectTypeOf(fpLocaleFr.locale).toEqualTypeOf<FpLocale.Fr>();
+    expectTypeOf(fpLocaleFr.locale).toEqualTypeOf<typeof FpLocale.Fr>();
   });
 
   it('satisfies FpLocalePack', () => {

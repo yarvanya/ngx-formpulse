@@ -19,8 +19,8 @@ describe('renderMobilePhoneData', () => {
   ], DATA_SOURCE);
 
   it('renders one named rule per country with an anchored pattern', () => {
-    expect(renderedModule).toContain('export const fpMobilePhoneUa: FpMobilePhoneRule = {country: \'UA\' as FpCountry, callingCode: \'380\', nationalPrefix: \'0\', pattern: /^(?:790\\d{6}|(?:39|50)\\d{7})$/, lengths: [9], example: \'501234567\'};');
-    expect(renderedModule).toContain('export const fpMobilePhoneAl: FpMobilePhoneRule = {country: \'AL\' as FpCountry, callingCode: \'355\', nationalPrefix: \'\', pattern: /^(?:6[7-9]\\d{7})$/, lengths: [8, 9], example: \'672123456\'};');
+    expect(renderedModule).toContain('export const fpMobilePhoneUa: FpMobilePhoneRule = {country: \'UA\', callingCode: \'380\', nationalPrefix: \'0\', pattern: /^(?:790\\d{6}|(?:39|50)\\d{7})$/, lengths: [9], example: \'501234567\'};');
+    expect(renderedModule).toContain('export const fpMobilePhoneAl: FpMobilePhoneRule = {country: \'AL\', callingCode: \'355\', nationalPrefix: \'\', pattern: /^(?:6[7-9]\\d{7})$/, lengths: [8, 9], example: \'672123456\'};');
   });
 
   it('documents every rule', () => {
@@ -31,7 +31,7 @@ describe('renderMobilePhoneData', () => {
   it('renders the list of every rule and the data source', () => {
     expect(renderedModule).toContain('export const fpMobilePhoneAll: readonly FpMobilePhoneRule[] = [\n  fpMobilePhoneAl,\n  fpMobilePhoneUa\n];');
     expect(renderedModule).toContain('export const MOBILE_PHONE_DATA_SOURCE = {\n  name: \'Google libphonenumber\',');
-    expect(renderedModule.startsWith('import type {FpCountry, FpMobilePhoneRule} from \'ngx-formpulse\';\n')).toBe(true);
+    expect(renderedModule.startsWith('import type {FpMobilePhoneRule} from \'ngx-formpulse\';\n')).toBe(true);
   });
 });
 

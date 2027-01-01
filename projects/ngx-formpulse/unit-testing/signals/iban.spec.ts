@@ -82,6 +82,6 @@ describe('fpIban (Signal Forms)', () => {
   it('types the parameters', () => {
     expectTypeOf<Parameters<typeof fpIban<string>>[1]>().toEqualTypeOf<FpIbanCountries | (() => FpIbanCountries)>();
     expectTypeOf<Parameters<typeof fpIban<string>>[2]>().toEqualTypeOf<FpIbanOptions | (() => FpIbanOptions) | undefined>();
-    expectTypeOf<'UA'>().not.toExtend<Parameters<typeof fpIban<string>>[1]>();
+    expectTypeOf<'UK'>().not.toExtend<Parameters<typeof fpIban<string>>[1]>();
   });
 });
