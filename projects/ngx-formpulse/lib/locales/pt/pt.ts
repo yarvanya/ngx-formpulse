@@ -47,12 +47,12 @@ export const fpLocalePt = {
     fpEmail: 'Introduza um endereço de e-mail válido, por exemplo name@example.com.',
     fpRequired: 'Este campo é obrigatório.',
     fpUrl: ({reason, protocols}) => (reason === 'protocol'
-      ? `Comece o endereço com ${new Intl.ListFormat('pt', {type: 'disjunction'}).format(protocols.map((protocol) => `${protocol}://`))}.`
+      ? `Comece o endereço por ${new Intl.ListFormat('pt', {type: 'disjunction'}).format(protocols.map((protocol) => `${protocol}://`))}.`
       : {
           credentials: 'Remova o nome de utilizador e a palavra-passe do endereço.',
           format: 'Introduza um endereço web, por exemplo https://example.com.',
           host: 'Verifique o nome do site, por exemplo example.com.',
-          port: 'A porta é um número de 1 a 65535.'
+          port: 'Introduza uma porta de 1 a 65535.'
         }[reason])
   }
 } as const satisfies FpLocalePack;

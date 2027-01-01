@@ -77,7 +77,6 @@ const MAX_HOST_LENGTH = 253;
 const MAX_LABEL_LENGTH = 63;
 const MIN_LABEL_COUNT = 2;
 const MAX_PORT = 65_535;
-const MAX_IPV4_PART = 255;
 const IPV6_GROUP_COUNT = 8;
 const IPV4_ENDING_GROUP_COUNT = 2;
 const SCHEME_SEPARATOR = '://';
@@ -90,14 +89,16 @@ const IPV6_START = '[';
 const IPV6_END = ']';
 const IPV6_COMPRESSION = '::';
 const LOCALHOST = 'localhost';
-const FORBIDDEN_CHARACTERS = /[\s\p{Cc}<>"`{}|\\^]/u;
+const SUPPORTED_PROTOCOLS: readonly FpUrlProtocol[] = ['https', 'http', 'ftp', 'ftps', 'ws', 'wss'];
+const UNICODE_NORMALIZATION = 'NFKC';
+const FORBIDDEN_CHARACTERS = /[\s\p{Cc}\p{Cf}\p{Cs}<>"`{}|\\^]/u;
 const SCHEME_PREFIX = /^[a-z][a-z\d+.-]*:/i;
 const DIGIT_START = /^\d/;
 const PATH_START = /[/?#]/;
 const BROKEN_ESCAPE = /%(?![\da-f]{2})/i;
-const LABEL_PATTERN = /^[\p{L}\p{M}\p{N}-]+$/u;
+const LABEL_PATTERN = /^[\p{L}\p{N}][\p{L}\p{M}\p{N}-]*$/u;
 const TOP_LEVEL_DOMAIN_PATTERN = /^(?:\p{L}[\p{L}\p{M}]+|xn--[a-z\d-]+)$/iu;
-const IPV4_PATTERN = /^\d{1,3}(?:\.\d{1,3}){3}$/;
+const IPV4_PATTERN = /^(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)(?:\.(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)){3}$/;
 const IPV6_GROUP_PATTERN = /^[\da-f]{1,4}$/i;
 const PORT_PATTERN = /^\d{1,5}$/;
 
@@ -134,20 +135,20 @@ function readScheme(address_text: string, protocols: readonly FpUrlProtocol[], v
 function isValidLabel(label: string): boolean {
   return label.length <= MAX_LABEL_LENGTH
     && LABEL_PATTERN.test(label)
-    && !label.startsWith(HYPHEN)
     && !label.endsWith(HYPHEN);
 }
 
 function isValidDomain(host: string): boolean {
   const labels = host.split(LABEL_SEPARATOR);
   return host.length <= MAX_HOST_LENGTH
+    && host === host.normalize(UNICODE_NORMALIZATION)
     && labels.length >= MIN_LABEL_COUNT
     && labels.every((label) => isValidLabel(label))
     && TOP_LEVEL_DOMAIN_PATTERN.test(host.slice(host.lastIndexOf(LABEL_SEPARATOR) + 1));
 }
 
 function isIpv4Address(host: string): boolean {
-  return IPV4_PATTERN.test(host) && host.split(LABEL_SEPARATOR).every((part) => Number(part) <= MAX_IPV4_PART);
+  return IPV4_PATTERN.test(host);
 }
 
 function countIpv6Groups(address_part: string): number | null {
@@ -236,11 +237,16 @@ function findUrlFailure(control_value: unknown, protocols: readonly FpUrlProtoco
 }
 
 function readProtocols(validator_options: FpUrlOptions): readonly FpUrlProtocol[] {
-  const protocols = validator_options.protocols ?? DEFAULT_URL_PROTOCOLS;
+  const requestedProtocols = [...new Set(validator_options.protocols ?? DEFAULT_URL_PROTOCOLS)];
+  const protocols = requestedProtocols.filter((protocol) => SUPPORTED_PROTOCOLS.includes(protocol));
+  const ignoredProtocols = requestedProtocols.filter((protocol) => !SUPPORTED_PROTOCOLS.includes(protocol));
+  if (ignoredProtocols.length > 0) {
+    warnOnceInDevelopment(`fpUrl accepts only ${SUPPORTED_PROTOCOLS.join(', ')}, so it ignores ${ignoredProtocols.join(', ')}.`);
+  }
   if (protocols.length > 0) {
     return protocols;
   }
-  warnOnceInDevelopment('fpUrl received an empty protocols list, so it accepts the default protocols https and http.');
+  warnOnceInDevelopment('fpUrl received no supported protocols, so it accepts the default protocols https and http.');
   return DEFAULT_URL_PROTOCOLS;
 }
 
@@ -254,13 +260,13 @@ function formatEnglishMessage(error_parameters: FpErrorParameters<FpUrlError>): 
       return 'Remove the user name and password from the address.';
     }
     case 'host': {
-      return 'Check the site name, for example example.com.';
+      return 'Check the site name, e.g. example.com.';
     }
     case 'port': {
-      return 'The port is a number from 1 to 65535.';
+      return 'Enter a port from 1 to 65535.';
     }
     case 'format': {
-      return 'Enter a web address, for example https://example.com.';
+      return 'Enter a web address, e.g. https://example.com.';
     }
   }
 }

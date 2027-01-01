@@ -60,14 +60,14 @@ describe('fpLocalePt', () => {
   });
 
   it('translates fpUrl for a missing protocol', () => {
-    expect(fpLocalePt.messages.fpUrl({reason: 'protocol', protocols: [FpUrlProtocol.Https, FpUrlProtocol.Http]})).toBe('Comece o endereço com https:// ou http://.');
+    expect(fpLocalePt.messages.fpUrl({reason: 'protocol', protocols: [FpUrlProtocol.Https, FpUrlProtocol.Http]})).toBe('Comece o endereço por https:// ou http://.');
   });
 
   it('translates fpUrl for every other reason', () => {
     const protocols = [FpUrlProtocol.Https];
     expect(fpLocalePt.messages.fpUrl({reason: 'credentials', protocols})).toBe('Remova o nome de utilizador e a palavra-passe do endereço.');
     expect(fpLocalePt.messages.fpUrl({reason: 'host', protocols})).toBe('Verifique o nome do site, por exemplo example.com.');
-    expect(fpLocalePt.messages.fpUrl({reason: 'port', protocols})).toBe('A porta é um número de 1 a 65535.');
+    expect(fpLocalePt.messages.fpUrl({reason: 'port', protocols})).toBe('Introduza uma porta de 1 a 65535.');
     expect(fpLocalePt.messages.fpUrl({reason: 'format', protocols})).toBe('Introduza um endereço web, por exemplo https://example.com.');
   });
 });

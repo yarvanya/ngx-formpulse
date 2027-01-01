@@ -24,9 +24,9 @@ describe('checkUrl', () => {
   it.each([
     {reason: 'protocol', value: 'example.com', message: 'Start the address with https:// or http://.'},
     {reason: 'credentials', value: 'https://user@example.com', message: 'Remove the user name and password from the address.'},
-    {reason: 'host', value: 'https://example', message: 'Check the site name, for example example.com.'},
-    {reason: 'port', value: 'https://example.com:0', message: 'The port is a number from 1 to 65535.'},
-    {reason: 'format', value: 'https://', message: 'Enter a web address, for example https://example.com.'}
+    {reason: 'host', value: 'https://example', message: 'Check the site name, e.g. example.com.'},
+    {reason: 'port', value: 'https://example.com:0', message: 'Enter a port from 1 to 65535.'},
+    {reason: 'format', value: 'https://', message: 'Enter a web address, e.g. https://example.com.'}
   ])('reports an English message for $reason', ({value, message}) => {
     expect(checkUrl(value, {})?.message).toBe(message);
   });
@@ -47,7 +47,28 @@ describe('checkUrl', () => {
   it('warns once about an empty protocols list and accepts the default protocols', () => {
     expect(checkUrl('https://example.com', {protocols: []})).toBeNull();
     expect(checkUrl('ftp://example.com', {protocols: []})?.protocols).toEqual(DEFAULT_URL_PROTOCOLS);
-    expect(console.warn).toHaveBeenCalledExactlyOnceWith('[FormPulse] fpUrl received an empty protocols list, so it accepts the default protocols https and http.');
+    expect(console.warn).toHaveBeenCalledExactlyOnceWith('[FormPulse] fpUrl received no supported protocols, so it accepts the default protocols https and http.');
+  });
+
+  it('warns once about unsupported protocols and ignores them', () => {
+    const requestedProtocols: string[] = [FpUrlProtocol.Https, 'javascript'];
+    const protocols = requestedProtocols as FpUrlProtocol[];
+    expect(checkUrl('javascript://example.com', {protocols})?.protocols).toEqual([FpUrlProtocol.Https]);
+    expect(checkUrl('https://example.com', {protocols})).toBeNull();
+    expect(console.warn).toHaveBeenCalledExactlyOnceWith('[FormPulse] fpUrl accepts only https, http, ftp, ftps, ws, wss, so it ignores javascript.');
+  });
+
+  it('accepts the default protocols when every protocol is unsupported', () => {
+    const requestedProtocols: string[] = ['javascript'];
+    expect(checkUrl('ftp://example.com', {protocols: requestedProtocols as FpUrlProtocol[]})?.protocols).toEqual(DEFAULT_URL_PROTOCOLS);
+    expect(console.warn).toHaveBeenCalledWith('[FormPulse] fpUrl accepts only https, http, ftp, ftps, ws, wss, so it ignores javascript.');
+    expect(console.warn).toHaveBeenLastCalledWith('[FormPulse] fpUrl received no supported protocols, so it accepts the default protocols https and http.');
+  });
+
+  it('lists a repeated protocol once', () => {
+    const protocols = [FpUrlProtocol.Ftp, FpUrlProtocol.Ftp, FpUrlProtocol.Https];
+    expect(checkUrl('http://example.com', {protocols})?.message).toBe('Start the address with ftp:// or https://.');
+    expect(console.warn).not.toHaveBeenCalled();
   });
 
   it('uses the locale pack of the inline locale', () => {

@@ -67,7 +67,7 @@ describe('fpLocaleUk', () => {
     const protocols = [FpUrlProtocol.Https];
     expect(fpLocaleUk.messages.fpUrl({reason: 'credentials', protocols})).toBe('Приберіть з адреси ім’я користувача та пароль.');
     expect(fpLocaleUk.messages.fpUrl({reason: 'host', protocols})).toBe('Перевірте назву сайту, наприклад example.com.');
-    expect(fpLocaleUk.messages.fpUrl({reason: 'port', protocols})).toBe('Порт має бути числом від 1 до 65535.');
+    expect(fpLocaleUk.messages.fpUrl({reason: 'port', protocols})).toBe('Введіть порт від 1 до 65535.');
     expect(fpLocaleUk.messages.fpUrl({reason: 'format', protocols})).toBe('Введіть вебадресу, наприклад https://example.com.');
   });
 });

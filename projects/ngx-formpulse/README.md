@@ -213,12 +213,12 @@ form(model, (path) => {
 
 - Error `errors.fpUrl`: `{reason, protocols, message}`; `reason` is `protocol`, `credentials`, `host`, `port` or `format`.
 - Schemes: `https` and `http` by default; `protocols` takes values of `FpUrlProtocol` (`Https`, `Http`, `Ftp`, `Ftps`, `Ws`, `Wss`). `javascript:`, `data:`, `mailto:` and `file:` are never valid.
-- The scheme is required by default; `requireProtocol: false` accepts `example.com`. `//example.com` is always invalid.
+- The scheme is required by default; `requireProtocol: false` accepts `example.com`. `//example.com` is always invalid. With `requireProtocol: false`, add `https://` to a value without a scheme before you use it as a link.
 - A user name or password before the site name (`https://bank.example@evil.example`) is always invalid.
 - Site name: a domain with a top-level domain of 2+ letters or punycode; Unicode domains such as `приклад.укр` are valid. `localhost` needs `allowLocalhost: true`, IPv4 and bracketed IPv6 addresses need `allowIpAddress: true`. Port 1–65535.
-- The address has at most 2048 characters; spaces and `` < > " ` { } | \ ^ `` are invalid, a `%` must start a valid escape.
+- The address has at most 2048 characters; spaces, control and invisible format characters and `` < > " ` { } | \ ^ `` are invalid, a `%` must start a valid escape.
 - Empty values are valid; a value of spaces only is invalid. Surrounding whitespace is ignored unless `strict: true`. The control value is never modified.
-- Checks the format, not that the site exists.
+- Checks the format, not that the site exists. Lookalike names that mix scripts (`аpple.com` with a Cyrillic `а`) are not detected.
 
 ## Configuration
 

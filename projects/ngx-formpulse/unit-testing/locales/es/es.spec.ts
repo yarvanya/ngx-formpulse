@@ -67,7 +67,7 @@ describe('fpLocaleEs', () => {
     const protocols = [FpUrlProtocol.Https];
     expect(fpLocaleEs.messages.fpUrl({reason: 'credentials', protocols})).toBe('Quita el nombre de usuario y la contraseña de la dirección.');
     expect(fpLocaleEs.messages.fpUrl({reason: 'host', protocols})).toBe('Revisa el nombre del sitio, por ejemplo example.com.');
-    expect(fpLocaleEs.messages.fpUrl({reason: 'port', protocols})).toBe('El puerto es un número del 1 al 65535.');
+    expect(fpLocaleEs.messages.fpUrl({reason: 'port', protocols})).toBe('Introduce un puerto del 1 al 65535.');
     expect(fpLocaleEs.messages.fpUrl({reason: 'format', protocols})).toBe('Introduce una dirección web, por ejemplo https://example.com.');
   });
 });

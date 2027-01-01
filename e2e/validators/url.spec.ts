@@ -67,11 +67,11 @@ test.describe('fpUrl page', () => {
       await typeInBothFields(page, 'https://bank.example@evil.example');
       await expectBothErrors(page, 'Remove the user name and password from the address.');
       await typeInBothFields(page, 'https://example');
-      await expectBothErrors(page, 'Check the site name, for example example.com.');
+      await expectBothErrors(page, 'Check the site name, e.g. example.com.');
       await typeInBothFields(page, 'https://example.com:0');
-      await expectBothErrors(page, 'The port is a number from 1 to 65535.');
+      await expectBothErrors(page, 'Enter a port from 1 to 65535.');
       await typeInBothFields(page, 'https://example.com/my page');
-      await expectBothErrors(page, 'Enter a web address, for example https://example.com.');
+      await expectBothErrors(page, 'Enter a web address, e.g. https://example.com.');
     });
 
     test('rejects a javascript address', async ({page}) => {
@@ -100,11 +100,11 @@ test.describe('fpUrl page', () => {
 
     test('accepts localhost and IP addresses only when allowed', async ({page}) => {
       await typeInBothFields(page, 'http://localhost:4200');
-      await expectBothErrors(page, 'Check the site name, for example example.com.');
+      await expectBothErrors(page, 'Check the site name, e.g. example.com.');
       await page.getByRole('switch', {name: 'Allow localhost'}).click();
       await expectBothErrors(page, '');
       await typeInBothFields(page, 'http://[::1]:8080');
-      await expectBothErrors(page, 'Check the site name, for example example.com.');
+      await expectBothErrors(page, 'Check the site name, e.g. example.com.');
       await page.getByRole('switch', {name: 'Allow IP addresses'}).click();
       await expectBothErrors(page, '');
     });
@@ -113,7 +113,7 @@ test.describe('fpUrl page', () => {
       await typeInBothFields(page, ' https://example.com ');
       await expectBothErrors(page, '');
       await page.getByRole('switch', {name: 'Strict matching'}).click();
-      await expectBothErrors(page, 'Enter a web address, for example https://example.com.');
+      await expectBothErrors(page, 'Enter a web address, e.g. https://example.com.');
     });
 
     test('shows the message in the selected language', async ({page}) => {

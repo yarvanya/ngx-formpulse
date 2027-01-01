@@ -52,7 +52,7 @@ export const fpLocaleDe = {
           credentials: 'Entfernen Sie Benutzername und Passwort aus der Adresse.',
           format: 'Geben Sie eine Webadresse ein, z. B. https://example.com.',
           host: 'Prüfen Sie den Namen der Website, z. B. example.com.',
-          port: 'Der Port ist eine Zahl von 1 bis 65535.'
+          port: 'Geben Sie einen Port von 1 bis 65535 ein.'
         }[reason])
   }
 } as const satisfies FpLocalePack;

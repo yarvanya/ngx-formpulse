@@ -52,7 +52,7 @@ export const fpLocaleUk = {
           credentials: 'Приберіть з адреси ім’я користувача та пароль.',
           format: 'Введіть вебадресу, наприклад https://example.com.',
           host: 'Перевірте назву сайту, наприклад example.com.',
-          port: 'Порт має бути числом від 1 до 65535.'
+          port: 'Введіть порт від 1 до 65535.'
         }[reason])
   }
 } as const satisfies FpLocalePack;
