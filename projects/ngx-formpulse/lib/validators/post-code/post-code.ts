@@ -1,4 +1,4 @@
-import {warnOnceInDevelopment} from '../../core/development-warning';
+import {isDevelopmentMode, warnOnceInDevelopment} from '../../core/development-warning';
 import {isBlankText, isEmptyValue} from '../../core/empty-value';
 import type {FpError, FpErrorParameters} from '../../core/fp-error';
 import type {FpBaseOptions} from '../../core/fp-options';
@@ -12,8 +12,8 @@ import {POST_CODE_RULES, type PostCodeRule} from './post-code.data';
  * Error of {@link fpPostCode}, reported under `errors.fpPostCode`.
  *
  * - `country`: the country the value was checked against, or `null` in any-country mode.
- * - `examples`: example postal codes of that country from Google libaddressinput; empty in
- *   any-country mode.
+ * - `examples`: example postal codes of that country from Google address metadata; empty in
+ *   any-country mode and for the few countries without examples (a `{examples}` message template is then empty).
  * - `message`: the resolved, localized message.
  *
  * @example
@@ -71,7 +71,7 @@ function isCountryCode(country: string): boolean {
 }
 
 function findPostCodeRule(country: FpCountry): PostCodeRule | undefined {
-  if (!isCountryCode(country)) {
+  if (isDevelopmentMode() && !isCountryCode(country)) {
     warnOnceInDevelopment(`fpPostCode received "${country}", which is not an FpCountry member, so any value is accepted.`);
   }
   return Object.hasOwn(POST_CODE_RULES, country) ? POST_CODE_RULES[country] : undefined;
@@ -100,7 +100,7 @@ export function checkPostCode(control_value: unknown, country: FpCountry | null,
   }
   const postCodeRule = country === null ? undefined : findPostCodeRule(country);
   const isBlank = isBlankText(control_value);
-  if (!isBlank && country !== null && postCodeRule === undefined) {
+  if (!isBlank && isString(control_value) && country !== null && postCodeRule === undefined) {
     return null;
   }
   if (!isBlank && isString(control_value) && matchesPostCode(normalizePostCode(control_value, validator_options.strict ?? false), postCodeRule)) {

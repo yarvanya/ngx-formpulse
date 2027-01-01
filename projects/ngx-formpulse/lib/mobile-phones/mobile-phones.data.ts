@@ -2380,6 +2380,16 @@ export const fpMobilePhoneWf: FpMobilePhoneRule = {country: 'WF' as FpCountry, c
 export const fpMobilePhoneWs: FpMobilePhoneRule = {country: 'WS' as FpCountry, callingCode: '685', nationalPrefix: '', pattern: /^(?:(?:7[1-35-8]|8(?:[3-7]|9\d{3}))\d{5})$/, lengths: [7, 10], example: '7212345'};
 
 /**
+ * Mobile-number rule of XK (+383) for fpMobilePhone, generated from Google libphonenumber.
+ *
+ * @example
+ * ```ts
+ * fpMobilePhone(fpMobilePhoneXk);
+ * ```
+ */
+export const fpMobilePhoneXk: FpMobilePhoneRule = {country: 'XK' as FpCountry, callingCode: '383', nationalPrefix: '0', pattern: /^(?:4[3-9]\d{6})$/, lengths: [8], example: '43201234'};
+
+/**
  * Mobile-number rule of YE (+967) for fpMobilePhone, generated from Google libphonenumber.
  *
  * @example
@@ -2675,6 +2685,7 @@ export const fpMobilePhoneAll: readonly FpMobilePhoneRule[] = [
   fpMobilePhoneVu,
   fpMobilePhoneWf,
   fpMobilePhoneWs,
+  fpMobilePhoneXk,
   fpMobilePhoneYe,
   fpMobilePhoneYt,
   fpMobilePhoneZa,

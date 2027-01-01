@@ -23,6 +23,7 @@ export const fpLocalePt = {
           checksum: 'Este IBAN não é válido. Verifique se cada carácter foi introduzido corretamente.',
           country: 'Verifique o código do país no início do IBAN.',
           countryNotAllowed: 'Não são aceites IBAN deste país.',
+          notation: 'Introduza o IBAN sem espaços, em maiúsculas.',
           structure: 'Alguns caracteres deste IBAN não estão no lugar certo.'
         }[reason]),
     fpMobilePhone: ({reason, example}) => {
@@ -41,9 +42,9 @@ export const fpLocalePt = {
       }[reason];
     },
     fpPostCode: ({examples: [example]}) => (example === undefined
-      ? 'Insira um código postal válido.'
-      : `Insira um código postal válido, por exemplo ${example}.`),
-    fpEmail: 'Insira um endereço de e-mail válido, por exemplo name@example.com.',
+      ? 'Introduza um código postal válido.'
+      : `Introduza um código postal válido, por exemplo ${example}.`),
+    fpEmail: 'Introduza um endereço de e-mail válido, por exemplo name@example.com.',
     fpRequired: 'Este campo é obrigatório.'
   }
 } as const satisfies FpLocalePack;

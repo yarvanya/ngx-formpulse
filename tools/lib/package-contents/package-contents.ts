@@ -3,7 +3,7 @@ export const REQUIRED_PACKAGE_FILES: readonly string[] = [
   'README.md',
   'LICENSE',
   'NOTICE',
-  'third-party-licenses/google-libaddressinput-LICENSE.txt',
+  'third-party-licenses/apache-2.0-LICENSE.txt',
   'third-party-licenses/ibantools-LICENSE.txt'
 ];
 

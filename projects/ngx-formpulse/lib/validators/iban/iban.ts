@@ -12,7 +12,9 @@ import {computeModulo97, IBAN_NATIONAL_CHECKS, toIbanDigits} from './iban-nation
 /**
  * Reason of an {@link FpIbanError}: the first check the value failed.
  *
- * - `characters`: a character other than letters and digits (or, in strict mode, not the electronic notation).
+ * - `characters`: a character other than letters, digits and spaces (in strict mode: other than capital letters and digits).
+ * - `notation`: in strict mode, spaces or lower-case letters in an otherwise well-formed IBAN (the electronic notation
+ *   is required).
  * - `country`: the first two letters are not a country of the IBAN Registry.
  * - `countryNotAllowed`: the country is outside the requested country, list or SEPA zone.
  * - `length`: the length differs from the country's IBAN length.
@@ -26,7 +28,7 @@ import {computeModulo97, IBAN_NATIONAL_CHECKS, toIbanDigits} from './iban-nation
  *
  * @see https://github.com/yarvanya/ngx-formpulse#fpiban
  */
-export type FpIbanErrorReason = 'characters' | 'checksum' | 'country' | 'countryNotAllowed' | 'length' | 'structure';
+export type FpIbanErrorReason = 'characters' | 'checksum' | 'country' | 'countryNotAllowed' | 'length' | 'notation' | 'structure';
 
 /**
  * Error of {@link fpIban}, reported under `errors.fpIban`.
@@ -110,6 +112,9 @@ function formatEnglishMessage(error_parameters: FpErrorParameters<FpIbanError>):
     case 'characters': {
       return 'An IBAN contains only letters and digits.';
     }
+    case 'notation': {
+      return 'Enter the IBAN without spaces, in capital letters.';
+    }
     case 'country': {
       return 'Check the country code at the start of the IBAN.';
     }
@@ -143,6 +148,17 @@ function warnAboutCountriesWithoutIban(country_list: readonly FpCountry[]): void
   for (const country of country_list) {
     if (findIbanRule(country) === undefined) {
       warnOnceInDevelopment(`fpIban received ${country}, which has no IBAN in the IBAN Registry, so no IBAN of it is valid.`);
+    }
+  }
+}
+
+function warnAboutCountriesOutsideSepa(country_list: readonly FpCountry[], validator_options: FpIbanOptions): void {
+  if (validator_options.sepa !== true) {
+    return;
+  }
+  for (const country of country_list) {
+    if (findIbanRule(country)?.isSepa === false) {
+      warnOnceInDevelopment(`fpIban received ${country} with sepa: true, but ${country} is outside the SEPA zone, so no IBAN of it is valid.`);
     }
   }
 }
@@ -187,7 +203,13 @@ function checkIbanText(control_value: unknown, country_list: readonly FpCountry[
   if (isBlankText(control_value) || !isString(control_value)) {
     return {reason: 'characters', countryCode: '', rule: undefined};
   }
-  return findIbanFailure(normalizeIban(control_value, validator_options.strict ?? false), country_list, validator_options);
+  const isStrict = validator_options.strict ?? false;
+  const iban = normalizeIban(control_value, isStrict);
+  const tolerantIban = normalizeIban(control_value, false);
+  if (isStrict && !ELECTRONIC_CHARACTERS.test(iban) && ELECTRONIC_CHARACTERS.test(tolerantIban)) {
+    return {reason: 'notation', countryCode: tolerantIban.slice(0, COUNTRY_CODE_END), rule: undefined};
+  }
+  return findIbanFailure(iban, country_list, validator_options);
 }
 
 function isCountries(countries_or_options: FpIbanCountries | FpIbanOptions | undefined): countries_or_options is FpIbanCountries {
@@ -210,6 +232,7 @@ export function checkIban(control_value: unknown, countries: FpIbanCountries, va
   }
   const countryList = toCountryList(countries);
   warnAboutCountriesWithoutIban(countryList);
+  warnAboutCountriesOutsideSepa(countryList, validator_options);
   const ibanFailure = checkIbanText(control_value, countryList, validator_options);
   if (ibanFailure === null) {
     return null;
