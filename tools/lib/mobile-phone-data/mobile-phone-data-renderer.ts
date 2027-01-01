@@ -37,7 +37,7 @@ function renderRule(entry: MobilePhoneEntry): string {
   const lengths = entry.lengths.map((length) => String(length)).join(', ');
   const declaration = [
     `export const ${ruleName}: FpMobilePhoneRule = {`,
-    `country: ${quote(entry.country)} as FpCountry, `,
+    `country: ${quote(entry.country)}, `,
     `callingCode: ${quote(entry.callingCode)}, `,
     `nationalPrefix: ${quote(entry.nationalPrefix)}, `,
     `pattern: /^(?:${entry.pattern})$/, `,
@@ -54,7 +54,7 @@ function renderRule(entry: MobilePhoneEntry): string {
 
 export function renderMobilePhoneData(entries: readonly MobilePhoneEntry[], data_source: MobilePhoneDataSource): string {
   return [
-    'import type {FpCountry, FpMobilePhoneRule} from \'ngx-formpulse\';',
+    'import type {FpMobilePhoneRule} from \'ngx-formpulse\';',
     '',
     'export const MOBILE_PHONE_DATA_SOURCE = {',
     `  name: ${quote(data_source.name)},`,

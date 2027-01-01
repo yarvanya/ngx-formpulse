@@ -1,8 +1,19 @@
 [
   {
-    "name": "core (provideFormPulse, FpLocale, FpCountry)",
+    "name": "core (provideFormPulse)",
     "path": "dist/ngx-formpulse/fesm2022/ngx-formpulse.mjs",
-    "import": "{provideFormPulse, FpLocale, FpCountry}",
+    "import": "{provideFormPulse}",
+    "ignore": [
+      "@angular/core",
+      "@angular/forms"
+    ],
+    "gzip": true,
+    "limit": "0.5 KB"
+  },
+  {
+    "name": "value sets (FpLocale, FpCountry)",
+    "path": "dist/ngx-formpulse/fesm2022/ngx-formpulse.mjs",
+    "import": "{FpLocale, FpCountry}",
     "ignore": [
       "@angular/core",
       "@angular/forms"
@@ -40,7 +51,7 @@
       "@angular/forms"
     ],
     "gzip": true,
-    "limit": "2.5 KB"
+    "limit": "1.5 KB"
   },
   {
     "name": "core + fpRequired (validator and the shared message runtime)",
@@ -51,7 +62,7 @@
       "@angular/forms"
     ],
     "gzip": true,
-    "limit": "2.5 KB"
+    "limit": "1.5 KB"
   },
   {
     "name": "core + fpIban (validator and data for 89 countries)",
@@ -80,7 +91,7 @@
       "ngx-formpulse"
     ],
     "gzip": true,
-    "limit": "4 KB"
+    "limit": "3 KB"
   },
   {
     "name": "mobile-phone rules of every country (fpMobilePhoneAll)",

@@ -105,9 +105,9 @@ export default tseslint.config(
       ...sharedRules,
       'no-magic-numbers': 'off',
       '@typescript-eslint/unbound-method': ['error', {ignoreStatic: true}],
+      'no-restricted-syntax': ['error', {selector: 'TSEnumDeclaration', message: 'Use an as const object with a same-name type.'}],
       '@typescript-eslint/no-magic-numbers': ['error', {
         ignore: ALLOWED_NUMBERS,
-        ignoreEnums: true,
         ignoreNumericLiteralTypes: true,
         ignoreReadonlyClassProperties: true,
         ignoreTypeIndexes: true,
@@ -123,7 +123,6 @@ export default tseslint.config(
         {selector: 'variable', modifiers: ['destructured'], format: ['camelCase']},
         {selector: 'typeLike', format: ['PascalCase']},
         {selector: 'typeParameter', format: ['PascalCase'], prefix: ['T']},
-        {selector: 'enumMember', format: ['PascalCase', 'UPPER_CASE']},
         {selector: 'import', format: ['camelCase', 'PascalCase']},
         {selector: 'objectLiteralProperty', format: ['camelCase', 'UPPER_CASE']},
         {selector: ['objectLiteralProperty', 'typeProperty'], modifiers: ['requiresQuotes'], format: null}
@@ -133,15 +132,25 @@ export default tseslint.config(
     }
   },
   {
-    files: ['projects/ngx-formpulse/lib/enums/fp-phone-format.ts'],
+    files: [
+      'projects/ngx-formpulse/lib/enums/fp-country.ts',
+      'projects/ngx-formpulse/lib/enums/fp-phone-format.ts',
+      'projects/ngx-formpulse/lib/core/fp-locale.ts'
+    ],
     rules: {
       '@typescript-eslint/naming-convention': [
         'error',
         {selector: 'default', format: ['camelCase'], leadingUnderscore: 'forbid', trailingUnderscore: 'forbid'},
-        {selector: 'variable', modifiers: ['const', 'global', 'exported'], format: ['PascalCase'], prefix: ['Fp']},
+        {
+          selector: 'variable',
+          modifiers: ['const', 'global', 'exported'],
+          filter: {regex: '^Fp[A-Z]', match: true},
+          format: ['PascalCase'],
+          prefix: ['Fp']
+        },
+        {selector: 'variable', modifiers: ['const', 'global', 'exported'], format: ['UPPER_CASE']},
         {selector: 'typeLike', format: ['PascalCase']},
-        {selector: 'enumMember', format: ['PascalCase', 'UPPER_CASE']},
-        {selector: 'objectLiteralProperty', format: ['PascalCase']}
+        {selector: 'objectLiteralProperty', format: ['PascalCase', 'UPPER_CASE', 'camelCase']}
       ]
     }
   },
@@ -205,8 +214,7 @@ export default tseslint.config(
   {
     files: ['projects/ngx-formpulse/lib/mobile-phones/mobile-phones.data.ts'],
     rules: {
-      '@typescript-eslint/no-magic-numbers': 'off',
-      '@typescript-eslint/no-unsafe-enum-assignment': 'off'
+      '@typescript-eslint/no-magic-numbers': 'off'
     }
   },
   {
