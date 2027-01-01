@@ -1,0 +1,88 @@
+<nav class="api-contents" aria-label="On this tab">
+  @for (contentsLink of contentsLinks; track contentsLink.sectionId) {
+    <button type="button" (click)="scrollToSection(contentsLink.sectionId)">{{ contentsLink.label }}</button>
+  }
+</nav>
+
+<section class="api-section" aria-labelledby="api-imports">
+  <h2 id="api-imports">Imports</h2>
+  <fp-api-table caption="What to import and from where" [rows]="importRows" />
+</section>
+
+<section class="api-section" aria-labelledby="api-signatures">
+  <h2 id="api-signatures">Signatures</h2>
+  <fp-code-example title="ngx-formpulse (Reactive Forms)" [code]="reactiveSignature" />
+  <fp-code-example title="ngx-formpulse/signals (Signal Forms)" [code]="signalSignature" />
+  <fp-api-table caption="Parameters" [rows]="parameterRows" />
+  <fp-api-table caption="FpUrlOptions" [rows]="optionRows" />
+  <fp-api-table caption="FpUrlError" [rows]="errorRows" />
+  <fp-code-example title="Error example" [code]="errorExample" />
+</section>
+
+<section class="api-section" aria-labelledby="api-rules">
+  <h2 id="api-rules">Rules</h2>
+  <mat-card appearance="outlined" class="content-card">
+    <mat-card-content>
+      <ol class="feature-list">
+        @for (urlRule of rules; track urlRule) {
+          <li>{{ urlRule }}</li>
+        }
+      </ol>
+    </mat-card-content>
+  </mat-card>
+  <mat-card appearance="filled" class="standards-note">
+    <aside aria-label="Credentials in an address">
+      <mat-card-content>
+        <h3>Why a user name before the host is invalid</h3>
+        <p>{{ credentialsNote }}</p>
+      </mat-card-content>
+    </aside>
+  </mat-card>
+</section>
+
+<section class="api-section" aria-labelledby="api-reasons">
+  <h2 id="api-reasons">Reasons</h2>
+  <p>The first failing check sets the reason, in this order.</p>
+  <fp-api-table caption="FpUrlErrorReason" [rows]="reasonRows" />
+</section>
+
+<section class="api-section" aria-labelledby="api-protocols">
+  <h2 id="api-protocols">Protocols</h2>
+  <p>Schemes that run code or open local data (<code>javascript:</code>, <code>data:</code>, <code>file:</code>) are not in the set, so no option accepts them.</p>
+  <fp-api-table caption="FpUrlProtocol" [rows]="protocolRows" />
+</section>
+
+<section class="api-section" aria-labelledby="api-comparison">
+  <h2 id="api-comparison">Comparison</h2>
+  <p>How fpUrl differs from the browser and popular validation libraries, with their default settings.</p>
+  <fp-reference-table caption="URL validators compared" [columns]="comparisonColumns" [rows]="comparisonRows" />
+</section>
+
+<section class="api-section" aria-labelledby="api-messages">
+  <h2 id="api-messages">Messages</h2>
+  <mat-card appearance="outlined" class="content-card">
+    <mat-card-content>
+      <h3>Which message wins</h3>
+      <ol class="feature-list">
+        @for (priorityRule of messagePriority; track priorityRule) {
+          <li>{{ priorityRule }}</li>
+        }
+      </ol>
+    </mat-card-content>
+  </mat-card>
+  <fp-code-example title="Custom message: text or function of the reason" [code]="messageForms" />
+  <fp-reference-table caption="Built-in fpUrl messages" [columns]="messageColumns" [rows]="messageRows" />
+</section>
+
+<section class="api-section" aria-labelledby="api-configuration">
+  <h2 id="api-configuration">Configuration</h2>
+  <p>Optional. Without <code>provideFormPulse</code> every message is English.</p>
+  <fp-code-example title="Signature" [code]="provideSignature" />
+  <fp-api-table caption="FpFormPulseConfig" [rows]="configRows" />
+  <fp-code-example title="app.config.ts" [code]="provideExample" />
+</section>
+
+<section class="api-section" aria-labelledby="api-types">
+  <h2 id="api-types">Related types</h2>
+  <fp-api-table caption="Types exported by ngx-formpulse" [rows]="relatedTypeRows" />
+</section>
