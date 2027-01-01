@@ -25,6 +25,11 @@ All notable changes to `ngx-formpulse` are documented here. The project follows
 
 ### Added
 
+- FP-9: `fpPassword` validator for Reactive Forms and Signal Forms: 8 to 64 characters by default (NIST SP
+  800-63B), counted in Unicode code points; options for character class counts, whitespace, ASCII only, repeated
+  characters and forbidden passwords; every failed rule in `reasons` with `requirements` for a checklist; messages
+  with plural forms in 7 locales. New entry `ngx-formpulse/common-passwords` with `fpCommonPasswords` (999 passwords
+  from SecLists, MIT).
 - FP-8: `fpUrl` validator for Reactive Forms and Signal Forms: `https` and `http` by default, other schemes from the
   `FpUrlProtocol` value set, never `javascript:` or credentials before the host; options for an address without the
   scheme, `localhost` and IP addresses; Unicode and punycode domains; `reason` of failure with messages in 7 locales.

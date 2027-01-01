@@ -61,3 +61,17 @@ Modifications: only the mobile description of territories that are FpCountry
 codes (ISO 3166-1 alpha-2 and XK) is kept; whitespace inside patterns is removed and every pattern
 is anchored; possible-length ranges are expanded into lists.
 License text: third-party-licenses/apache-2.0-LICENSE.txt
+
+-------------------------------------------------------------------------------
+SecLists
+https://github.com/danielmiessler/SecLists
+Copyright (c) 2018 Daniel Miessler
+Licensed under the MIT License
+
+Source file: Passwords/Common-Credentials/xato-net-10-million-passwords-1000.txt
+Commit: c205c36a445bff37f8e58a9ec829105cd4975c58 (retrieved 2027-01-01)
+Used for: the common-password list fpCommonPasswords for the
+forbiddenPasswords option of fpPassword
+(projects/ngx-formpulse/lib/common-passwords/common-passwords.data.ts).
+Modifications: the empty line of the list is removed; the order is kept.
+License text: third-party-licenses/seclists-LICENSE.txt

@@ -41,6 +41,28 @@ export const fpLocaleEs = {
         separator: `Este número contiene un separador no permitido${exampleText}.`
       }[reason];
     },
+    fpPassword: ({reasons, requirements}) => {
+      const pluralRules = new Intl.PluralRules('es');
+      const count = (amount: number | null, one_form: string, other_form: string): string => `${String(Number(amount))} ${pluralRules.select(Number(amount)) === 'one' ? one_form : other_form}`;
+      const needTexts = {
+        minLength: count(requirements.minLength, 'carácter', 'caracteres'),
+        lowercase: count(requirements.minLowercase, 'letra minúscula', 'letras minúsculas'),
+        uppercase: count(requirements.minUppercase, 'letra mayúscula', 'letras mayúsculas'),
+        digit: count(requirements.minDigits, 'dígito', 'dígitos'),
+        symbol: count(requirements.minSymbols, 'símbolo', 'símbolos')
+      };
+      const sentenceTexts = {
+        format: 'Introduce una contraseña.',
+        maxLength: `Usa como máximo ${count(requirements.maxLength, 'carácter', 'caracteres')}.`,
+        whitespace: 'Quita los espacios.',
+        unicode: 'Usa solo letras latinas, dígitos y símbolos.',
+        repeated: `No repitas un carácter más de ${count(requirements.maxRepeatedCharacters, 'vez', 'veces')} seguidas.`,
+        common: 'Esta contraseña es demasiado común, elige otra.'
+      };
+      const needs = (['minLength', 'lowercase', 'uppercase', 'digit', 'symbol'] as const).filter((reason) => reasons.includes(reason)).map((reason) => needTexts[reason]);
+      const needsSentences = needs.length === 0 ? [] : [`Usa al menos ${new Intl.ListFormat('es', {type: 'conjunction'}).format(needs)}.`];
+      return [...needsSentences, ...(['format', 'maxLength', 'whitespace', 'unicode', 'repeated', 'common'] as const).filter((reason) => reasons.includes(reason)).map((reason) => sentenceTexts[reason])].join(' ');
+    },
     fpPostCode: ({examples: [example]}) => (example === undefined
       ? 'Introduce un código postal válido.'
       : `Introduce un código postal válido, por ejemplo ${example}.`),

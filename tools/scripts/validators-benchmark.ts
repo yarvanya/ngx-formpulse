@@ -5,6 +5,8 @@ import {checkEmail} from '../../projects/ngx-formpulse/lib/validators/email/emai
 import {checkIban} from '../../projects/ngx-formpulse/lib/validators/iban/iban';
 import {fpMobilePhoneAll, fpMobilePhoneUa} from '../../projects/ngx-formpulse/lib/mobile-phones/mobile-phones.data';
 import {checkMobilePhone} from '../../projects/ngx-formpulse/lib/validators/mobile-phone/mobile-phone';
+import {fpCommonPasswords} from '../../projects/ngx-formpulse/lib/common-passwords/common-passwords.data';
+import {checkPassword} from '../../projects/ngx-formpulse/lib/validators/password/password';
 import {checkPostCode} from '../../projects/ngx-formpulse/lib/validators/post-code/post-code';
 import {checkRequired} from '../../projects/ngx-formpulse/lib/validators/required/required';
 import {checkUrl} from '../../projects/ngx-formpulse/lib/validators/url/url';
@@ -69,6 +71,14 @@ const BENCHMARK_CASES: readonly BenchmarkCase[] = [
   {
     name: 'fpUrl (missing scheme with message)',
     run: () => checkUrl('example.com', {})
+  },
+  {
+    name: 'fpPassword (valid passphrase, every class and the common list)',
+    run: () => checkPassword('Correct horse battery staple 7!', {minLowercase: 1, minUppercase: 1, minDigits: 1, minSymbols: 1, forbiddenPasswords: fpCommonPasswords})
+  },
+  {
+    name: 'fpPassword (common password with message)',
+    run: () => checkPassword('password', {forbiddenPasswords: fpCommonPasswords})
   },
   {
     name: 'isEmptyValue',

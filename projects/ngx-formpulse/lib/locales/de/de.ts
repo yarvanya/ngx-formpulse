@@ -41,6 +41,28 @@ export const fpLocaleDe = {
         separator: `Diese Nummer enthält ein nicht erlaubtes Trennzeichen${exampleText}.`
       }[reason];
     },
+    fpPassword: ({reasons, requirements}) => {
+      const pluralRules = new Intl.PluralRules('de');
+      const count = (amount: number | null, one_form: string, other_form: string): string => `${String(Number(amount))} ${pluralRules.select(Number(amount)) === 'one' ? one_form : other_form}`;
+      const needTexts = {
+        minLength: count(requirements.minLength, 'Zeichen', 'Zeichen'),
+        lowercase: count(requirements.minLowercase, 'Kleinbuchstaben', 'Kleinbuchstaben'),
+        uppercase: count(requirements.minUppercase, 'Großbuchstaben', 'Großbuchstaben'),
+        digit: count(requirements.minDigits, 'Ziffer', 'Ziffern'),
+        symbol: count(requirements.minSymbols, 'Sonderzeichen', 'Sonderzeichen')
+      };
+      const sentenceTexts = {
+        format: 'Geben Sie ein Passwort ein.',
+        maxLength: `Verwenden Sie höchstens ${count(requirements.maxLength, 'Zeichen', 'Zeichen')}.`,
+        whitespace: 'Entfernen Sie die Leerzeichen.',
+        unicode: 'Verwenden Sie nur lateinische Buchstaben, Ziffern und Sonderzeichen.',
+        repeated: `Wiederholen Sie ein Zeichen nicht mehr als ${count(requirements.maxRepeatedCharacters, 'Mal', 'Mal')} hintereinander.`,
+        common: 'Dieses Passwort ist zu verbreitet, wählen Sie ein anderes.'
+      };
+      const needs = (['minLength', 'lowercase', 'uppercase', 'digit', 'symbol'] as const).filter((reason) => reasons.includes(reason)).map((reason) => needTexts[reason]);
+      const needsSentences = needs.length === 0 ? [] : [`Verwenden Sie mindestens ${new Intl.ListFormat('de', {type: 'conjunction'}).format(needs)}.`];
+      return [...needsSentences, ...(['format', 'maxLength', 'whitespace', 'unicode', 'repeated', 'common'] as const).filter((reason) => reasons.includes(reason)).map((reason) => sentenceTexts[reason])].join(' ');
+    },
     fpPostCode: ({examples: [example]}) => (example === undefined
       ? 'Geben Sie eine gültige Postleitzahl ein.'
       : `Geben Sie eine gültige Postleitzahl ein, z. B. ${example}.`),

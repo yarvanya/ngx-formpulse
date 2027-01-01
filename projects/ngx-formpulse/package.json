@@ -35,6 +35,7 @@
     "./locales/pl": "./lib/locales/pl/public-api.ts",
     "./locales/de": "./lib/locales/de/public-api.ts",
     "./locales/fr": "./lib/locales/fr/public-api.ts",
-    "./mobile-phones": "./lib/mobile-phones/public-api.ts"
+    "./mobile-phones": "./lib/mobile-phones/public-api.ts",
+    "./common-passwords": "./lib/common-passwords/public-api.ts"
   }
 }

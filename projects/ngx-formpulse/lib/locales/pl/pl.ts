@@ -41,6 +41,31 @@ export const fpLocalePl = {
         separator: `Ten numer zawiera niedozwolony separator${exampleText}.`
       }[reason];
     },
+    fpPassword: ({reasons, requirements}) => {
+      const pluralRules = new Intl.PluralRules('pl');
+      const count = (amount: number | null, one_form: string, few_form: string, many_form: string): string => {
+        const rule = pluralRules.select(Number(amount));
+        return `${String(Number(amount))} ${new Map([['one', one_form], ['few', few_form]]).get(rule) ?? many_form}`;
+      };
+      const needTexts = {
+        minLength: count(requirements.minLength, 'znak', 'znaki', 'znaków'),
+        lowercase: count(requirements.minLowercase, 'małą literę', 'małe litery', 'małych liter'),
+        uppercase: count(requirements.minUppercase, 'wielką literę', 'wielkie litery', 'wielkich liter'),
+        digit: count(requirements.minDigits, 'cyfrę', 'cyfry', 'cyfr'),
+        symbol: count(requirements.minSymbols, 'znak specjalny', 'znaki specjalne', 'znaków specjalnych')
+      };
+      const sentenceTexts = {
+        format: 'Wpisz hasło.',
+        maxLength: `Użyj najwyżej ${count(requirements.maxLength, 'znak', 'znaki', 'znaków')}.`,
+        whitespace: 'Usuń spacje.',
+        unicode: 'Używaj tylko liter łacińskich, cyfr i znaków specjalnych.',
+        repeated: `Nie powtarzaj znaku więcej niż ${count(requirements.maxRepeatedCharacters, 'raz', 'razy', 'razy')} z rzędu.`,
+        common: 'To hasło jest zbyt popularne, wybierz inne.'
+      };
+      const needs = (['minLength', 'lowercase', 'uppercase', 'digit', 'symbol'] as const).filter((reason) => reasons.includes(reason)).map((reason) => needTexts[reason]);
+      const needsSentences = needs.length === 0 ? [] : [`Użyj co najmniej ${new Intl.ListFormat('pl', {type: 'conjunction'}).format(needs)}.`];
+      return [...needsSentences, ...(['format', 'maxLength', 'whitespace', 'unicode', 'repeated', 'common'] as const).filter((reason) => reasons.includes(reason)).map((reason) => sentenceTexts[reason])].join(' ');
+    },
     fpPostCode: ({examples: [example]}) => (example === undefined
       ? 'Wpisz poprawny kod pocztowy.'
       : `Wpisz poprawny kod pocztowy, np. ${example}.`),
