@@ -37,6 +37,11 @@ export const routes: Routes = [
     loadComponent: async () => (await import('./validators/required/required-page')).RequiredPage
   },
   {
+    path: 'validators/url',
+    title: 'fpUrl | FormPulse',
+    loadComponent: async () => (await import('./validators/url/url-page')).UrlPage
+  },
+  {
     path: '**',
     redirectTo: ''
   }

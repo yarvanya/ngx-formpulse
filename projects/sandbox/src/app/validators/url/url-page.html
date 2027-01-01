@@ -1,0 +1,122 @@
+<header class="validator-header">
+  <span class="validator-icon" aria-hidden="true"><mat-icon>link</mat-icon></span>
+  <div>
+    <h1>fpUrl</h1>
+    <p class="page-lead">Web addresses that can safely become a link, with a message that says what to fix.</p>
+    <mat-chip-set aria-label="Highlights">
+      <mat-chip disableRipple>Reactive Forms</mat-chip>
+      <mat-chip disableRipple>Signal Forms</mat-chip>
+      <mat-chip disableRipple>7 languages</mat-chip>
+      <mat-chip disableRipple>No javascript: links</mat-chip>
+      <mat-chip disableRipple>Reason of failure</mat-chip>
+    </mat-chip-set>
+  </div>
+</header>
+
+<mat-tab-group mat-stretch-tabs="false" mat-align-tabs="start" animationDuration="150ms" class="validator-tabs">
+  <mat-tab label="Description">
+    <div class="tab-body">
+      <mat-card appearance="outlined" class="content-card">
+        <mat-card-content>
+          <h2>What it does</h2>
+          <ul class="feature-list">
+            <li>Accepts <code>https://</code> and <code>http://</code> addresses; <code>protocols</code> narrows the list (only <code>https</code>) or adds ftp and WebSocket schemes.</li>
+            <li>Never accepts <code>javascript:</code>, <code>data:</code>, <code>mailto:</code> or <code>file:</code>, nor a user name or password before the site name.</li>
+            <li>Requires the scheme by default; <code>requireProtocol: false</code> accepts <code>example.com</code> as people often type it.</li>
+            <li>Requires a real site name with a top-level domain; <code>localhost</code> and IP addresses need their own options.</li>
+            <li>Accepts Cyrillic and other scripts in the site name and the path, as the browser address bar shows them, and punycode.</li>
+            <li>Tells what is wrong: the error has a <code>reason</code> and a message that says what to fix.</li>
+            <li>Empty values are valid; a value of spaces only is invalid. Surrounding spaces are ignored unless <code>strict: true</code>. The control value is never modified.</li>
+          </ul>
+        </mat-card-content>
+      </mat-card>
+
+      <div class="card-grid">
+        <fp-code-example title="Reactive Forms" [code]="importReactive" />
+        <fp-code-example title="Signal Forms" [code]="importSignals" />
+      </div>
+
+      <mat-card appearance="outlined" class="content-card">
+        <mat-card-content>
+          <h2>Error object</h2>
+          <p>Every failure reports a typed error with its reason, the accepted protocols and a ready, localized message.</p>
+          <fp-code-example title="Error" [code]="errorExample" />
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card appearance="filled" class="standards-note">
+        <aside aria-label="Standards">
+          <mat-card-content>
+            <h2>Standards</h2>
+            <ul class="feature-list">
+              @for (standard of standards; track standard.url) {
+                <li>
+                  <a [href]="standard.url" target="_blank" rel="noopener noreferrer">{{ standard.name }}<span class="visually-hidden"> (opens in a new tab)</span></a>: {{ standard.topic }}
+                </li>
+              }
+            </ul>
+            <p>FormPulse checks the format, not that the site exists.</p>
+          </mat-card-content>
+        </aside>
+      </mat-card>
+    </div>
+  </mat-tab>
+
+  <mat-tab label="API">
+    <div class="tab-body">
+      <fp-url-api />
+    </div>
+  </mat-tab>
+
+  <mat-tab label="Examples">
+    <div class="tab-body">
+      <mat-card appearance="outlined" class="content-card">
+        <mat-card-content>
+          <h2>Options</h2>
+          <div class="options-panel">
+            <mat-form-field appearance="outline" subscriptSizing="dynamic">
+              <mat-label>Protocols</mat-label>
+              <mat-select multiple [value]="protocols()" (valueChange)="protocols.set($event)">
+                @for (protocolOption of protocolOptions; track protocolOption.value) {
+                  <mat-option [value]="protocolOption.value">{{ protocolOption.value }}://</mat-option>
+                }
+              </mat-select>
+            </mat-form-field>
+            <fp-locale-switcher [(locale)]="locale" />
+            <mat-slide-toggle [checked]="requireProtocol()" (change)="requireProtocol.set($event.checked)">Require the scheme</mat-slide-toggle>
+            <mat-slide-toggle [checked]="allowLocalhost()" (change)="allowLocalhost.set($event.checked)">Allow localhost</mat-slide-toggle>
+            <mat-slide-toggle [checked]="allowIpAddress()" (change)="allowIpAddress.set($event.checked)">Allow IP addresses</mat-slide-toggle>
+            <mat-slide-toggle [checked]="isStrict()" (change)="isStrict.set($event.checked)">Strict matching</mat-slide-toggle>
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+      <div class="card-grid">
+        <mat-card appearance="outlined" class="example-card">
+          <mat-card-header>
+            <mat-card-title>Reactive Forms</mat-card-title>
+            <mat-card-subtitle>FormControl + fpUrl</mat-card-subtitle>
+          </mat-card-header>
+          <mat-card-content>
+            <fp-reactive-live-field label="Website (Reactive Forms)" [control]="reactiveControl" />
+            <fp-code-example title="Reactive Forms" [code]="reactiveCode()" />
+          </mat-card-content>
+        </mat-card>
+        <mat-card appearance="outlined" class="example-card">
+          <mat-card-header>
+            <mat-card-title>Signal Forms</mat-card-title>
+            <mat-card-subtitle>form() + fpUrl</mat-card-subtitle>
+          </mat-card-header>
+          <mat-card-content>
+            <fp-signal-live-field label="Website (Signal Forms)" [field]="signalForm.website" />
+            <fp-code-example title="Signal Forms" [code]="signalCode()" />
+          </mat-card-content>
+        </mat-card>
+      </div>
+
+      <h2>Test cases</h2>
+      <p>Every unit-test case. Apply one to fill both fields and set its options.</p>
+      <fp-cases-table [rows]="caseRows" (applied)="applyCase($event)" />
+    </div>
+  </mat-tab>
+</mat-tab-group>

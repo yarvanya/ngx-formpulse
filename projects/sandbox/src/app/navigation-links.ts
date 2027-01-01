@@ -24,7 +24,8 @@ export const NAVIGATION_SECTIONS: readonly NavigationSection[] = [
       {label: 'fpIban', path: '/validators/iban', icon: 'account_balance'},
       {label: 'fpMobilePhone', path: '/validators/mobile-phone', icon: 'smartphone'},
       {label: 'fpPostCode', path: '/validators/post-code', icon: 'markunread_mailbox'},
-      {label: 'fpRequired', path: '/validators/required', icon: 'asterisk'}
+      {label: 'fpRequired', path: '/validators/required', icon: 'asterisk'},
+      {label: 'fpUrl', path: '/validators/url', icon: 'link'}
     ]
   }
 ];

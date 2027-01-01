@@ -1,6 +1,7 @@
 import {FpLocale} from '../../../lib/core/fp-locale';
 import type {FpLocalePack} from '../../../lib/core/fp-locale-pack';
 import {FpCountry} from '../../../lib/enums/fp-country';
+import {FpUrlProtocol} from '../../../lib/enums/fp-url-protocol';
 import {fpLocaleEs} from '../../../lib/locales/es/es';
 
 describe('fpLocaleEs', () => {
@@ -56,5 +57,17 @@ describe('fpLocaleEs', () => {
     expect(fpLocaleEs.messages.fpMobilePhone({reason: 'country', country: null, example: null})).toBe('No se aceptan móviles de este país.');
     expect(fpLocaleEs.messages.fpMobilePhone({reason: 'notMobile', country: null, example: null})).toBe('Este no es un número de móvil.');
     expect(fpLocaleEs.messages.fpMobilePhone({reason: 'callingCode', country: null, example: null})).toBe('Introduce el número en el formato permitido.');
+  });
+
+  it('translates fpUrl for a missing protocol', () => {
+    expect(fpLocaleEs.messages.fpUrl({reason: 'protocol', protocols: [FpUrlProtocol.Https, FpUrlProtocol.Http]})).toBe('Empieza la dirección con https:// o http://.');
+  });
+
+  it('translates fpUrl for every other reason', () => {
+    const protocols = [FpUrlProtocol.Https];
+    expect(fpLocaleEs.messages.fpUrl({reason: 'credentials', protocols})).toBe('Quita el nombre de usuario y la contraseña de la dirección.');
+    expect(fpLocaleEs.messages.fpUrl({reason: 'host', protocols})).toBe('Revisa el nombre del sitio, por ejemplo example.com.');
+    expect(fpLocaleEs.messages.fpUrl({reason: 'port', protocols})).toBe('Introduce un puerto del 1 al 65535.');
+    expect(fpLocaleEs.messages.fpUrl({reason: 'format', protocols})).toBe('Introduce una dirección web, por ejemplo https://example.com.');
   });
 });

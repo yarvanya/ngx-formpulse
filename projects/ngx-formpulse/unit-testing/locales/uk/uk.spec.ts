@@ -1,6 +1,7 @@
 import {FpLocale} from '../../../lib/core/fp-locale';
 import type {FpLocalePack} from '../../../lib/core/fp-locale-pack';
 import {FpCountry} from '../../../lib/enums/fp-country';
+import {FpUrlProtocol} from '../../../lib/enums/fp-url-protocol';
 import {fpLocaleUk} from '../../../lib/locales/uk/uk';
 
 describe('fpLocaleUk', () => {
@@ -56,5 +57,17 @@ describe('fpLocaleUk', () => {
     expect(fpLocaleUk.messages.fpMobilePhone({reason: 'country', country: null, example: null})).toBe('Мобільні номери цієї країни не приймаються.');
     expect(fpLocaleUk.messages.fpMobilePhone({reason: 'notMobile', country: null, example: null})).toBe('Це не мобільний номер.');
     expect(fpLocaleUk.messages.fpMobilePhone({reason: 'callingCode', country: null, example: null})).toBe('Введіть номер у дозволеному форматі.');
+  });
+
+  it('translates fpUrl for a missing protocol', () => {
+    expect(fpLocaleUk.messages.fpUrl({reason: 'protocol', protocols: [FpUrlProtocol.Https, FpUrlProtocol.Http]})).toBe('Почніть адресу з https:// або http://.');
+  });
+
+  it('translates fpUrl for every other reason', () => {
+    const protocols = [FpUrlProtocol.Https];
+    expect(fpLocaleUk.messages.fpUrl({reason: 'credentials', protocols})).toBe('Приберіть з адреси ім’я користувача та пароль.');
+    expect(fpLocaleUk.messages.fpUrl({reason: 'host', protocols})).toBe('Перевірте назву сайту, наприклад example.com.');
+    expect(fpLocaleUk.messages.fpUrl({reason: 'port', protocols})).toBe('Введіть порт від 1 до 65535.');
+    expect(fpLocaleUk.messages.fpUrl({reason: 'format', protocols})).toBe('Введіть вебадресу, наприклад https://example.com.');
   });
 });

@@ -186,6 +186,40 @@ form(model, (path) => {
 - Filled: every other value, including `0`, `false` and `{}`. An untouched checkbox (`null`) is missing; `false` is a real answer.
 - Reactive Forms required marker: use `[fpRequired(), Validators.required]` with `fpRequired` first. Angular Material then shows the asterisk and sets `aria-required`, the message comes from `fpRequired`, and `Validators.required` never rejects `0` or `false`. Do not add the HTML `required` attribute.
 
+### fpUrl
+
+Validates a web address that can safely become a link: `https://` and `http://` by default, a real site name, and a reason with a message that says what to fix.
+
+```ts
+import {FormControl} from '@angular/forms';
+import {FpUrlProtocol, fpUrl} from 'ngx-formpulse';
+
+new FormControl('', [fpUrl()]);
+new FormControl('', [fpUrl({protocols: [FpUrlProtocol.Https]})]);
+new FormControl('', [fpUrl({requireProtocol: false})]);
+```
+
+Signal Forms:
+
+```ts
+import {form} from '@angular/forms/signals';
+import {fpUrl} from 'ngx-formpulse/signals';
+
+form(model, (path) => {
+  fpUrl(path.website);
+  fpUrl(path.callbackUrl, () => ({allowLocalhost: isDevelopment()}));
+});
+```
+
+- Error `errors.fpUrl`: `{reason, protocols, message}`; `reason` is `protocol`, `credentials`, `host`, `port` or `format`.
+- Schemes: `https` and `http` by default; `protocols` takes values of `FpUrlProtocol` (`Https`, `Http`, `Ftp`, `Ftps`, `Ws`, `Wss`). `javascript:`, `data:`, `mailto:` and `file:` are never valid.
+- The scheme is required by default; `requireProtocol: false` accepts `example.com`. `//example.com` is always invalid. With `requireProtocol: false`, add `https://` to a value without a scheme before you use it as a link.
+- A user name or password before the site name (`https://bank.example@evil.example`) is always invalid.
+- Site name: a domain with a top-level domain of 2+ letters or punycode; Unicode domains such as `приклад.укр` are valid. `localhost` needs `allowLocalhost: true`, IPv4 and bracketed IPv6 addresses need `allowIpAddress: true`. Port 1–65535.
+- The address has at most 2048 characters; spaces, control and invisible format characters and `` < > " ` { } | \ ^ `` are invalid, a `%` must start a valid escape.
+- Empty values are valid; a value of spaces only is invalid. Surrounding whitespace is ignored unless `strict: true`. The control value is never modified.
+- Checks the format, not that the site exists. Lookalike names that mix scripts (`аpple.com` with a Cyrillic `а`) are not detected.
+
 ## Configuration
 
 Optional. Without configuration every message is English.

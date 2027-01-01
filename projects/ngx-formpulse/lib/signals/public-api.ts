@@ -3,3 +3,4 @@ export {fpIban} from './iban';
 export {fpMobilePhone} from './mobile-phone';
 export {fpPostCode} from './post-code';
 export {fpRequired} from './required';
+export {fpUrl} from './url';

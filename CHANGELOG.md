@@ -25,6 +25,9 @@ All notable changes to `ngx-formpulse` are documented here. The project follows
 
 ### Added
 
+- FP-8: `fpUrl` validator for Reactive Forms and Signal Forms: `https` and `http` by default, other schemes from the
+  `FpUrlProtocol` value set, never `javascript:` or credentials before the host; options for an address without the
+  scheme, `localhost` and IP addresses; Unicode and punycode domains; `reason` of failure with messages in 7 locales.
 - FP-5: `fpMobilePhone` validator for Reactive Forms and Signal Forms: mobile-number rules of 242 countries from
   Google libphonenumber as per-country exports in `ngx-formpulse/mobile-phones` (only imported countries are bundled),
   formatting options (calling code, +/00 prefix, separators, parentheses, national prefix), `reason` of failure with
