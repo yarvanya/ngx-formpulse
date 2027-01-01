@@ -45,7 +45,7 @@ const CONTENTS_LINKS: readonly {readonly label: string; readonly sectionId: stri
   {label: 'Behaviour', sectionId: 'api-behaviour'},
   {label: 'Messages', sectionId: 'api-messages'},
   {label: 'Configuration', sectionId: 'api-configuration'},
-  {label: 'Enums', sectionId: 'api-enums'},
+  {label: 'Value sets', sectionId: 'api-value-sets'},
   {label: 'Types', sectionId: 'api-types'}
 ];
 

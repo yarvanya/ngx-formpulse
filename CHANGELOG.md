@@ -7,6 +7,9 @@ All notable changes to `ngx-formpulse` are documented here. The project follows
 
 ### Changed
 
+- FP-7: `FpCountry` and `FpLocale` are `as const` objects with same-name types instead of TypeScript enums, so a
+  bundle contains the country and locale lists only when they are used (core 103 B instead of 1.37 KB gzip; fpEmail and
+  fpRequired about 1.1 KB instead of 2.4 KB). `FpCountry.UA` keeps working, and the typed code `'UA'` is accepted too.
 - FP-6: `FpCountry` includes `XK` (Kosovo); fpIban, fpPostCode and fpMobilePhone (`fpMobilePhoneXk`) validate it.
 - FP-6: fpPostCode uses the current Google address metadata (CC BY 4.0) instead of outdated test data: 180 countries,
   e.g. South Korean five-digit codes and Irish Eircodes; a non-text value is invalid for every country; the country

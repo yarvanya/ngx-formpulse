@@ -23,7 +23,7 @@ export class HomePage {
 
   protected readonly features: readonly Feature[] = [
     {icon: 'bolt', title: 'One line per validator', text: 'Import a function and add it to a control. No modules, no providers.'},
-    {icon: 'verified', title: 'Typed parameters and errors', text: 'Enums instead of magic strings, typed error objects with a ready message.'},
+    {icon: 'verified', title: 'Typed parameters and errors', text: 'Typed value sets instead of magic strings, typed error objects with a ready message.'},
     {icon: 'translate', title: 'Seven languages', text: 'English out of the box; Ukrainian, Spanish, Portuguese, Polish, German and French on demand.'},
     {icon: 'sync_alt', title: 'Reactive and Signal Forms', text: 'The same validators and error shapes in both form systems.'},
     {icon: 'inventory_2', title: 'Zero dependencies', text: 'Tree-shakable and SSR-safe: you ship only what you import.'},

@@ -7,8 +7,8 @@ Strictly typed, zero-dependency validators for Angular **Reactive Forms** and **
 ## Why FormPulse
 
 - **One line per validator.** Import a function and add it to a control. No modules or providers.
-- **Typed parameters and errors.** Enumerable parameters come from exported enums; every error is a
-  typed object with a ready `message`.
+- **Typed parameters and errors.** Enumerable parameters come from exported value sets (`FpCountry.UA`, or the
+  typed code `'UA'`); any other string is a compile error. Every error is a typed object with a ready `message`.
 - **Localized.** English out of the box; Ukrainian, Spanish, Portuguese, Polish, German and French
   as opt-in, tree-shakable locale packs.
 - **Two form worlds, one validator.** The same validators work in Reactive Forms and Signal Forms

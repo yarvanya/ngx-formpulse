@@ -59,9 +59,9 @@ test.describe('fpPostCode page', () => {
     await expect(messagesTable).toContainText('Введіть правильний поштовий індекс, наприклад 15432.');
   });
 
-  test('searches the FpCountry enum', async ({page}) => {
+  test('searches the FpCountry value set', async ({page}) => {
     await openTab(page, 'API');
-    await page.getByRole('button', {name: 'Enums'}).click();
+    await page.getByRole('button', {name: 'Value sets'}).click();
     await page.getByLabel('Search FpCountry').fill('ukraine');
     const countryTable = page.getByRole('table', {name: 'FpCountry'});
     await expect(countryTable.getByRole('row')).toHaveCount(SINGLE_RESULT_ROW_COUNT);

@@ -34,7 +34,7 @@ describe('fpIban (Reactive Forms)', () => {
     expectTypeOf(fpIban).toBeCallableWith([FpCountry.PL, FpCountry.DE], {sepa: true});
     expectTypeOf(fpIban).toBeCallableWith(null, {strict: true, locale: FpLocale.Uk});
     expectTypeOf(fpIban).toBeCallableWith({message: 'Wrong IBAN.'});
-    expectTypeOf<'UA'>().not.toExtend<FpIbanCountries | FpIbanOptions | undefined>();
+    expectTypeOf<'UK'>().not.toExtend<FpIbanCountries | FpIbanOptions | undefined>();
     expectTypeOf<{sepa: 'yes'}>().not.toExtend<FpIbanOptions>();
     expectTypeOf(fpIban(FpCountry.UA)).toEqualTypeOf<ValidatorFn>();
   });

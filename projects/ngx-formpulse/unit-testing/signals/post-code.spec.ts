@@ -82,7 +82,7 @@ describe('fpPostCode (Signal Forms)', () => {
   it('types the parameters', () => {
     expectTypeOf<Parameters<typeof fpPostCode<string>>[1]>().toEqualTypeOf<FpCountry | null | (() => FpCountry | null)>();
     expectTypeOf<Parameters<typeof fpPostCode<string>>[2]>().toEqualTypeOf<FpPostCodeOptions | (() => FpPostCodeOptions) | undefined>();
-    expectTypeOf<'UA'>().not.toExtend<Parameters<typeof fpPostCode<string>>[1]>();
+    expectTypeOf<'UK'>().not.toExtend<Parameters<typeof fpPostCode<string>>[1]>();
     expectTypeOf<SchemaPath<number>>().not.toExtend<SchemaPath<string | null | undefined>>();
   });
 });

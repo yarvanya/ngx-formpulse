@@ -14,12 +14,24 @@
  *
  * @see https://github.com/yarvanya/ngx-formpulse#localization
  */
-export enum FpLocale {
-  En = 'en',
-  Uk = 'uk',
-  Es = 'es',
-  Pt = 'pt',
-  Pl = 'pl',
-  De = 'de',
-  Fr = 'fr'
-}
+export const FpLocale = {
+  En: 'en',
+  Uk: 'uk',
+  Es: 'es',
+  Pt: 'pt',
+  Pl: 'pl',
+  De: 'de',
+  Fr: 'fr'
+} as const;
+
+/**
+ * Value of {@link FpLocale}: one of the locale codes.
+ *
+ * @example
+ * ```ts
+ * const locale: FpLocale = FpLocale.Uk;
+ * ```
+ *
+ * @see https://github.com/yarvanya/ngx-formpulse#localization
+ */
+export type FpLocale = (typeof FpLocale)[keyof typeof FpLocale];
