@@ -37,3 +37,21 @@ Modifications: only countries of the official IBAN Registry are kept; every
 BBAN pattern is anchored; the national check-digit algorithms are rewritten in
 TypeScript with the same results.
 License text: third-party-licenses/ibantools-LICENSE.txt
+
+-------------------------------------------------------------------------------
+Google libphonenumber
+https://github.com/google/libphonenumber
+Copyright Google LLC
+Licensed under the Apache License, Version 2.0
+(http://www.apache.org/licenses/LICENSE-2.0)
+
+Source file: resources/PhoneNumberMetadata.xml
+Commit: befcd5e5539f992e3919d3eb1061ee3b63896b09 (retrieved 2026-11-28)
+Used for: mobile-number rules (calling code, national prefix, mobile pattern,
+possible lengths and example) of fpMobilePhone
+(projects/ngx-formpulse/lib/mobile-phones/mobile-phones.data.ts).
+Modifications: only the mobile description of territories that are ISO 3166-1
+alpha-2 codes is kept; whitespace inside patterns is removed and every pattern
+is anchored; possible-length ranges are expanded into lists.
+License text: third-party-licenses/google-libaddressinput-LICENSE.txt (the same
+Apache License, Version 2.0).

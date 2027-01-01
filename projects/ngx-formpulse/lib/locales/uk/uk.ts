@@ -25,6 +25,21 @@ export const fpLocaleUk = {
           countryNotAllowed: 'IBAN цієї країни не приймається.',
           structure: 'Деякі символи цього IBAN стоять не на своєму місці.'
         }[reason]),
+    fpMobilePhone: ({reason, example}) => {
+      const exampleText = example === null ? '' : `, наприклад ${example}`;
+      const formatText = `Введіть номер у дозволеному форматі${exampleText}.`;
+      return {
+        callingCode: formatText,
+        characters: 'Номер телефону містить лише цифри, пробіли, дефіси, крапки, дужки та + на початку.',
+        country: 'Мобільні номери цієї країни не приймаються.',
+        internationalPrefix: formatText,
+        length: `У номері неправильна кількість цифр${exampleText}.`,
+        nationalPrefix: formatText,
+        notMobile: 'Це не мобільний номер.',
+        parentheses: `Введіть номер без дужок${exampleText}.`,
+        separator: `Номер містить недозволений роздільник${exampleText}.`
+      }[reason];
+    },
     fpPostCode: ({examples: [example]}) => (example === undefined
       ? 'Введіть коректний поштовий індекс.'
       : `Введіть коректний поштовий індекс, наприклад ${example}.`),

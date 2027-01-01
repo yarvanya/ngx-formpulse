@@ -40,4 +40,20 @@ describe('fpLocaleUk', () => {
     expect(fpLocaleUk.messages.fpIban({reason: 'countryNotAllowed', country: null, length: null})).toBe('IBAN цієї країни не приймається.');
     expect(fpLocaleUk.messages.fpIban({reason: 'structure', country: null, length: null})).toBe('Деякі символи цього IBAN стоять не на своєму місці.');
   });
+
+  it('translates fpMobilePhone with an example', () => {
+    expect(fpLocaleUk.messages.fpMobilePhone({reason: 'length', country: null, example: '+380501234567'})).toBe('У номері неправильна кількість цифр, наприклад +380501234567.');
+    expect(fpLocaleUk.messages.fpMobilePhone({reason: 'separator', country: null, example: '+380501234567'})).toBe('Номер містить недозволений роздільник, наприклад +380501234567.');
+    expect(fpLocaleUk.messages.fpMobilePhone({reason: 'parentheses', country: null, example: '+380501234567'})).toBe('Введіть номер без дужок, наприклад +380501234567.');
+    expect(fpLocaleUk.messages.fpMobilePhone({reason: 'callingCode', country: null, example: '+380501234567'})).toBe('Введіть номер у дозволеному форматі, наприклад +380501234567.');
+    expect(fpLocaleUk.messages.fpMobilePhone({reason: 'internationalPrefix', country: null, example: '+380501234567'})).toBe('Введіть номер у дозволеному форматі, наприклад +380501234567.');
+    expect(fpLocaleUk.messages.fpMobilePhone({reason: 'nationalPrefix', country: null, example: '+380501234567'})).toBe('Введіть номер у дозволеному форматі, наприклад +380501234567.');
+  });
+
+  it('translates fpMobilePhone without an example', () => {
+    expect(fpLocaleUk.messages.fpMobilePhone({reason: 'characters', country: null, example: null})).toBe('Номер телефону містить лише цифри, пробіли, дефіси, крапки, дужки та + на початку.');
+    expect(fpLocaleUk.messages.fpMobilePhone({reason: 'country', country: null, example: null})).toBe('Мобільні номери цієї країни не приймаються.');
+    expect(fpLocaleUk.messages.fpMobilePhone({reason: 'notMobile', country: null, example: null})).toBe('Це не мобільний номер.');
+    expect(fpLocaleUk.messages.fpMobilePhone({reason: 'callingCode', country: null, example: null})).toBe('Введіть номер у дозволеному форматі.');
+  });
 });

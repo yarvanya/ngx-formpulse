@@ -132,6 +132,19 @@ export default tseslint.config(
     }
   },
   {
+    files: ['projects/ngx-formpulse/lib/enums/fp-phone-format.ts'],
+    rules: {
+      '@typescript-eslint/naming-convention': [
+        'error',
+        {selector: 'default', format: ['camelCase'], leadingUnderscore: 'forbid', trailingUnderscore: 'forbid'},
+        {selector: 'variable', modifiers: ['const', 'global', 'exported'], format: ['PascalCase'], prefix: ['Fp']},
+        {selector: 'typeLike', format: ['PascalCase']},
+        {selector: 'enumMember', format: ['PascalCase', 'UPPER_CASE']},
+        {selector: 'objectLiteralProperty', format: ['PascalCase']}
+      ]
+    }
+  },
+  {
     files: ['projects/ngx-formpulse/lib/**/*.ts'],
     plugins: {jsdoc},
     settings: {
@@ -186,6 +199,13 @@ export default tseslint.config(
       ...sharedRules,
       'unicorn/name-replacements': ['error', {allowList: ALLOWED_ABBREVIATIONS, checkFilenames: false}],
       'no-magic-numbers': ['error', {ignore: ALLOWED_NUMBERS, enforceConst: true}]
+    }
+  },
+  {
+    files: ['projects/ngx-formpulse/lib/mobile-phones/mobile-phones.data.ts'],
+    rules: {
+      '@typescript-eslint/no-magic-numbers': 'off',
+      '@typescript-eslint/no-unsafe-enum-assignment': 'off'
     }
   },
   {

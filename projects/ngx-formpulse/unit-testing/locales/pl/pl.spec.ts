@@ -40,4 +40,20 @@ describe('fpLocalePl', () => {
     expect(fpLocalePl.messages.fpIban({reason: 'countryNotAllowed', country: null, length: null})).toBe('Numery IBAN z tego kraju nie są akceptowane.');
     expect(fpLocalePl.messages.fpIban({reason: 'structure', country: null, length: null})).toBe('Niektóre znaki tego numeru IBAN są w niewłaściwym miejscu.');
   });
+
+  it('translates fpMobilePhone with an example', () => {
+    expect(fpLocalePl.messages.fpMobilePhone({reason: 'length', country: null, example: '+380501234567'})).toBe('Ten numer ma nieprawidłową liczbę cyfr, np. +380501234567.');
+    expect(fpLocalePl.messages.fpMobilePhone({reason: 'separator', country: null, example: '+380501234567'})).toBe('Ten numer zawiera niedozwolony separator, np. +380501234567.');
+    expect(fpLocalePl.messages.fpMobilePhone({reason: 'parentheses', country: null, example: '+380501234567'})).toBe('Wpisz numer bez nawiasów, np. +380501234567.');
+    expect(fpLocalePl.messages.fpMobilePhone({reason: 'callingCode', country: null, example: '+380501234567'})).toBe('Wpisz numer w dozwolonym formacie, np. +380501234567.');
+    expect(fpLocalePl.messages.fpMobilePhone({reason: 'internationalPrefix', country: null, example: '+380501234567'})).toBe('Wpisz numer w dozwolonym formacie, np. +380501234567.');
+    expect(fpLocalePl.messages.fpMobilePhone({reason: 'nationalPrefix', country: null, example: '+380501234567'})).toBe('Wpisz numer w dozwolonym formacie, np. +380501234567.');
+  });
+
+  it('translates fpMobilePhone without an example', () => {
+    expect(fpLocalePl.messages.fpMobilePhone({reason: 'characters', country: null, example: null})).toBe('Numer telefonu zawiera tylko cyfry, spacje, myślniki, kropki, nawiasy i + na początku.');
+    expect(fpLocalePl.messages.fpMobilePhone({reason: 'country', country: null, example: null})).toBe('Numery komórkowe z tego kraju nie są akceptowane.');
+    expect(fpLocalePl.messages.fpMobilePhone({reason: 'notMobile', country: null, example: null})).toBe('To nie jest numer komórkowy.');
+    expect(fpLocalePl.messages.fpMobilePhone({reason: 'callingCode', country: null, example: null})).toBe('Wpisz numer w dozwolonym formacie.');
+  });
 });

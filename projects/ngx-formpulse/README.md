@@ -86,6 +86,41 @@ form(model, (path) => {
 - Empty values are valid; a value of spaces only is invalid. Checks the format, not that the account exists.
 - Data: [ibantools](https://github.com/Simplify/ibantools) (MIT), see `NOTICE`.
 
+### fpMobilePhone
+
+Validates a mobile phone number of the countries whose rules you pass. Rules come from Google libphonenumber, one import per country, so only your countries reach the bundle.
+
+```ts
+import {FormControl} from '@angular/forms';
+import {fpMobilePhone, FpPhonePrefix, FpPhoneRequirement, FpPhoneSeparator} from 'ngx-formpulse';
+import {fpMobilePhonePl, fpMobilePhoneUa} from 'ngx-formpulse/mobile-phones';
+
+new FormControl('', [fpMobilePhone(fpMobilePhoneUa)]);
+new FormControl('', [fpMobilePhone([fpMobilePhoneUa, fpMobilePhonePl], {
+  callingCode: FpPhoneRequirement.Required,
+  internationalPrefixes: [FpPhonePrefix.Plus],
+  separators: [FpPhoneSeparator.Space]
+})]);
+```
+
+Signal Forms:
+
+```ts
+import {form} from '@angular/forms/signals';
+import {fpMobilePhoneUa} from 'ngx-formpulse/mobile-phones';
+import {fpMobilePhone} from 'ngx-formpulse/signals';
+
+form(model, (path) => {
+  fpMobilePhone(path.phone, fpMobilePhoneUa);
+});
+```
+
+- Error `errors.fpMobilePhone`: `{reason, country, example, message}`; `reason` is `characters`, `separator`, `parentheses`, `callingCode`, `internationalPrefix`, `nationalPrefix`, `country`, `length` or `notMobile`; `example` is written the way the options allow.
+- Mobile numbers only; landlines are invalid, except where mobile and landline numbers share ranges (North American Numbering Plan).
+- Formatting, everything allowed by default: `callingCode` (`Required`, `Optional`, `Forbidden`), `internationalPrefixes` (`Plus` +380, `DoubleZero` 00380, `None` 380), `separators` (`Space`, `Hyphen`, `Dot`; `[]` = digits only), `parentheses` (`true` / `false`), `nationalPrefix` (the `0` in `050…`: `Required`, `Optional`, `Forbidden`).
+- Bundle: core, `fpMobilePhone` and one country are about 3.6 KB gzip; `fpMobilePhoneAll` (every country) adds about 11 KB.
+- Checks the format, not that the number is live. Data: [Google libphonenumber](https://github.com/google/libphonenumber) (Apache-2.0), see `NOTICE`.
+
 ### fpPostCode
 
 Validates a postal code against the format of one country, or of any supported country.

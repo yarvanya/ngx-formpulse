@@ -3,6 +3,8 @@ import {resolveMessage} from '../../projects/ngx-formpulse/lib/core/message-reso
 import {FpCountry} from '../../projects/ngx-formpulse/lib/enums/fp-country';
 import {checkEmail} from '../../projects/ngx-formpulse/lib/validators/email/email';
 import {checkIban} from '../../projects/ngx-formpulse/lib/validators/iban/iban';
+import {fpMobilePhoneAll, fpMobilePhoneUa} from '../../projects/ngx-formpulse/lib/mobile-phones/mobile-phones.data';
+import {checkMobilePhone} from '../../projects/ngx-formpulse/lib/validators/mobile-phone/mobile-phone';
 import {checkPostCode} from '../../projects/ngx-formpulse/lib/validators/post-code/post-code';
 import {checkRequired} from '../../projects/ngx-formpulse/lib/validators/required/required';
 import {type BenchmarkCase, runBenchmarks} from '../lib/benchmark/benchmark-runner';
@@ -50,6 +52,14 @@ const BENCHMARK_CASES: readonly BenchmarkCase[] = [
   {
     name: 'fpIban (typo with message)',
     run: () => checkIban('UA213223130000026007233566002', null, {})
+  },
+  {
+    name: 'fpMobilePhone (UA, international format)',
+    run: () => checkMobilePhone('+380 (50) 123-45-67', fpMobilePhoneUa, {})
+  },
+  {
+    name: 'fpMobilePhone (all countries, landline with message)',
+    run: () => checkMobilePhone('+49 30 12345678', fpMobilePhoneAll, {})
   },
   {
     name: 'isEmptyValue',

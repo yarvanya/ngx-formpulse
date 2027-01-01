@@ -15,6 +15,9 @@
       "ngx-formpulse/signals": [
         "./projects/ngx-formpulse/lib/signals/public-api.ts"
       ],
+      "ngx-formpulse/mobile-phones": [
+        "./projects/ngx-formpulse/lib/mobile-phones/public-api.ts"
+      ],
       "ngx-formpulse/locales/*": [
         "./projects/ngx-formpulse/lib/locales/*/public-api.ts"
       ],
