@@ -45,6 +45,14 @@ export const fpLocaleDe = {
       ? 'Geben Sie eine gültige Postleitzahl ein.'
       : `Geben Sie eine gültige Postleitzahl ein, z. B. ${example}.`),
     fpEmail: 'Geben Sie eine gültige E-Mail-Adresse ein, z. B. name@example.com.',
-    fpRequired: 'Dieses Feld ist erforderlich.'
+    fpRequired: 'Dieses Feld ist erforderlich.',
+    fpUrl: ({reason, protocols}) => (reason === 'protocol'
+      ? `Beginnen Sie die Adresse mit ${new Intl.ListFormat('de', {type: 'disjunction'}).format(protocols.map((protocol) => `${protocol}://`))}.`
+      : {
+          credentials: 'Entfernen Sie Benutzername und Passwort aus der Adresse.',
+          format: 'Geben Sie eine Webadresse ein, z. B. https://example.com.',
+          host: 'Prüfen Sie den Namen der Website, z. B. example.com.',
+          port: 'Der Port ist eine Zahl von 1 bis 65535.'
+        }[reason])
   }
 } as const satisfies FpLocalePack;

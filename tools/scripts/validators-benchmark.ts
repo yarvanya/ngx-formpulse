@@ -7,6 +7,7 @@ import {fpMobilePhoneAll, fpMobilePhoneUa} from '../../projects/ngx-formpulse/li
 import {checkMobilePhone} from '../../projects/ngx-formpulse/lib/validators/mobile-phone/mobile-phone';
 import {checkPostCode} from '../../projects/ngx-formpulse/lib/validators/post-code/post-code';
 import {checkRequired} from '../../projects/ngx-formpulse/lib/validators/required/required';
+import {checkUrl} from '../../projects/ngx-formpulse/lib/validators/url/url';
 import {type BenchmarkCase, runBenchmarks} from '../lib/benchmark/benchmark-runner';
 
 const FAILURE_EXIT_CODE = 1;
@@ -60,6 +61,14 @@ const BENCHMARK_CASES: readonly BenchmarkCase[] = [
   {
     name: 'fpMobilePhone (all countries, landline with message)',
     run: () => checkMobilePhone('+49 30 12345678', fpMobilePhoneAll, {})
+  },
+  {
+    name: 'fpUrl (valid with a path and query)',
+    run: () => checkUrl('https://www.example.com.ua/catalog/item?id=42&lang=uk#reviews', {})
+  },
+  {
+    name: 'fpUrl (missing scheme with message)',
+    run: () => checkUrl('example.com', {})
   },
   {
     name: 'isEmptyValue',

@@ -3,6 +3,7 @@ import type {FpIbanError} from '../validators/iban/iban';
 import type {FpMobilePhoneError} from '../validators/mobile-phone/mobile-phone';
 import type {FpPostCodeError} from '../validators/post-code/post-code';
 import type {FpRequiredError} from '../validators/required/required';
+import type {FpUrlError} from '../validators/url/url';
 
 /**
  * Maps every FormPulse validator key (e.g. `fpPostCode`) to the type of its error.
@@ -23,6 +24,7 @@ export interface FpErrorMap {
   readonly fpMobilePhone: FpMobilePhoneError;
   readonly fpPostCode: FpPostCodeError;
   readonly fpRequired: FpRequiredError;
+  readonly fpUrl: FpUrlError;
 }
 
 /**

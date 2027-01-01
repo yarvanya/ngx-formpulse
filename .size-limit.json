@@ -22,14 +22,14 @@
     "limit": "1.5 KB"
   },
   {
-    "name": "locale pack (uk)",
+    "name": "locale pack (uk, messages of every validator)",
     "path": "dist/ngx-formpulse/fesm2022/ngx-formpulse-locales-uk.mjs",
     "import": "{fpLocaleUk}",
     "ignore": [
       "ngx-formpulse"
     ],
     "gzip": true,
-    "limit": "1 KB"
+    "limit": "1.5 KB"
   },
   {
     "name": "core + fpPostCode (validator and data for 180 countries)",
@@ -52,6 +52,17 @@
     ],
     "gzip": true,
     "limit": "1.5 KB"
+  },
+  {
+    "name": "core + fpUrl (validator and the shared message runtime)",
+    "path": "dist/ngx-formpulse/fesm2022/ngx-formpulse.mjs",
+    "import": "{provideFormPulse, fpUrl}",
+    "ignore": [
+      "@angular/core",
+      "@angular/forms"
+    ],
+    "gzip": true,
+    "limit": "2.5 KB"
   },
   {
     "name": "core + fpRequired (validator and the shared message runtime)",

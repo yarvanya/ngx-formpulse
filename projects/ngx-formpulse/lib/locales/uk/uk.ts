@@ -45,6 +45,14 @@ export const fpLocaleUk = {
       ? 'Введіть правильний поштовий індекс.'
       : `Введіть правильний поштовий індекс, наприклад ${example}.`),
     fpEmail: 'Введіть правильну адресу електронної пошти, наприклад name@example.com.',
-    fpRequired: 'Це поле обов’язкове.'
+    fpRequired: 'Це поле обов’язкове.',
+    fpUrl: ({reason, protocols}) => (reason === 'protocol'
+      ? `Почніть адресу з ${new Intl.ListFormat('uk', {type: 'disjunction'}).format(protocols.map((protocol) => `${protocol}://`))}.`
+      : {
+          credentials: 'Приберіть з адреси ім’я користувача та пароль.',
+          format: 'Введіть вебадресу, наприклад https://example.com.',
+          host: 'Перевірте назву сайту, наприклад example.com.',
+          port: 'Порт має бути числом від 1 до 65535.'
+        }[reason])
   }
 } as const satisfies FpLocalePack;

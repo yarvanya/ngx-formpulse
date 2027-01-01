@@ -7,6 +7,7 @@ export type {FpMessage} from './core/fp-message';
 export type {FpBaseOptions} from './core/fp-options';
 export {FpCountry} from './enums/fp-country';
 export {FpPhonePrefix, FpPhoneRequirement, FpPhoneSeparator} from './enums/fp-phone-format';
+export {FpUrlProtocol} from './enums/fp-url-protocol';
 export {provideFormPulse} from './provide-form-pulse';
 export type {FpEmailError, FpEmailOptions} from './validators/email/email';
 export {fpEmail} from './validators/email/email.reactive';
@@ -18,3 +19,5 @@ export type {FpPostCodeError, FpPostCodeOptions} from './validators/post-code/po
 export {fpPostCode} from './validators/post-code/post-code.reactive';
 export type {FpRequiredError, FpRequiredOptions} from './validators/required/required';
 export {fpRequired} from './validators/required/required.reactive';
+export type {FpUrlError, FpUrlErrorReason, FpUrlOptions} from './validators/url/url';
+export {fpUrl} from './validators/url/url.reactive';

@@ -135,6 +135,7 @@ export default tseslint.config(
     files: [
       'projects/ngx-formpulse/lib/enums/fp-country.ts',
       'projects/ngx-formpulse/lib/enums/fp-phone-format.ts',
+      'projects/ngx-formpulse/lib/enums/fp-url-protocol.ts',
       'projects/ngx-formpulse/lib/core/fp-locale.ts'
     ],
     rules: {

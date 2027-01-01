@@ -45,6 +45,14 @@ export const fpLocaleEs = {
       ? 'Introduce un código postal válido.'
       : `Introduce un código postal válido, por ejemplo ${example}.`),
     fpEmail: 'Introduce un correo electrónico válido, por ejemplo name@example.com.',
-    fpRequired: 'Este campo es obligatorio.'
+    fpRequired: 'Este campo es obligatorio.',
+    fpUrl: ({reason, protocols}) => (reason === 'protocol'
+      ? `Empieza la dirección con ${new Intl.ListFormat('es', {type: 'disjunction'}).format(protocols.map((protocol) => `${protocol}://`))}.`
+      : {
+          credentials: 'Quita el nombre de usuario y la contraseña de la dirección.',
+          format: 'Introduce una dirección web, por ejemplo https://example.com.',
+          host: 'Revisa el nombre del sitio, por ejemplo example.com.',
+          port: 'El puerto es un número del 1 al 65535.'
+        }[reason])
   }
 } as const satisfies FpLocalePack;
