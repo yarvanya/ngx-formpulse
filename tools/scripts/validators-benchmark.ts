@@ -6,6 +6,7 @@ import {checkIban} from '../../projects/ngx-formpulse/lib/validators/iban/iban';
 import {fpMobilePhoneAll, fpMobilePhoneUa} from '../../projects/ngx-formpulse/lib/mobile-phones/mobile-phones.data';
 import {checkMobilePhone} from '../../projects/ngx-formpulse/lib/validators/mobile-phone/mobile-phone';
 import {fpCommonPasswords} from '../../projects/ngx-formpulse/lib/common-passwords/common-passwords.data';
+import {checkCardNumber} from '../../projects/ngx-formpulse/lib/validators/card-number/card-number';
 import {checkMatch} from '../../projects/ngx-formpulse/lib/validators/match/match';
 import {checkPassword} from '../../projects/ngx-formpulse/lib/validators/password/password';
 import {checkPostCode} from '../../projects/ngx-formpulse/lib/validators/post-code/post-code';
@@ -88,6 +89,14 @@ const BENCHMARK_CASES: readonly BenchmarkCase[] = [
   {
     name: 'fpMatch (different passwords with message)',
     run: () => checkMatch('Secret-2027', 'Secret-2028', {subject: 'password'})
+  },
+  {
+    name: 'fpCardNumber (valid Visa in groups)',
+    run: () => checkCardNumber('4111 1111 1111 1111', {})
+  },
+  {
+    name: 'fpCardNumber (Elo in a Visa range with a typo and message)',
+    run: () => checkCardNumber('4011 7800 0000 0007', {brands: ['visa', 'mastercard', 'elo']})
   },
   {
     name: 'isEmptyValue',

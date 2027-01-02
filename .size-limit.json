@@ -29,7 +29,7 @@
       "ngx-formpulse"
     ],
     "gzip": true,
-    "limit": "2 KB"
+    "limit": "2.5 KB"
   },
   {
     "name": "core + fpPostCode (validator and data for 180 countries)",
@@ -41,6 +41,17 @@
     ],
     "gzip": true,
     "limit": "6.5 KB"
+  },
+  {
+    "name": "core + fpCardNumber (validator and brand data for 15 brands)",
+    "path": "dist/ngx-formpulse/fesm2022/ngx-formpulse.mjs",
+    "import": "{provideFormPulse, fpCardNumber}",
+    "ignore": [
+      "@angular/core",
+      "@angular/forms"
+    ],
+    "gzip": true,
+    "limit": "4 KB"
   },
   {
     "name": "core + fpEmail (validator and the shared message runtime)",

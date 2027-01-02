@@ -1,3 +1,4 @@
+export {fpCardNumber} from './card-number';
 export {fpEmail} from './email';
 export {fpIban} from './iban';
 export {fpMatch} from './match';

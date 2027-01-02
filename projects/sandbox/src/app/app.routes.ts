@@ -12,6 +12,11 @@ export const routes: Routes = [
     loadComponent: async () => (await import('./pages/getting-started/getting-started-page')).GettingStartedPage
   },
   {
+    path: 'validators/card-number',
+    title: 'fpCardNumber | FormPulse',
+    loadComponent: async () => (await import('./validators/card-number/card-number-page')).CardNumberPage
+  },
+  {
     path: 'validators/email',
     title: 'fpEmail | FormPulse',
     loadComponent: async () => (await import('./validators/email/email-page')).EmailPage

@@ -1,4 +1,4 @@
-import {FpLocale, type FpLocalePack} from 'ngx-formpulse';
+import {FpLocale, type FpLocalePack, fpCardBrandName} from 'ngx-formpulse';
 
 /**
  * FormPulse locale pack: French messages for every validator.
@@ -80,6 +80,20 @@ export const fpLocaleFr = {
       password: 'Les mots de passe ne correspondent pas.',
       email: 'Les adresses e-mail ne correspondent pas.',
       value: 'Les valeurs ne correspondent pas.'
-    }[subject])
+    }[subject]),
+    fpCardNumber: ({reason, brand, lengths, acceptedBrands}) => {
+      const firstLength = Math.min(...lengths);
+      const lastLength = Math.max(...lengths);
+      const lengthsText = lastLength > firstLength + 1 && lastLength - firstLength === lengths.length - 1
+        ? `de ${String(firstLength)} à ${String(lastLength)}`
+        : new Intl.ListFormat('fr', {type: 'disjunction'}).format(lengths.map((length) => String(length)));
+      const brandsText = new Intl.ListFormat('fr', {type: 'conjunction'}).format(acceptedBrands.map((accepted_brand) => fpCardBrandName(accepted_brand)));
+      return {
+        format: 'Saisissez le numéro de carte uniquement avec des chiffres.',
+        brand: `Seules les cartes ${brandsText} sont acceptées.`,
+        length: brand === null ? `Les numéros de carte comportent ${lengthsText} chiffres.` : `Les numéros de carte ${fpCardBrandName(brand)} comportent ${lengthsText} chiffres.`,
+        checksum: 'Vérifiez que le numéro de carte ne contient pas de faute de frappe.'
+      }[reason];
+    }
   }
 } as const satisfies FpLocalePack;

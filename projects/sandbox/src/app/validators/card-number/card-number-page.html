@@ -1,0 +1,107 @@
+<header class="validator-header">
+  <span class="validator-icon" aria-hidden="true"><mat-icon>credit_card</mat-icon></span>
+  <div>
+    <h1>fpCardNumber</h1>
+    <p class="page-lead">Payment card numbers with the brand, the length and the check digit, and a message that says what to fix.</p>
+    <mat-chip-set aria-label="Highlights">
+      <mat-chip disableRipple>Reactive Forms</mat-chip>
+      <mat-chip disableRipple>Signal Forms</mat-chip>
+      <mat-chip disableRipple>7 languages</mat-chip>
+      <mat-chip disableRipple>15 brands</mat-chip>
+      <mat-chip disableRipple>Luhn check digit</mat-chip>
+      <mat-chip disableRipple>Brand detection</mat-chip>
+    </mat-chip-set>
+  </div>
+</header>
+
+<mat-tab-group mat-stretch-tabs="false" mat-align-tabs="start" animationDuration="150ms" class="validator-tabs">
+  <mat-tab label="Description">
+    <div class="tab-body">
+      <mat-card appearance="outlined" class="content-card">
+        <mat-card-content>
+          <h2>What it does</h2>
+          <ul class="feature-list">
+            <li>Checks the card number as people type or paste it: spaces and hyphens between digits are fine; <code>strict</code> accepts digits only.</li>
+            <li>Detects the brand among Visa, Mastercard, American Express, Diners Club, Discover, JCB, UnionPay, Maestro, Mir, Elo, Troy, Verve, Hiper, Hipercard and Naranja.</li>
+            <li>Checks the length the brand uses and the Luhn check digit, which catches most typos before a payment request.</li>
+            <li><code>brands</code> limits the accepted brands, e.g. only Visa and Mastercard.</li>
+            <li>Tells what is wrong: the error has a <code>reason</code>, the detected <code>brand</code> and a message that says what to fix.</li>
+            <li><code>fpDetectCardBrand</code> gives the brand of a partial number, for a brand icon while the user types.</li>
+            <li>Empty values are valid. The control value is never modified.</li>
+          </ul>
+        </mat-card-content>
+      </mat-card>
+
+      <div class="card-grid">
+        <fp-code-example title="Reactive Forms" [code]="importReactive" />
+        <fp-code-example title="Signal Forms" [code]="importSignals" />
+      </div>
+
+      <mat-card appearance="outlined" class="content-card">
+        <mat-card-content>
+          <h2>Error object and brand detection</h2>
+          <p>Every failure reports a typed error with its reason, the detected brand, its lengths and a ready, localized message.</p>
+          <fp-code-example title="Error" [code]="errorExample" />
+          <fp-code-example title="Brand detection" [code]="detectExample" />
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </mat-tab>
+
+  <mat-tab label="API">
+    <div class="tab-body">
+      <fp-card-number-api />
+    </div>
+  </mat-tab>
+
+  <mat-tab label="Examples">
+    <div class="tab-body">
+      <mat-card appearance="outlined" class="content-card">
+        <mat-card-content>
+          <h2>Options</h2>
+          <div class="options-panel">
+            <mat-form-field appearance="outline" subscriptSizing="dynamic">
+              <mat-label>Accepted brands (none = every brand)</mat-label>
+              <mat-select multiple [value]="brands()" (valueChange)="brands.set($event)">
+                @for (brandOption of brandOptions; track brandOption.value) {
+                  <mat-option [value]="brandOption.value">{{ brandOption.displayName }}</mat-option>
+                }
+              </mat-select>
+            </mat-form-field>
+            <fp-locale-switcher [(locale)]="locale" />
+            <mat-slide-toggle [checked]="isStrict()" (change)="isStrict.set($event.checked)">Digits only (strict)</mat-slide-toggle>
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+      <div class="card-grid">
+        <mat-card appearance="outlined" class="example-card">
+          <mat-card-header>
+            <mat-card-title>Reactive Forms</mat-card-title>
+            <mat-card-subtitle>FormControl + fpCardNumber</mat-card-subtitle>
+          </mat-card-header>
+          <mat-card-content>
+            <fp-reactive-live-field label="Card number (Reactive Forms)" [control]="reactiveControl" />
+            <p class="detected-brand" aria-live="polite" aria-atomic="true">Detected brand (Reactive Forms): <strong>{{ reactiveBrand() }}</strong></p>
+            <fp-code-example title="Reactive Forms" [code]="reactiveCode()" />
+          </mat-card-content>
+        </mat-card>
+        <mat-card appearance="outlined" class="example-card">
+          <mat-card-header>
+            <mat-card-title>Signal Forms</mat-card-title>
+            <mat-card-subtitle>form() + fpCardNumber</mat-card-subtitle>
+          </mat-card-header>
+          <mat-card-content>
+            <fp-signal-live-field label="Card number (Signal Forms)" [field]="signalForm.cardNumber" />
+            <p class="detected-brand" aria-live="polite" aria-atomic="true">Detected brand (Signal Forms): <strong>{{ signalBrand() }}</strong></p>
+            <fp-code-example title="Signal Forms" [code]="signalCode()" />
+          </mat-card-content>
+        </mat-card>
+      </div>
+
+      <h2>Test cases</h2>
+      <p>Every unit-test case. Apply one to fill both fields and set its options. The numbers are test numbers, not real cards.</p>
+      <fp-cases-table [rows]="caseRows" (applied)="applyCase($event)" />
+    </div>
+  </mat-tab>
+</mat-tab-group>

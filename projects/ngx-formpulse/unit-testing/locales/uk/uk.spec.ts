@@ -1,9 +1,11 @@
 import {FpLocale} from '../../../lib/core/fp-locale';
 import type {FpLocalePack} from '../../../lib/core/fp-locale-pack';
+import {FpCardBrand} from '../../../lib/enums/fp-card-brand';
 import {FpCountry} from '../../../lib/enums/fp-country';
 import {FpMatchSubject} from '../../../lib/enums/fp-match-subject';
 import {FpUrlProtocol} from '../../../lib/enums/fp-url-protocol';
 import {fpLocaleUk} from '../../../lib/locales/uk/uk';
+import {cardBrandLengths} from '../../support/card-brand-lengths';
 
 describe('fpLocaleUk', () => {
   it('declares the uk locale', () => {
@@ -87,5 +89,14 @@ describe('fpLocaleUk', () => {
     expect(fpLocaleUk.messages.fpMatch({subject: FpMatchSubject.Password})).toBe('Паролі не збігаються.');
     expect(fpLocaleUk.messages.fpMatch({subject: FpMatchSubject.Email})).toBe('Адреси електронної пошти не збігаються.');
     expect(fpLocaleUk.messages.fpMatch({subject: FpMatchSubject.Value})).toBe('Значення не збігаються.');
+  });
+
+  it('translates fpCardNumber for every reason', () => {
+    const acceptedBrands = [FpCardBrand.Visa, FpCardBrand.Mastercard, FpCardBrand.Mir];
+    expect(fpLocaleUk.messages.fpCardNumber({reason: 'format', brand: null, lengths: [], acceptedBrands: []})).toBe('Введіть номер картки лише цифрами.');
+    expect(fpLocaleUk.messages.fpCardNumber({reason: 'brand', brand: FpCardBrand.AmericanExpress, lengths: cardBrandLengths(FpCardBrand.AmericanExpress), acceptedBrands})).toBe('Приймаються лише картки Visa, Mastercard і Mir.');
+    expect(fpLocaleUk.messages.fpCardNumber({reason: 'length', brand: FpCardBrand.Visa, lengths: cardBrandLengths(FpCardBrand.Visa), acceptedBrands: []})).toBe('Номер картки Visa має 16, 18 або 19 цифр.');
+    expect(fpLocaleUk.messages.fpCardNumber({reason: 'length', brand: null, lengths: cardBrandLengths(null), acceptedBrands: []})).toBe('Номер картки має від 12 до 19 цифр.');
+    expect(fpLocaleUk.messages.fpCardNumber({reason: 'checksum', brand: FpCardBrand.Visa, lengths: cardBrandLengths(FpCardBrand.Visa), acceptedBrands: []})).toBe('Перевірте номер картки: можливо, у ньому помилка.');
   });
 });

@@ -1,4 +1,4 @@
-import {FpLocale, type FpLocalePack} from 'ngx-formpulse';
+import {FpLocale, type FpLocalePack, fpCardBrandName} from 'ngx-formpulse';
 
 /**
  * FormPulse locale pack: German messages for every validator.
@@ -80,6 +80,20 @@ export const fpLocaleDe = {
       password: 'Die Passwörter stimmen nicht überein.',
       email: 'Die E-Mail-Adressen stimmen nicht überein.',
       value: 'Die Werte stimmen nicht überein.'
-    }[subject])
+    }[subject]),
+    fpCardNumber: ({reason, brand, lengths, acceptedBrands}) => {
+      const firstLength = Math.min(...lengths);
+      const lastLength = Math.max(...lengths);
+      const lengthsText = lastLength > firstLength + 1 && lastLength - firstLength === lengths.length - 1
+        ? `${String(firstLength)} bis ${String(lastLength)}`
+        : new Intl.ListFormat('de', {type: 'disjunction'}).format(lengths.map((length) => String(length)));
+      const brandsText = new Intl.ListFormat('de', {type: 'conjunction'}).format(acceptedBrands.map((accepted_brand) => fpCardBrandName(accepted_brand)));
+      return {
+        format: 'Geben Sie die Kartennummer nur mit Ziffern ein.',
+        brand: `Akzeptiert werden nur Karten von ${brandsText}.`,
+        length: brand === null ? `Kartennummern haben ${lengthsText} Ziffern.` : `Kartennummern von ${fpCardBrandName(brand)} haben ${lengthsText} Ziffern.`,
+        checksum: 'Prüfen Sie die Kartennummer auf Tippfehler.'
+      }[reason];
+    }
   }
 } as const satisfies FpLocalePack;

@@ -75,3 +75,20 @@ forbiddenPasswords option of fpPassword
 (projects/ngx-formpulse/lib/common-passwords/common-passwords.data.ts).
 Modifications: the empty line of the list is removed; the order is kept.
 License text: third-party-licenses/seclists-LICENSE.txt
+
+-------------------------------------------------------------------------------
+credit-card-type
+https://github.com/braintree/credit-card-type
+Copyright (c) 2009-2018 Braintree, a division of PayPal, Inc.
+Licensed under the MIT License
+
+Source file: src/lib/card-types.ts
+Commit: b5130783e7ef172848965f97d145ae42640ca9b3 (retrieved 2027-01-02)
+Used for: the card brand prefixes, lengths and order of fpCardNumber and
+fpDetectCardBrand
+(projects/ngx-formpulse/lib/validators/card-number/card-number.data.ts).
+Modifications: only the prefixes, the lengths and the check digit rule are
+kept (gaps and security codes are not used); when two brands match the same
+number of digits, the narrower range wins (so Verve wins over Maestro); UnionPay
+skips the Luhn check as in braintree/card-validator.
+License text: third-party-licenses/credit-card-type-LICENSE.txt

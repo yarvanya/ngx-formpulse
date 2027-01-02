@@ -1,3 +1,4 @@
+export {CARD_NUMBER_CASES, type CardNumberCase, type CardNumberCaseOptions} from './card-number.cases';
 export {EMAIL_CASES, type EmailCase} from './email.cases';
 export {IBAN_CASES, type IbanCase} from './iban.cases';
 export {IBAN_DATA_SOURCE, IBAN_RULES} from '../../../lib/validators/iban/iban.data';
