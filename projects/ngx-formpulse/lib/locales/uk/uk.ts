@@ -1,4 +1,4 @@
-import {FpLocale, type FpLocalePack} from 'ngx-formpulse';
+import {FpLocale, type FpLocalePack, fpCardBrandName} from 'ngx-formpulse';
 
 /**
  * FormPulse locale pack: Ukrainian messages for every validator.
@@ -83,6 +83,20 @@ export const fpLocaleUk = {
       password: 'Паролі не збігаються.',
       email: 'Адреси електронної пошти не збігаються.',
       value: 'Значення не збігаються.'
-    }[subject])
+    }[subject]),
+    fpCardNumber: ({reason, brand, lengths, acceptedBrands}) => {
+      const firstLength = Math.min(...lengths);
+      const lastLength = Math.max(...lengths);
+      const lengthsText = lastLength > firstLength + 1 && lastLength - firstLength === lengths.length - 1
+        ? `від ${String(firstLength)} до ${String(lastLength)}`
+        : new Intl.ListFormat('uk', {type: 'disjunction'}).format(lengths.map((length) => String(length)));
+      const brandsText = new Intl.ListFormat('uk', {type: 'conjunction'}).format(acceptedBrands.map((accepted_brand) => fpCardBrandName(accepted_brand)));
+      return {
+        format: 'Введіть номер картки лише цифрами.',
+        brand: `Приймаються лише картки ${brandsText}.`,
+        length: brand === null ? `Номер картки має ${lengthsText} цифр.` : `Номер картки ${fpCardBrandName(brand)} має ${lengthsText} цифр.`,
+        checksum: 'Перевірте номер картки: можливо, у ньому помилка.'
+      }[reason];
+    }
   }
 } as const satisfies FpLocalePack;

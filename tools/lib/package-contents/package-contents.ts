@@ -4,6 +4,7 @@ export const REQUIRED_PACKAGE_FILES: readonly string[] = [
   'LICENSE',
   'NOTICE',
   'third-party-licenses/apache-2.0-LICENSE.txt',
+  'third-party-licenses/credit-card-type-LICENSE.txt',
   'third-party-licenses/ibantools-LICENSE.txt',
   'third-party-licenses/seclists-LICENSE.txt'
 ];

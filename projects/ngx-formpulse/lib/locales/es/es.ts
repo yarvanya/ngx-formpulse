@@ -1,4 +1,4 @@
-import {FpLocale, type FpLocalePack} from 'ngx-formpulse';
+import {FpLocale, type FpLocalePack, fpCardBrandName} from 'ngx-formpulse';
 
 /**
  * FormPulse locale pack: Spanish messages for every validator.
@@ -80,6 +80,20 @@ export const fpLocaleEs = {
       password: 'Las contraseñas no coinciden.',
       email: 'Las direcciones de correo electrónico no coinciden.',
       value: 'Los valores no coinciden.'
-    }[subject])
+    }[subject]),
+    fpCardNumber: ({reason, brand, lengths, acceptedBrands}) => {
+      const firstLength = Math.min(...lengths);
+      const lastLength = Math.max(...lengths);
+      const lengthsText = lastLength > firstLength + 1 && lastLength - firstLength === lengths.length - 1
+        ? `de ${String(firstLength)} a ${String(lastLength)}`
+        : new Intl.ListFormat('es', {type: 'disjunction'}).format(lengths.map((length) => String(length)));
+      const brandsText = new Intl.ListFormat('es', {type: 'conjunction'}).format(acceptedBrands.map((accepted_brand) => fpCardBrandName(accepted_brand)));
+      return {
+        format: 'Introduce el número de tarjeta solo con dígitos.',
+        brand: `Solo se aceptan tarjetas ${brandsText}.`,
+        length: brand === null ? `Los números de tarjeta tienen ${lengthsText} dígitos.` : `Los números de tarjeta ${fpCardBrandName(brand)} tienen ${lengthsText} dígitos.`,
+        checksum: 'Revisa el número de tarjeta por si hay algún error.'
+      }[reason];
+    }
   }
 } as const satisfies FpLocalePack;

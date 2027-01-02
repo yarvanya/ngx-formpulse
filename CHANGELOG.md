@@ -25,6 +25,10 @@ All notable changes to `ngx-formpulse` are documented here. The project follows
 
 ### Added
 
+- FP-11: `fpCardNumber` validator for Reactive Forms and Signal Forms: digits with spaces or hyphens (`strict` for
+  digits only), 15 brands from Braintree credit-card-type (MIT) in `FpCardBrand`, the length per brand and the Luhn
+  check digit (not for UnionPay); option `brands`; `reason`, detected `brand` and `lengths` in the error, messages in
+  7 languages; `fpDetectCardBrand` and `fpCardBrandName` helpers.
 - FP-10: `fpMatch` validator for Reactive Forms and Signal Forms: checks that a repeat field equals another field,
   reports the error on the repeat field and validates it again when the original field changes; exact comparison by
   default with `ignoreCase` and `ignoreWhitespace`; an empty repeat is valid; `FpMatchSubject` selects the message for

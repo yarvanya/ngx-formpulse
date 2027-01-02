@@ -25,6 +25,38 @@ Requires Angular 22.
 
 ## Validators
 
+### fpCardNumber
+
+Payment card numbers with the brand, the length and the Luhn check digit, and a message that says what to fix.
+
+```ts
+import {FormControl} from '@angular/forms';
+import {FpCardBrand, fpCardNumber} from 'ngx-formpulse';
+
+const cardNumber = new FormControl('', [fpCardNumber()]);
+const visaOrMastercard = new FormControl('', [fpCardNumber({brands: [FpCardBrand.Visa, FpCardBrand.Mastercard]})]);
+```
+
+```ts
+import {form} from '@angular/forms/signals';
+import {FpCardBrand, fpCardBrandName, fpDetectCardBrand} from 'ngx-formpulse';
+import {fpCardNumber} from 'ngx-formpulse/signals';
+
+form(model, (path) => {
+  fpCardNumber(path.cardNumber, {brands: [FpCardBrand.Visa, FpCardBrand.Mastercard]});
+});
+
+fpDetectCardBrand('4111 1111'); // 'visa', e.g. for a brand icon while typing
+fpCardBrandName(FpCardBrand.AmericanExpress); // 'American Express'
+```
+
+- Error `errors.fpCardNumber`: `{reason, brand, lengths, acceptedBrands, message}`; `reason` is the first failed check (`format`, `brand`, `length`, `checksum`), `brand` the detected brand or `null`, e.g. "Check the card number for typos.".
+- Brands (`FpCardBrand`): Visa, Mastercard, American Express, Diners Club, Troy, Discover, JCB, UnionPay, Maestro, Elo, Mir, Hiper, Hipercard, Naranja and Verve, from Braintree credit-card-type (MIT). The brand whose prefix matches the most digits wins; on a tie the narrower range wins.
+- `brands` limits the accepted brands; without it a number of no known brand is valid with 12 to 19 digits. The length must be one the brand uses.
+- The last digit is the Luhn check digit; UnionPay numbers skip it, as not all of them use it.
+- Surrounding whitespace and spaces or hyphens between digits are accepted; `strict: true` accepts digits only. A value that is not a string is invalid. Empty values are valid; the value is never modified.
+- Checks the format, not the card: no bank request, no expiry date or security code. Prefer the fields of your payment provider when you can, and never log full card numbers.
+
 ### fpEmail
 
 Validates an email address: the HTML5 `type=email` grammar tightened with the RFC rules.

@@ -1,3 +1,4 @@
+import type {FpCardNumberError} from '../validators/card-number/card-number';
 import type {FpEmailError} from '../validators/email/email';
 import type {FpIbanError} from '../validators/iban/iban';
 import type {FpMatchError} from '../validators/match/match';
@@ -21,6 +22,7 @@ import type {FpUrlError} from '../validators/url/url';
  * @see https://github.com/yarvanya/ngx-formpulse#errors
  */
 export interface FpErrorMap {
+  readonly fpCardNumber: FpCardNumberError;
   readonly fpEmail: FpEmailError;
   readonly fpIban: FpIbanError;
   readonly fpMatch: FpMatchError;

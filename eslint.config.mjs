@@ -133,6 +133,7 @@ export default tseslint.config(
   },
   {
     files: [
+      'projects/ngx-formpulse/lib/enums/fp-card-brand.ts',
       'projects/ngx-formpulse/lib/enums/fp-country.ts',
       'projects/ngx-formpulse/lib/enums/fp-phone-format.ts',
       'projects/ngx-formpulse/lib/enums/fp-match-subject.ts',
@@ -214,7 +215,7 @@ export default tseslint.config(
     }
   },
   {
-    files: ['projects/ngx-formpulse/lib/mobile-phones/mobile-phones.data.ts'],
+    files: ['projects/ngx-formpulse/lib/mobile-phones/mobile-phones.data.ts', 'projects/ngx-formpulse/lib/validators/card-number/card-number.data.ts'],
     rules: {
       '@typescript-eslint/no-magic-numbers': 'off'
     }
