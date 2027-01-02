@@ -20,6 +20,7 @@ export const NAVIGATION_SECTIONS: readonly NavigationSection[] = [
   {
     title: 'Validators',
     links: [
+      {label: 'fpCardNumber', path: '/validators/card-number', icon: 'credit_card'},
       {label: 'fpEmail', path: '/validators/email', icon: 'alternate_email'},
       {label: 'fpIban', path: '/validators/iban', icon: 'account_balance'},
       {label: 'fpMatch', path: '/validators/match', icon: 'compare_arrows'},
