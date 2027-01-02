@@ -78,6 +78,11 @@ export const fpLocalePl = {
           format: 'Wpisz adres internetowy, np. https://example.com.',
           host: 'Sprawdź nazwę witryny, np. example.com.',
           port: 'Wpisz port od 1 do 65535.'
-        }[reason])
+        }[reason]),
+    fpMatch: ({subject}) => ({
+      password: 'Hasła nie są zgodne.',
+      email: 'Adresy e-mail nie są zgodne.',
+      value: 'Wartości nie są zgodne.'
+    }[subject])
   }
 } as const satisfies FpLocalePack;

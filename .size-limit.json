@@ -65,6 +65,17 @@
     "limit": "2.5 KB"
   },
   {
+    "name": "core + fpMatch (validator and the shared message runtime)",
+    "path": "dist/ngx-formpulse/fesm2022/ngx-formpulse.mjs",
+    "import": "{provideFormPulse, fpMatch}",
+    "ignore": [
+      "@angular/core",
+      "@angular/forms"
+    ],
+    "gzip": true,
+    "limit": "1.5 KB"
+  },
+  {
     "name": "core + fpPassword (validator and the shared message runtime)",
     "path": "dist/ngx-formpulse/fesm2022/ngx-formpulse.mjs",
     "import": "{provideFormPulse, fpPassword}",

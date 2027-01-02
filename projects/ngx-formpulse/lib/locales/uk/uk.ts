@@ -78,6 +78,11 @@ export const fpLocaleUk = {
           format: 'Введіть вебадресу, наприклад https://example.com.',
           host: 'Перевірте назву сайту, наприклад example.com.',
           port: 'Введіть порт від 1 до 65535.'
-        }[reason])
+        }[reason]),
+    fpMatch: ({subject}) => ({
+      password: 'Паролі не збігаються.',
+      email: 'Адреси електронної пошти не збігаються.',
+      value: 'Значення не збігаються.'
+    }[subject])
   }
 } as const satisfies FpLocalePack;

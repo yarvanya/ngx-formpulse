@@ -6,6 +6,7 @@ import {checkIban} from '../../projects/ngx-formpulse/lib/validators/iban/iban';
 import {fpMobilePhoneAll, fpMobilePhoneUa} from '../../projects/ngx-formpulse/lib/mobile-phones/mobile-phones.data';
 import {checkMobilePhone} from '../../projects/ngx-formpulse/lib/validators/mobile-phone/mobile-phone';
 import {fpCommonPasswords} from '../../projects/ngx-formpulse/lib/common-passwords/common-passwords.data';
+import {checkMatch} from '../../projects/ngx-formpulse/lib/validators/match/match';
 import {checkPassword} from '../../projects/ngx-formpulse/lib/validators/password/password';
 import {checkPostCode} from '../../projects/ngx-formpulse/lib/validators/post-code/post-code';
 import {checkRequired} from '../../projects/ngx-formpulse/lib/validators/required/required';
@@ -79,6 +80,14 @@ const BENCHMARK_CASES: readonly BenchmarkCase[] = [
   {
     name: 'fpPassword (common password with message)',
     run: () => checkPassword('password', {forbiddenPasswords: fpCommonPasswords})
+  },
+  {
+    name: 'fpMatch (same email ignoring case and whitespace)',
+    run: () => checkMatch('Name@Example.com ', 'name@example.com', {ignoreCase: true, ignoreWhitespace: true})
+  },
+  {
+    name: 'fpMatch (different passwords with message)',
+    run: () => checkMatch('Secret-2027', 'Secret-2028', {subject: 'password'})
   },
   {
     name: 'isEmptyValue',
