@@ -1,9 +1,11 @@
 import {FpLocale} from '../../../lib/core/fp-locale';
 import type {FpLocalePack} from '../../../lib/core/fp-locale-pack';
+import {FpCardBrand} from '../../../lib/enums/fp-card-brand';
 import {FpCountry} from '../../../lib/enums/fp-country';
 import {FpMatchSubject} from '../../../lib/enums/fp-match-subject';
 import {FpUrlProtocol} from '../../../lib/enums/fp-url-protocol';
 import {fpLocalePl} from '../../../lib/locales/pl/pl';
+import {cardBrandLengths} from '../../support/card-brand-lengths';
 
 describe('fpLocalePl', () => {
   it('declares the pl locale', () => {
@@ -87,5 +89,14 @@ describe('fpLocalePl', () => {
     expect(fpLocalePl.messages.fpMatch({subject: FpMatchSubject.Password})).toBe('Hasła nie są zgodne.');
     expect(fpLocalePl.messages.fpMatch({subject: FpMatchSubject.Email})).toBe('Adresy e-mail nie są zgodne.');
     expect(fpLocalePl.messages.fpMatch({subject: FpMatchSubject.Value})).toBe('Wartości nie są zgodne.');
+  });
+
+  it('translates fpCardNumber for every reason', () => {
+    const acceptedBrands = [FpCardBrand.Visa, FpCardBrand.Mastercard, FpCardBrand.Mir];
+    expect(fpLocalePl.messages.fpCardNumber({reason: 'format', brand: null, lengths: [], acceptedBrands: []})).toBe('Wpisz numer karty, używając tylko cyfr.');
+    expect(fpLocalePl.messages.fpCardNumber({reason: 'brand', brand: FpCardBrand.AmericanExpress, lengths: cardBrandLengths(FpCardBrand.AmericanExpress), acceptedBrands})).toBe('Akceptowane są tylko karty Visa, Mastercard i Mir.');
+    expect(fpLocalePl.messages.fpCardNumber({reason: 'length', brand: FpCardBrand.Visa, lengths: cardBrandLengths(FpCardBrand.Visa), acceptedBrands: []})).toBe('Numer karty Visa ma 16, 18 lub 19 cyfr.');
+    expect(fpLocalePl.messages.fpCardNumber({reason: 'length', brand: null, lengths: cardBrandLengths(null), acceptedBrands: []})).toBe('Numer karty ma od 12 do 19 cyfr.');
+    expect(fpLocalePl.messages.fpCardNumber({reason: 'checksum', brand: FpCardBrand.Visa, lengths: cardBrandLengths(FpCardBrand.Visa), acceptedBrands: []})).toBe('Sprawdź, czy w numerze karty nie ma literówki.');
   });
 });

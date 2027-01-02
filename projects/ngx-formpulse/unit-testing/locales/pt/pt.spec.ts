@@ -1,9 +1,11 @@
 import {FpLocale} from '../../../lib/core/fp-locale';
 import type {FpLocalePack} from '../../../lib/core/fp-locale-pack';
+import {FpCardBrand} from '../../../lib/enums/fp-card-brand';
 import {FpCountry} from '../../../lib/enums/fp-country';
 import {FpMatchSubject} from '../../../lib/enums/fp-match-subject';
 import {FpUrlProtocol} from '../../../lib/enums/fp-url-protocol';
 import {fpLocalePt} from '../../../lib/locales/pt/pt';
+import {cardBrandLengths} from '../../support/card-brand-lengths';
 
 describe('fpLocalePt', () => {
   it('declares the pt locale', () => {
@@ -87,5 +89,14 @@ describe('fpLocalePt', () => {
     expect(fpLocalePt.messages.fpMatch({subject: FpMatchSubject.Password})).toBe('As palavras-passe não coincidem.');
     expect(fpLocalePt.messages.fpMatch({subject: FpMatchSubject.Email})).toBe('Os endereços de e-mail não coincidem.');
     expect(fpLocalePt.messages.fpMatch({subject: FpMatchSubject.Value})).toBe('Os valores não coincidem.');
+  });
+
+  it('translates fpCardNumber for every reason', () => {
+    const acceptedBrands = [FpCardBrand.Visa, FpCardBrand.Mastercard, FpCardBrand.Mir];
+    expect(fpLocalePt.messages.fpCardNumber({reason: 'format', brand: null, lengths: [], acceptedBrands: []})).toBe('Introduza o número do cartão apenas com dígitos.');
+    expect(fpLocalePt.messages.fpCardNumber({reason: 'brand', brand: FpCardBrand.AmericanExpress, lengths: cardBrandLengths(FpCardBrand.AmericanExpress), acceptedBrands})).toBe('Apenas são aceites cartões Visa, Mastercard e Mir.');
+    expect(fpLocalePt.messages.fpCardNumber({reason: 'length', brand: FpCardBrand.Visa, lengths: cardBrandLengths(FpCardBrand.Visa), acceptedBrands: []})).toBe('Os números de cartão Visa têm 16, 18 ou 19 dígitos.');
+    expect(fpLocalePt.messages.fpCardNumber({reason: 'length', brand: null, lengths: cardBrandLengths(null), acceptedBrands: []})).toBe('Os números de cartão têm de 12 a 19 dígitos.');
+    expect(fpLocalePt.messages.fpCardNumber({reason: 'checksum', brand: FpCardBrand.Visa, lengths: cardBrandLengths(FpCardBrand.Visa), acceptedBrands: []})).toBe('Verifique se o número do cartão tem algum erro.');
   });
 });

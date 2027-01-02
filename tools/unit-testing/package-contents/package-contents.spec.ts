@@ -2,7 +2,7 @@ import {listMissingPackageFiles, REQUIRED_PACKAGE_FILES} from '../../lib/package
 
 describe('listMissingPackageFiles', () => {
   it('requires the licenses and the third-party notice', () => {
-    expect(REQUIRED_PACKAGE_FILES).toEqual(expect.arrayContaining(['LICENSE', 'NOTICE', 'third-party-licenses/apache-2.0-LICENSE.txt', 'third-party-licenses/ibantools-LICENSE.txt', 'third-party-licenses/seclists-LICENSE.txt']));
+    expect(REQUIRED_PACKAGE_FILES).toEqual(expect.arrayContaining(['LICENSE', 'NOTICE', 'third-party-licenses/apache-2.0-LICENSE.txt', 'third-party-licenses/credit-card-type-LICENSE.txt', 'third-party-licenses/ibantools-LICENSE.txt', 'third-party-licenses/seclists-LICENSE.txt']));
   });
 
   it('reports nothing when every required file exists', () => {
@@ -14,6 +14,7 @@ describe('listMissingPackageFiles', () => {
       'LICENSE',
       'NOTICE',
       'third-party-licenses/apache-2.0-LICENSE.txt',
+      'third-party-licenses/credit-card-type-LICENSE.txt',
       'third-party-licenses/ibantools-LICENSE.txt',
       'third-party-licenses/seclists-LICENSE.txt'
     ]);

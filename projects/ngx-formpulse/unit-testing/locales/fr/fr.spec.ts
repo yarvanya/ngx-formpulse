@@ -1,9 +1,11 @@
 import {FpLocale} from '../../../lib/core/fp-locale';
 import type {FpLocalePack} from '../../../lib/core/fp-locale-pack';
+import {FpCardBrand} from '../../../lib/enums/fp-card-brand';
 import {FpCountry} from '../../../lib/enums/fp-country';
 import {FpMatchSubject} from '../../../lib/enums/fp-match-subject';
 import {FpUrlProtocol} from '../../../lib/enums/fp-url-protocol';
 import {fpLocaleFr} from '../../../lib/locales/fr/fr';
+import {cardBrandLengths} from '../../support/card-brand-lengths';
 
 describe('fpLocaleFr', () => {
   it('declares the fr locale', () => {
@@ -87,5 +89,14 @@ describe('fpLocaleFr', () => {
     expect(fpLocaleFr.messages.fpMatch({subject: FpMatchSubject.Password})).toBe('Les mots de passe ne correspondent pas.');
     expect(fpLocaleFr.messages.fpMatch({subject: FpMatchSubject.Email})).toBe('Les adresses e-mail ne correspondent pas.');
     expect(fpLocaleFr.messages.fpMatch({subject: FpMatchSubject.Value})).toBe('Les valeurs ne correspondent pas.');
+  });
+
+  it('translates fpCardNumber for every reason', () => {
+    const acceptedBrands = [FpCardBrand.Visa, FpCardBrand.Mastercard, FpCardBrand.Mir];
+    expect(fpLocaleFr.messages.fpCardNumber({reason: 'format', brand: null, lengths: [], acceptedBrands: []})).toBe('Saisissez le numéro de carte uniquement avec des chiffres.');
+    expect(fpLocaleFr.messages.fpCardNumber({reason: 'brand', brand: FpCardBrand.AmericanExpress, lengths: cardBrandLengths(FpCardBrand.AmericanExpress), acceptedBrands})).toBe('Seules les cartes Visa, Mastercard et Mir sont acceptées.');
+    expect(fpLocaleFr.messages.fpCardNumber({reason: 'length', brand: FpCardBrand.Visa, lengths: cardBrandLengths(FpCardBrand.Visa), acceptedBrands: []})).toBe('Les numéros de carte Visa comportent 16, 18 ou 19 chiffres.');
+    expect(fpLocaleFr.messages.fpCardNumber({reason: 'length', brand: null, lengths: cardBrandLengths(null), acceptedBrands: []})).toBe('Les numéros de carte comportent de 12 à 19 chiffres.');
+    expect(fpLocaleFr.messages.fpCardNumber({reason: 'checksum', brand: FpCardBrand.Visa, lengths: cardBrandLengths(FpCardBrand.Visa), acceptedBrands: []})).toBe('Vérifiez que le numéro de carte ne contient pas de faute de frappe.');
   });
 });
