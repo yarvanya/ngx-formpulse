@@ -1,6 +1,7 @@
 import {FpLocale} from '../../../lib/core/fp-locale';
 import type {FpLocalePack} from '../../../lib/core/fp-locale-pack';
 import {FpCountry} from '../../../lib/enums/fp-country';
+import {FpMatchSubject} from '../../../lib/enums/fp-match-subject';
 import {FpUrlProtocol} from '../../../lib/enums/fp-url-protocol';
 import {fpLocaleUk} from '../../../lib/locales/uk/uk';
 
@@ -80,5 +81,11 @@ describe('fpLocaleUk', () => {
     const requirements = {minLength: 8, maxLength: 64, minLowercase: 0, minUppercase: 0, minDigits: 0, minSymbols: 0, maxRepeatedCharacters: 3};
     expect(fpLocaleUk.messages.fpPassword({reasons: ['maxLength', 'whitespace', 'unicode', 'repeated', 'common'], requirements})).toBe('Використайте не більше ніж 64 символи. Приберіть пробіли. Використовуйте лише латинські літери, цифри та спецсимволи. Не повторюйте символ більше ніж 3 рази поспіль. Цей пароль надто поширений, оберіть інший.');
     expect(fpLocaleUk.messages.fpPassword({reasons: ['format'], requirements})).toBe('Введіть пароль.');
+  });
+
+  it('translates fpMatch for every subject', () => {
+    expect(fpLocaleUk.messages.fpMatch({subject: FpMatchSubject.Password})).toBe('Паролі не збігаються.');
+    expect(fpLocaleUk.messages.fpMatch({subject: FpMatchSubject.Email})).toBe('Адреси електронної пошти не збігаються.');
+    expect(fpLocaleUk.messages.fpMatch({subject: FpMatchSubject.Value})).toBe('Значення не збігаються.');
   });
 });
