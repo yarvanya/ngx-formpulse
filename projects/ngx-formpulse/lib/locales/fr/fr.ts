@@ -41,6 +41,28 @@ export const fpLocaleFr = {
         separator: `Ce numéro contient un séparateur non autorisé${exampleText}.`
       }[reason];
     },
+    fpPassword: ({reasons, requirements}) => {
+      const pluralRules = new Intl.PluralRules('fr');
+      const count = (amount: number | null, one_form: string, other_form: string): string => `${String(Number(amount))} ${pluralRules.select(Number(amount)) === 'one' ? one_form : other_form}`;
+      const needTexts = {
+        minLength: count(requirements.minLength, 'caractère', 'caractères'),
+        lowercase: count(requirements.minLowercase, 'lettre minuscule', 'lettres minuscules'),
+        uppercase: count(requirements.minUppercase, 'lettre majuscule', 'lettres majuscules'),
+        digit: count(requirements.minDigits, 'chiffre', 'chiffres'),
+        symbol: count(requirements.minSymbols, 'symbole', 'symboles')
+      };
+      const sentenceTexts = {
+        format: 'Saisissez un mot de passe.',
+        maxLength: `Utilisez au plus ${count(requirements.maxLength, 'caractère', 'caractères')}.`,
+        whitespace: 'Supprimez les espaces.',
+        unicode: 'Utilisez uniquement des lettres latines, des chiffres et des symboles.',
+        repeated: `Ne répétez pas un caractère plus de ${count(requirements.maxRepeatedCharacters, 'fois', 'fois')} de suite.`,
+        common: 'Ce mot de passe est trop courant, choisissez-en un autre.'
+      };
+      const needs = (['minLength', 'lowercase', 'uppercase', 'digit', 'symbol'] as const).filter((reason) => reasons.includes(reason)).map((reason) => needTexts[reason]);
+      const needsSentences = needs.length === 0 ? [] : [`Utilisez au moins ${new Intl.ListFormat('fr', {type: 'conjunction'}).format(needs)}.`];
+      return [...needsSentences, ...(['format', 'maxLength', 'whitespace', 'unicode', 'repeated', 'common'] as const).filter((reason) => reasons.includes(reason)).map((reason) => sentenceTexts[reason])].join(' ');
+    },
     fpPostCode: ({examples: [example]}) => (example === undefined
       ? 'Saisissez un code postal valide.'
       : `Saisissez un code postal valide, par exemple ${example}.`),

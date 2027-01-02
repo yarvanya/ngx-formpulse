@@ -70,4 +70,15 @@ describe('fpLocaleUk', () => {
     expect(fpLocaleUk.messages.fpUrl({reason: 'port', protocols})).toBe('Введіть порт від 1 до 65535.');
     expect(fpLocaleUk.messages.fpUrl({reason: 'format', protocols})).toBe('Введіть вебадресу, наприклад https://example.com.');
   });
+
+  it('translates fpPassword needs with plural forms', () => {
+    const requirements = {minLength: 12, maxLength: 64, minLowercase: 1, minUppercase: 2, minDigits: 5, minSymbols: 1, maxRepeatedCharacters: null};
+    expect(fpLocaleUk.messages.fpPassword({reasons: ['minLength', 'lowercase', 'uppercase', 'digit', 'symbol'], requirements})).toBe('Використайте щонайменше 12 символів, 1 малу літеру, 2 великі літери, 5 цифр і 1 спецсимвол.');
+  });
+
+  it('translates every other fpPassword reason', () => {
+    const requirements = {minLength: 8, maxLength: 64, minLowercase: 0, minUppercase: 0, minDigits: 0, minSymbols: 0, maxRepeatedCharacters: 3};
+    expect(fpLocaleUk.messages.fpPassword({reasons: ['maxLength', 'whitespace', 'unicode', 'repeated', 'common'], requirements})).toBe('Використайте не більше ніж 64 символи. Приберіть пробіли. Використовуйте лише латинські літери, цифри та спецсимволи. Не повторюйте символ більше ніж 3 рази поспіль. Цей пароль надто поширений, оберіть інший.');
+    expect(fpLocaleUk.messages.fpPassword({reasons: ['format'], requirements})).toBe('Введіть пароль.');
+  });
 });

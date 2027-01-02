@@ -18,6 +18,9 @@
       "ngx-formpulse/mobile-phones": [
         "./projects/ngx-formpulse/lib/mobile-phones/public-api.ts"
       ],
+      "ngx-formpulse/common-passwords": [
+        "./projects/ngx-formpulse/lib/common-passwords/public-api.ts"
+      ],
       "ngx-formpulse/locales/*": [
         "./projects/ngx-formpulse/lib/locales/*/public-api.ts"
       ],

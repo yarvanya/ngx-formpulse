@@ -15,6 +15,8 @@ export type {FpIbanCountries, FpIbanError, FpIbanErrorReason, FpIbanOptions} fro
 export {fpIban} from './validators/iban/iban.reactive';
 export type {FpMobilePhoneError, FpMobilePhoneErrorReason, FpMobilePhoneOptions, FpMobilePhoneRule, FpMobilePhoneRules} from './validators/mobile-phone/mobile-phone';
 export {fpMobilePhone} from './validators/mobile-phone/mobile-phone.reactive';
+export type {FpPasswordError, FpPasswordErrorReason, FpPasswordOptions, FpPasswordRequirements} from './validators/password/password';
+export {fpPassword} from './validators/password/password.reactive';
 export type {FpPostCodeError, FpPostCodeOptions} from './validators/post-code/post-code';
 export {fpPostCode} from './validators/post-code/post-code.reactive';
 export type {FpRequiredError, FpRequiredOptions} from './validators/required/required';

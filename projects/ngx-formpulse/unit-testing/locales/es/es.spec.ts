@@ -70,4 +70,15 @@ describe('fpLocaleEs', () => {
     expect(fpLocaleEs.messages.fpUrl({reason: 'port', protocols})).toBe('Introduce un puerto del 1 al 65535.');
     expect(fpLocaleEs.messages.fpUrl({reason: 'format', protocols})).toBe('Introduce una dirección web, por ejemplo https://example.com.');
   });
+
+  it('translates fpPassword needs with plural forms', () => {
+    const requirements = {minLength: 12, maxLength: 64, minLowercase: 1, minUppercase: 2, minDigits: 5, minSymbols: 1, maxRepeatedCharacters: null};
+    expect(fpLocaleEs.messages.fpPassword({reasons: ['minLength', 'lowercase', 'uppercase', 'digit', 'symbol'], requirements})).toBe('Usa al menos 12 caracteres, 1 letra minúscula, 2 letras mayúsculas, 5 dígitos y 1 símbolo.');
+  });
+
+  it('translates every other fpPassword reason', () => {
+    const requirements = {minLength: 8, maxLength: 64, minLowercase: 0, minUppercase: 0, minDigits: 0, minSymbols: 0, maxRepeatedCharacters: 3};
+    expect(fpLocaleEs.messages.fpPassword({reasons: ['maxLength', 'whitespace', 'unicode', 'repeated', 'common'], requirements})).toBe('Usa como máximo 64 caracteres. Quita los espacios. Usa solo letras latinas, dígitos y símbolos. No repitas un carácter más de 3 veces seguidas. Esta contraseña es demasiado común, elige otra.');
+    expect(fpLocaleEs.messages.fpPassword({reasons: ['format'], requirements})).toBe('Introduce una contraseña.');
+  });
 });

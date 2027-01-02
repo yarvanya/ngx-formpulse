@@ -41,6 +41,31 @@ export const fpLocaleUk = {
         separator: `Номер містить недозволений роздільник${exampleText}.`
       }[reason];
     },
+    fpPassword: ({reasons, requirements}) => {
+      const pluralRules = new Intl.PluralRules('uk');
+      const count = (amount: number | null, one_form: string, few_form: string, many_form: string): string => {
+        const rule = pluralRules.select(Number(amount));
+        return `${String(Number(amount))} ${new Map([['one', one_form], ['few', few_form]]).get(rule) ?? many_form}`;
+      };
+      const needTexts = {
+        minLength: count(requirements.minLength, 'символ', 'символи', 'символів'),
+        lowercase: count(requirements.minLowercase, 'малу літеру', 'малі літери', 'малих літер'),
+        uppercase: count(requirements.minUppercase, 'велику літеру', 'великі літери', 'великих літер'),
+        digit: count(requirements.minDigits, 'цифру', 'цифри', 'цифр'),
+        symbol: count(requirements.minSymbols, 'спецсимвол', 'спецсимволи', 'спецсимволів')
+      };
+      const sentenceTexts = {
+        format: 'Введіть пароль.',
+        maxLength: `Використайте не більше ніж ${count(requirements.maxLength, 'символ', 'символи', 'символів')}.`,
+        whitespace: 'Приберіть пробіли.',
+        unicode: 'Використовуйте лише латинські літери, цифри та спецсимволи.',
+        repeated: `Не повторюйте символ більше ніж ${count(requirements.maxRepeatedCharacters, 'раз', 'рази', 'разів')} поспіль.`,
+        common: 'Цей пароль надто поширений, оберіть інший.'
+      };
+      const needs = (['minLength', 'lowercase', 'uppercase', 'digit', 'symbol'] as const).filter((reason) => reasons.includes(reason)).map((reason) => needTexts[reason]);
+      const needsSentences = needs.length === 0 ? [] : [`Використайте щонайменше ${new Intl.ListFormat('uk', {type: 'conjunction'}).format(needs)}.`];
+      return [...needsSentences, ...(['format', 'maxLength', 'whitespace', 'unicode', 'repeated', 'common'] as const).filter((reason) => reasons.includes(reason)).map((reason) => sentenceTexts[reason])].join(' ');
+    },
     fpPostCode: ({examples: [example]}) => (example === undefined
       ? 'Введіть правильний поштовий індекс.'
       : `Введіть правильний поштовий індекс, наприклад ${example}.`),

@@ -121,6 +121,39 @@ form(model, (path) => {
 - Bundle: core, `fpMobilePhone` and one country are about 3.6 KB gzip; `fpMobilePhoneAll` (every country) adds about 11 KB.
 - Checks the format, not that the number is live. Data: [Google libphonenumber](https://github.com/google/libphonenumber) (Apache-2.0), see `NOTICE`.
 
+### fpPassword
+
+New passwords checked against your policy, with every unmet rule reported at once. Defaults follow
+NIST SP 800-63B: 8 to 64 characters, every character accepted.
+
+```ts
+import {FormControl} from '@angular/forms';
+import {fpPassword} from 'ngx-formpulse';
+import {fpCommonPasswords} from 'ngx-formpulse/common-passwords';
+
+const password = new FormControl('', [fpPassword()]);
+const strictPassword = new FormControl('', [fpPassword({minLength: 12, minUppercase: 1, minDigits: 1, minSymbols: 1})]);
+const safePassword = new FormControl('', [fpPassword({forbiddenPasswords: fpCommonPasswords})]);
+```
+
+```ts
+import {form} from '@angular/forms/signals';
+import {fpCommonPasswords} from 'ngx-formpulse/common-passwords';
+import {fpPassword} from 'ngx-formpulse/signals';
+
+form(model, (path) => {
+  fpPassword(path.password, {forbiddenPasswords: fpCommonPasswords});
+});
+```
+
+- Error `errors.fpPassword`: `{reasons, requirements, message}`; `reasons` lists every failed rule (`minLength`, `lowercase`, `uppercase`, `digit`, `symbol`, `maxLength`, `whitespace`, `unicode`, `repeated`, `common`, or `format` alone), `requirements` holds the resolved numbers for a checklist, and `message` joins what is missing, e.g. "Use at least 8 characters and 1 digit.".
+- Length counts Unicode code points (a simple emoji is one character; a flag or a family emoji is several): `minLength` 8 and `maxLength` 64 by default.
+- Character classes are off by default; `minLowercase`, `minUppercase`, `minDigits` and `minSymbols` require counts. Letters of any script count.
+- `allowWhitespace: false` forbids spaces and other whitespace, `allowUnicode: false` allows only printable ASCII (whitespace follows `allowWhitespace` only), `maxRepeatedCharacters` limits repeats in a row.
+- `forbiddenPasswords` rejects the whole password, compared without letter case (`toLowerCase`, so `STRASSE` does not match `straße`); pass a new array to change the list. `ngx-formpulse/common-passwords` exports `fpCommonPasswords`: the 999 most common passwords from SecLists (MIT), bundled only when imported.
+- Empty values are valid; a value of only whitespace or invisible characters, or with a broken Unicode character, is invalid (`format`). Counts are whole numbers of 0 or more (`maxRepeatedCharacters` 1 or more); an invalid count warns in development and uses the default. The value is never trimmed or modified.
+- Checks the policy, not breach databases over the network; no strength score.
+
 ### fpPostCode
 
 Validates a postal code against the format of one country, or of any supported country.

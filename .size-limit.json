@@ -29,7 +29,7 @@
       "ngx-formpulse"
     ],
     "gzip": true,
-    "limit": "1.5 KB"
+    "limit": "2 KB"
   },
   {
     "name": "core + fpPostCode (validator and data for 180 countries)",
@@ -57,6 +57,17 @@
     "name": "core + fpUrl (validator and the shared message runtime)",
     "path": "dist/ngx-formpulse/fesm2022/ngx-formpulse.mjs",
     "import": "{provideFormPulse, fpUrl}",
+    "ignore": [
+      "@angular/core",
+      "@angular/forms"
+    ],
+    "gzip": true,
+    "limit": "2.5 KB"
+  },
+  {
+    "name": "core + fpPassword (validator and the shared message runtime)",
+    "path": "dist/ngx-formpulse/fesm2022/ngx-formpulse.mjs",
+    "import": "{provideFormPulse, fpPassword}",
     "ignore": [
       "@angular/core",
       "@angular/forms"
@@ -113,5 +124,12 @@
     ],
     "gzip": true,
     "limit": "12 KB"
+  },
+  {
+    "name": "common passwords (fpCommonPasswords)",
+    "path": "dist/ngx-formpulse/fesm2022/ngx-formpulse-common-passwords.mjs",
+    "import": "{fpCommonPasswords}",
+    "gzip": true,
+    "limit": "5 KB"
   }
 ]
