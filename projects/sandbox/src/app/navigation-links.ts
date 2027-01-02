@@ -22,6 +22,7 @@ export const NAVIGATION_SECTIONS: readonly NavigationSection[] = [
     links: [
       {label: 'fpEmail', path: '/validators/email', icon: 'alternate_email'},
       {label: 'fpIban', path: '/validators/iban', icon: 'account_balance'},
+      {label: 'fpMatch', path: '/validators/match', icon: 'compare_arrows'},
       {label: 'fpMobilePhone', path: '/validators/mobile-phone', icon: 'smartphone'},
       {label: 'fpPassword', path: '/validators/password', icon: 'password'},
       {label: 'fpPostCode', path: '/validators/post-code', icon: 'markunread_mailbox'},

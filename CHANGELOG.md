@@ -25,6 +25,10 @@ All notable changes to `ngx-formpulse` are documented here. The project follows
 
 ### Added
 
+- FP-10: `fpMatch` validator for Reactive Forms and Signal Forms: checks that a repeat field equals another field,
+  reports the error on the repeat field and validates it again when the original field changes; exact comparison by
+  default with `ignoreCase` and `ignoreWhitespace`; an empty repeat is valid; `FpMatchSubject` selects the message for
+  passwords, email addresses or values, in 7 languages.
 - FP-9: `fpPassword` validator for Reactive Forms and Signal Forms: 8 to 64 characters by default (NIST SP
   800-63B), counted in Unicode code points; options for character class counts, whitespace, ASCII only, repeated
   characters and forbidden passwords; every failed rule in `reasons` with `requirements` for a checklist; messages

@@ -1,6 +1,7 @@
 import {FpLocale} from '../../../lib/core/fp-locale';
 import type {FpLocalePack} from '../../../lib/core/fp-locale-pack';
 import {FpCountry} from '../../../lib/enums/fp-country';
+import {FpMatchSubject} from '../../../lib/enums/fp-match-subject';
 import {FpUrlProtocol} from '../../../lib/enums/fp-url-protocol';
 import {fpLocaleEs} from '../../../lib/locales/es/es';
 
@@ -80,5 +81,11 @@ describe('fpLocaleEs', () => {
     const requirements = {minLength: 8, maxLength: 64, minLowercase: 0, minUppercase: 0, minDigits: 0, minSymbols: 0, maxRepeatedCharacters: 3};
     expect(fpLocaleEs.messages.fpPassword({reasons: ['maxLength', 'whitespace', 'unicode', 'repeated', 'common'], requirements})).toBe('Usa como máximo 64 caracteres. Quita los espacios. Usa solo letras latinas, dígitos y símbolos. No repitas un carácter más de 3 veces seguidas. Esta contraseña es demasiado común, elige otra.');
     expect(fpLocaleEs.messages.fpPassword({reasons: ['format'], requirements})).toBe('Introduce una contraseña.');
+  });
+
+  it('translates fpMatch for every subject', () => {
+    expect(fpLocaleEs.messages.fpMatch({subject: FpMatchSubject.Password})).toBe('Las contraseñas no coinciden.');
+    expect(fpLocaleEs.messages.fpMatch({subject: FpMatchSubject.Email})).toBe('Las direcciones de correo electrónico no coinciden.');
+    expect(fpLocaleEs.messages.fpMatch({subject: FpMatchSubject.Value})).toBe('Los valores no coinciden.');
   });
 });

@@ -86,6 +86,38 @@ form(model, (path) => {
 - Empty values are valid; a value of spaces only is invalid. Checks the format, not that the account exists.
 - Data: [ibantools](https://github.com/Simplify/ibantools) (MIT) with registry and SEPA updates (BI, DJ, FK, HN added; French overseas and Åland prefixes removed; AL, MD, ME, MK, RS in SEPA), see `NOTICE`.
 
+### fpMatch
+
+Repeat fields such as "Repeat password" or "Repeat email": the validator sits on the repeat field, reports the error
+there and checks it again whenever the original field changes.
+
+```ts
+import {FormControl, FormGroup} from '@angular/forms';
+import {FpMatchSubject, fpMatch, fpPassword} from 'ngx-formpulse';
+
+const signUpForm = new FormGroup({
+  password: new FormControl('', [fpPassword()]),
+  passwordConfirmation: new FormControl('', [fpMatch('password', {subject: FpMatchSubject.Password})])
+});
+```
+
+```ts
+import {form} from '@angular/forms/signals';
+import {FpMatchSubject} from 'ngx-formpulse';
+import {fpMatch} from 'ngx-formpulse/signals';
+
+form(model, (path) => {
+  fpMatch(path.passwordConfirmation, path.password, {subject: FpMatchSubject.Password});
+  fpMatch(path.emailConfirmation, path.email, {subject: FpMatchSubject.Email, ignoreCase: true});
+});
+```
+
+- Error `errors.fpMatch` on the repeat field: `{subject, message}`; `subject` (`FpMatchSubject.Password`, `Email` or `Value`, the default) selects the message, e.g. "The passwords do not match.". The error shows in `mat-error` without a custom error state matcher.
+- Reactive Forms: pass the name or path of the original control in the same form group, or the control itself; the repeat control is validated again when the original control changes or is replaced with `setControl` or `addControl`. After changes with `emitEvent: false`, call `updateValueAndValidity()` on the repeat control. A name that does not resolve to a control warns once in development mode and the value is valid. Removing the validator or the repeat control stops the watching.
+- Signal Forms: the original value is read with `valueOf`, so the error follows the original field.
+- Strings are compared exactly: letter case, spaces and the Unicode form matter. `ignoreCase: true` compares without letter case (after NFC normalization, so `STRASSE` matches `straße`; the Turkish dotted İ stays distinct), `ignoreWhitespace: true` removes every Unicode whitespace character first (zero-width characters are not whitespace and stay). Values that are not both strings match only when they are the same value.
+- An empty repeat field is valid; add `fpRequired` to require it. The values are never trimmed or modified.
+
 ### fpMobilePhone
 
 Validates a mobile phone number of the countries whose rules you pass. Rules come from Google libphonenumber, one import per country, so only your countries reach the bundle.

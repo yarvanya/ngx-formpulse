@@ -1,6 +1,7 @@
 import {FpLocale} from '../../../lib/core/fp-locale';
 import type {FpLocalePack} from '../../../lib/core/fp-locale-pack';
 import {FpCountry} from '../../../lib/enums/fp-country';
+import {FpMatchSubject} from '../../../lib/enums/fp-match-subject';
 import {FpUrlProtocol} from '../../../lib/enums/fp-url-protocol';
 import {fpLocalePl} from '../../../lib/locales/pl/pl';
 
@@ -80,5 +81,11 @@ describe('fpLocalePl', () => {
     const requirements = {minLength: 8, maxLength: 64, minLowercase: 0, minUppercase: 0, minDigits: 0, minSymbols: 0, maxRepeatedCharacters: 3};
     expect(fpLocalePl.messages.fpPassword({reasons: ['maxLength', 'whitespace', 'unicode', 'repeated', 'common'], requirements})).toBe('Hasło może zawierać najwyżej 64 znaki. Usuń spacje. Używaj tylko liter łacińskich, cyfr i znaków specjalnych. Nie powtarzaj znaku więcej niż 3 razy z rzędu. To hasło jest zbyt popularne, wybierz inne.');
     expect(fpLocalePl.messages.fpPassword({reasons: ['format'], requirements})).toBe('Wpisz hasło.');
+  });
+
+  it('translates fpMatch for every subject', () => {
+    expect(fpLocalePl.messages.fpMatch({subject: FpMatchSubject.Password})).toBe('Hasła nie są zgodne.');
+    expect(fpLocalePl.messages.fpMatch({subject: FpMatchSubject.Email})).toBe('Adresy e-mail nie są zgodne.');
+    expect(fpLocalePl.messages.fpMatch({subject: FpMatchSubject.Value})).toBe('Wartości nie są zgodne.');
   });
 });
