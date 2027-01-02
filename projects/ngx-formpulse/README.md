@@ -113,9 +113,9 @@ form(model, (path) => {
 ```
 
 - Error `errors.fpMatch` on the repeat field: `{subject, message}`; `subject` (`FpMatchSubject.Password`, `Email` or `Value`, the default) selects the message, e.g. "The passwords do not match.". The error shows in `mat-error` without a custom error state matcher.
-- Reactive Forms: pass the name or path of the original control in the same form group, or the control itself; the repeat control is validated again when the original control changes. A name that does not resolve to a control warns once in development mode and the value is valid.
+- Reactive Forms: pass the name or path of the original control in the same form group, or the control itself; the repeat control is validated again when the original control changes or is replaced with `setControl` or `addControl`. After changes with `emitEvent: false`, call `updateValueAndValidity()` on the repeat control. A name that does not resolve to a control warns once in development mode and the value is valid. Removing the validator or the repeat control stops the watching.
 - Signal Forms: the original value is read with `valueOf`, so the error follows the original field.
-- Strings are compared exactly: letter case, spaces and the Unicode form matter. `ignoreCase: true` compares without letter case (after NFC normalization), `ignoreWhitespace: true` removes every whitespace character first. Values that are not both strings match only when they are the same value.
+- Strings are compared exactly: letter case, spaces and the Unicode form matter. `ignoreCase: true` compares without letter case (after NFC normalization, so `STRASSE` matches `straße`; the Turkish dotted İ stays distinct), `ignoreWhitespace: true` removes every Unicode whitespace character first (zero-width characters are not whitespace and stay). Values that are not both strings match only when they are the same value.
 - An empty repeat field is valid; add `fpRequired` to require it. The values are never trimmed or modified.
 
 ### fpMobilePhone

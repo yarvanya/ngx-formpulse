@@ -1,4 +1,4 @@
-import {FormControl, FormGroup, type ValidatorFn} from '@angular/forms';
+import {FormArray, FormBuilder, FormControl, FormGroup, type ValidatorFn} from '@angular/forms';
 import {resetDevelopmentWarnings} from '../../../lib/core/development-warning';
 import {FpLocale} from '../../../lib/core/fp-locale';
 import {FpMatchSubject} from '../../../lib/enums/fp-match-subject';
@@ -11,6 +11,13 @@ function createPasswordGroup(password: string, confirmation: string, validator_o
     password: new FormControl(password),
     confirmation: new FormControl(confirmation, [fpMatch('password', validator_options)])
   });
+}
+
+function requireControl<TControl>(control: TControl | null | undefined): TControl {
+  if (control === null || control === undefined) {
+    throw new Error('The control is missing.');
+  }
+  return control;
 }
 
 describe('fpMatch (Reactive Forms)', () => {
@@ -76,13 +83,11 @@ describe('fpMatch (Reactive Forms)', () => {
     expect(passwordGroup.controls.confirmation.valid).toBe(true);
   });
 
-  it('accepts a preset value outside a form group and warns once', async () => {
+  it('accepts a preset value outside a form group', async () => {
     const confirmationControl = new FormControl('Secret-2027', [fpMatch('password')]);
     await Promise.resolve();
-    confirmationControl.updateValueAndValidity();
-    await Promise.resolve();
     expect(confirmationControl.valid).toBe(true);
-    expect(console.warn).toHaveBeenCalledExactlyOnceWith('[FormPulse] fpMatch looks for the control password in the form group of the validated control, but the control has no group, so it accepts the value.');
+    expect(console.warn).not.toHaveBeenCalled();
   });
 
   it('never warns about an empty control outside a form group', async () => {
@@ -112,6 +117,74 @@ describe('fpMatch (Reactive Forms)', () => {
     expect(signUpGroup.controls.confirmation.valid).toBe(false);
     signUpGroup.controls.account.controls.password.setValue('Secret-2028');
     expect(signUpGroup.controls.confirmation.valid).toBe(true);
+  });
+
+  it('warns once and accepts every value when a control is compared with itself', () => {
+    const selfGroup = new FormGroup({confirmation: new FormControl('', [fpMatch('confirmation')])});
+    selfGroup.controls.confirmation.setValue('a');
+    selfGroup.controls.confirmation.setValue('b');
+    expect(selfGroup.controls.confirmation.valid).toBe(true);
+    expect(console.warn).toHaveBeenCalledExactlyOnceWith('[FormPulse] fpMatch compares the control confirmation with itself, so it accepts every value.');
+  });
+
+  it('validates the repeat control again when the original control is replaced or added', () => {
+    const passwordGroup = new FormGroup<Record<string, FormControl<string | null>>>({confirmation: new FormControl('', [fpMatch('password')])});
+    const confirmationControl = requireControl(passwordGroup.get('confirmation'));
+    confirmationControl.setValue('a');
+    expect(confirmationControl.valid).toBe(true);
+    passwordGroup.addControl('password', new FormControl('b'));
+    expect(confirmationControl.valid).toBe(false);
+    passwordGroup.setControl('password', new FormControl('a'));
+    expect(confirmationControl.valid).toBe(true);
+  });
+
+  it('stops watching the original control once the validator is removed or replaced', () => {
+    const passwordGroup = createPasswordGroup('', '');
+    const confirmationControl = passwordGroup.controls.confirmation;
+    confirmationControl.setValue('a');
+    confirmationControl.setValidators([fpMatch('password')]);
+    confirmationControl.updateValueAndValidity();
+    const revalidation = vi.spyOn(confirmationControl, 'updateValueAndValidity');
+    passwordGroup.controls.password.setValue('a');
+    expect(revalidation).toHaveBeenCalledTimes(1);
+    confirmationControl.clearValidators();
+    revalidation.mockClear();
+    passwordGroup.controls.password.setValue('b');
+    passwordGroup.controls.password.setValue('c');
+    expect(revalidation).not.toHaveBeenCalled();
+  });
+
+  it('stops watching the original control once the repeat control leaves its form array', () => {
+    const rootControl = new FormControl('a');
+    const rows = new FormArray([new FormControl('a', [fpMatch(rootControl)])]);
+    const [removedRow] = rows.controls;
+    rows.removeAt(0);
+    const revalidation = vi.spyOn(requireControl(removedRow), 'updateValueAndValidity');
+    rootControl.setValue('b');
+    rootControl.setValue('c');
+    expect(revalidation).not.toHaveBeenCalled();
+  });
+
+  it('finds the original control by an index in a form array', () => {
+    const codesGroup = new FormGroup({
+      codes: new FormArray([new FormControl('UA21')]),
+      confirmation: new FormControl('', [fpMatch('codes.0')])
+    });
+    codesGroup.controls.confirmation.setValue('UA22');
+    expect(codesGroup.controls.confirmation.valid).toBe(false);
+    codesGroup.controls.codes.at(0).setValue('UA22');
+    expect(codesGroup.controls.confirmation.valid).toBe(true);
+  });
+
+  it('works with FormBuilder and a disabled original control', () => {
+    const emailGroup = new FormBuilder().group({
+      email: [{value: 'name@example.com', disabled: true}],
+      emailConfirmation: ['', [fpMatch('email', {ignoreCase: true})]]
+    });
+    emailGroup.controls.emailConfirmation.setValue('Name@Example.com');
+    expect(emailGroup.controls.emailConfirmation.valid).toBe(true);
+    emailGroup.controls.emailConfirmation.setValue('other@example.com');
+    expect(emailGroup.controls.emailConfirmation.valid).toBe(false);
   });
 
   it('stops when two controls match each other', () => {

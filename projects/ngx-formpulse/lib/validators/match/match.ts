@@ -65,7 +65,7 @@ function readSubject(subject: string | undefined): FpMatchSubject {
 
 function prepareText(text_value: string, validator_options: FpMatchOptions): string {
   const visibleText = validator_options.ignoreWhitespace === true ? text_value.replace(WHITESPACE, '') : text_value;
-  return validator_options.ignoreCase === true ? visibleText.normalize('NFC').toLowerCase() : visibleText;
+  return validator_options.ignoreCase === true ? visibleText.normalize('NFC').toUpperCase().toLowerCase() : visibleText;
 }
 
 function isMatching(control_value: unknown, other_value: unknown, validator_options: FpMatchOptions): boolean {

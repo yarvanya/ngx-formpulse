@@ -73,7 +73,7 @@
       "@angular/forms"
     ],
     "gzip": true,
-    "limit": "1.5 KB"
+    "limit": "2 KB"
   },
   {
     "name": "core + fpPassword (validator and the shared message runtime)",

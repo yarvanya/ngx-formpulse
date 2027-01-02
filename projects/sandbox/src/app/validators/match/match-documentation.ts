@@ -79,10 +79,11 @@ export const MATCH_RULES = [
   'The validator sits on the repeat field and reports the error there, so it shows under that field without a custom error state matcher. The original field stays free of this error.',
   'Empty values of the repeat field (\'\', null, undefined) are valid; use fpRequired to require them. A filled repeat of an empty original field is invalid.',
   'Strings are compared exactly: letter case, spaces and the Unicode form matter. The values are never trimmed or changed.',
-  'ignoreCase: true compares without letter case (after Unicode NFC normalization); ignoreWhitespace: true removes every whitespace character from both values first.',
+  'ignoreCase: true compares without letter case (after Unicode NFC normalization, so STRASSE matches straße; the Turkish dotted İ stays distinct). ignoreWhitespace: true removes every Unicode whitespace character from both values first; zero-width characters are not whitespace and stay.',
   'Values that are not both strings match only when they are the same value, e.g. the number 42 and the number 42, but not the text "42".',
-  'Reactive Forms: the original control is found by name or path in the form group of the repeat control, or passed directly. The repeat control is validated again whenever the original control changes.',
-  'A name that does not resolve to a control warns once in development mode, and the value is valid.',
+  'Reactive Forms: the original control is found by name or path in the form group of the repeat control, or passed directly. The repeat control is validated again when the original control changes or is replaced with setControl or addControl. After changes with emitEvent: false, call updateValueAndValidity() on the repeat control.',
+  'Removing the validator or removing the repeat control from its group stops watching the original control, so nothing leaks.',
+  'A name that does not resolve to a control, or that resolves to the repeat control itself, warns once in development mode, and the value is valid.',
   'Signal Forms: the original value is read with valueOf, so the error follows the original field as it changes.'
 ];
 
