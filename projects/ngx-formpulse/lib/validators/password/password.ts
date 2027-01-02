@@ -1,5 +1,5 @@
 import {warnOnceInDevelopment} from '../../core/development-warning';
-import {isBlankText, isEmptyValue} from '../../core/empty-value';
+import {isEmptyValue} from '../../core/empty-value';
 import type {FpError, FpErrorParameters} from '../../core/fp-error';
 import type {FpBaseOptions} from '../../core/fp-options';
 import {resolveMessage} from '../../core/message-resolver';
@@ -8,7 +8,8 @@ import {isString} from '../../utilities/core.utility';
 /**
  * Reason of an {@link FpPasswordError}: one failed rule. The error lists every failed rule in this order.
  *
- * - `format`: the value is not a string or has only whitespace; it is then the only reason.
+ * - `format`: the value is not a string, has only whitespace or invisible characters, or has a broken Unicode character
+ *   (a lone surrogate); it is then the only reason.
  * - `minLength`: fewer characters (Unicode code points) than `minLength`.
  * - `lowercase`, `uppercase`, `digit`, `symbol`: fewer characters of the class than its minimum count.
  * - `maxLength`: more characters than `maxLength`.
@@ -86,10 +87,15 @@ export type FpPasswordError = FpError<{reasons: readonly FpPasswordErrorReason[]
  * - `maxLength`: the most characters; `64` by default.
  * - `minLowercase`, `minUppercase`, `minDigits`, `minSymbols`: the fewest characters of each class; `0` by default.
  * - `allowWhitespace`: accept spaces and other whitespace; `true` by default.
- * - `allowUnicode`: accept characters outside printable ASCII; `true` by default.
- * - `maxRepeatedCharacters`: the most times a character may repeat in a row; not limited by default.
- * - `forbiddenPasswords`: passwords that are not accepted, compared with the whole value without letter case, for
- *   example `fpCommonPasswords` from `ngx-formpulse/common-passwords`.
+ * - `allowUnicode`: accept characters outside printable ASCII; `true` by default. Whitespace follows `allowWhitespace`
+ *   only.
+ * - `maxRepeatedCharacters`: the longest run of one character, a whole number of 1 or more (`3` accepts `aaa`); not
+ *   limited by default.
+ * - `forbiddenPasswords`: passwords that are not accepted, compared with the whole value without letter case
+ *   (`toLowerCase`), for example `fpCommonPasswords` from `ngx-formpulse/common-passwords`. The list is prepared once per
+ *   array; pass a new array to change it.
+ *
+ * Counts are whole numbers of 0 or more; an invalid count warns once in development and uses the default.
  *
  * @example
  * ```ts
@@ -121,23 +127,57 @@ const UNICODE_NORMALIZATION = 'NFC';
 const LOWERCASE_LETTER = /\p{Ll}/gu;
 const UPPERCASE_LETTER = /\p{Lu}/gu;
 const DIGIT = /\p{Nd}/gu;
-const SYMBOL = /[^\p{L}\p{M}\p{N}\s]/gu;
+const SYMBOL = /[^\p{L}\p{M}\p{N}\s\p{Cc}\p{Cf}\p{Cs}]/gu;
 const WHITESPACE = /\s/u;
-const NON_ASCII = /[^\u0020-\u007E]/u;
+const NON_ASCII = /[^\u0020-\u007E\s]/u;
+const INVISIBLE_ONLY = /^[\s\p{Cc}\p{Cf}]*$/u;
+const LONE_SURROGATE = /\p{Cs}/u;
 const NO_REQUIREMENT = 0;
+const SMALLEST_RUN = 1;
 const NO_FORBIDDEN_PASSWORDS: readonly string[] = [];
 
-const FORBIDDEN_PASSWORD_SETS = new WeakMap<readonly string[], ReadonlySet<string>>();
+interface PreparedPasswords {
+  readonly sourceLength: number;
+  readonly passwords: ReadonlySet<string>;
+}
+
+const PREPARED_PASSWORDS = new WeakMap<readonly string[], PreparedPasswords>();
+
+function isWholeNumber(count: number, smallest_count: number): boolean {
+  return Number.isInteger(count) && count >= smallest_count;
+}
+
+function readCount(option_name: string, requested_count: number | undefined, default_count: number): number {
+  if (requested_count === undefined) {
+    return default_count;
+  }
+  if (isWholeNumber(requested_count, NO_REQUIREMENT)) {
+    return requested_count;
+  }
+  warnOnceInDevelopment(`fpPassword received ${option_name} ${String(requested_count)}, but a count is a whole number of 0 or more, so it uses ${String(default_count)}.`);
+  return default_count;
+}
+
+function readMaxRepeatedCharacters(requested_count: number | undefined): number | null {
+  if (requested_count === undefined) {
+    return null;
+  }
+  if (isWholeNumber(requested_count, SMALLEST_RUN)) {
+    return requested_count;
+  }
+  warnOnceInDevelopment(`fpPassword received maxRepeatedCharacters ${String(requested_count)}, but it is a whole number of 1 or more, so repetition is not limited.`);
+  return null;
+}
 
 function readRequirements(validator_options: FpPasswordOptions): FpPasswordRequirements {
   const requirements = {
-    minLength: validator_options.minLength ?? DEFAULT_PASSWORD_MIN_LENGTH,
-    maxLength: validator_options.maxLength ?? DEFAULT_PASSWORD_MAX_LENGTH,
-    minLowercase: validator_options.minLowercase ?? NO_REQUIREMENT,
-    minUppercase: validator_options.minUppercase ?? NO_REQUIREMENT,
-    minDigits: validator_options.minDigits ?? NO_REQUIREMENT,
-    minSymbols: validator_options.minSymbols ?? NO_REQUIREMENT,
-    maxRepeatedCharacters: validator_options.maxRepeatedCharacters ?? null
+    minLength: readCount('minLength', validator_options.minLength, DEFAULT_PASSWORD_MIN_LENGTH),
+    maxLength: readCount('maxLength', validator_options.maxLength, DEFAULT_PASSWORD_MAX_LENGTH),
+    minLowercase: readCount('minLowercase', validator_options.minLowercase, NO_REQUIREMENT),
+    minUppercase: readCount('minUppercase', validator_options.minUppercase, NO_REQUIREMENT),
+    minDigits: readCount('minDigits', validator_options.minDigits, NO_REQUIREMENT),
+    minSymbols: readCount('minSymbols', validator_options.minSymbols, NO_REQUIREMENT),
+    maxRepeatedCharacters: readMaxRepeatedCharacters(validator_options.maxRepeatedCharacters)
   };
   if (requirements.minLength > requirements.maxLength) {
     warnOnceInDevelopment(`fpPassword received minLength ${String(requirements.minLength)} above maxLength ${String(requirements.maxLength)}, so no password is valid.`);
@@ -146,17 +186,21 @@ function readRequirements(validator_options: FpPasswordOptions): FpPasswordRequi
 }
 
 function readForbiddenPasswords(forbidden_passwords: readonly string[]): ReadonlySet<string> {
-  const cachedPasswords = FORBIDDEN_PASSWORD_SETS.get(forbidden_passwords);
-  if (cachedPasswords !== undefined) {
-    return cachedPasswords;
+  const preparedPasswords = PREPARED_PASSWORDS.get(forbidden_passwords);
+  if (preparedPasswords?.sourceLength === forbidden_passwords.length) {
+    return preparedPasswords.passwords;
   }
-  const normalizedPasswords = new Set(forbidden_passwords.map((password) => password.normalize(UNICODE_NORMALIZATION).toLowerCase()));
-  FORBIDDEN_PASSWORD_SETS.set(forbidden_passwords, normalizedPasswords);
-  return normalizedPasswords;
+  const passwords = new Set(forbidden_passwords.map((password) => password.normalize(UNICODE_NORMALIZATION).toLowerCase()));
+  PREPARED_PASSWORDS.set(forbidden_passwords, {sourceLength: forbidden_passwords.length, passwords});
+  return passwords;
 }
 
-function countMatches(password_text: string, character_pattern: RegExp): number {
-  return [...password_text.matchAll(character_pattern)].length;
+function hasEnough(password_text: string, character_pattern: RegExp, minimum_count: number): boolean {
+  return minimum_count === NO_REQUIREMENT || (password_text.match(character_pattern)?.length ?? 0) >= minimum_count;
+}
+
+function isReadablePassword(password_text: string): boolean {
+  return !INVISIBLE_ONLY.test(password_text) && !LONE_SURROGATE.test(password_text);
 }
 
 function findLongestRun(characters: readonly string[]): number {
@@ -177,10 +221,10 @@ function findPasswordFailures(password_text: string, requirements: FpPasswordReq
   const forbiddenPasswords = readForbiddenPasswords(validator_options.forbiddenPasswords ?? NO_FORBIDDEN_PASSWORDS);
   const ruleResults: readonly (readonly [FpPasswordErrorReason, boolean])[] = [
     ['minLength', characters.length < requirements.minLength],
-    ['lowercase', countMatches(normalizedText, LOWERCASE_LETTER) < requirements.minLowercase],
-    ['uppercase', countMatches(normalizedText, UPPERCASE_LETTER) < requirements.minUppercase],
-    ['digit', countMatches(normalizedText, DIGIT) < requirements.minDigits],
-    ['symbol', countMatches(normalizedText, SYMBOL) < requirements.minSymbols],
+    ['lowercase', !hasEnough(normalizedText, LOWERCASE_LETTER, requirements.minLowercase)],
+    ['uppercase', !hasEnough(normalizedText, UPPERCASE_LETTER, requirements.minUppercase)],
+    ['digit', !hasEnough(normalizedText, DIGIT, requirements.minDigits)],
+    ['symbol', !hasEnough(normalizedText, SYMBOL, requirements.minSymbols)],
     ['maxLength', characters.length > requirements.maxLength],
     ['whitespace', !(validator_options.allowWhitespace ?? true) && WHITESPACE.test(normalizedText)],
     ['unicode', !(validator_options.allowUnicode ?? true) && NON_ASCII.test(normalizedText)],
@@ -212,7 +256,7 @@ function formatEnglishMessage({reasons, requirements}: FpErrorParameters<FpPassw
     whitespace: 'Remove the spaces.',
     unicode: 'Use only Latin letters, digits and symbols.',
     repeated: `Do not repeat a character more than ${countText(requirements.maxRepeatedCharacters, 'time', 'times')} in a row.`,
-    common: 'This password is too common, choose another one.'
+    common: 'This password is too common. Choose another one.'
   };
   const needs = NEED_REASONS.filter((reason) => reasons.includes(reason)).map((reason) => needTexts[reason]);
   const needsSentences = needs.length === 0 ? [] : [`Use at least ${new Intl.ListFormat('en', {type: 'conjunction'}).format(needs)}.`];
@@ -224,9 +268,9 @@ export function checkPassword(control_value: unknown, validator_options: FpPassw
     return null;
   }
   const requirements = readRequirements(validator_options);
-  const reasons: readonly FpPasswordErrorReason[] = isBlankText(control_value) || !isString(control_value)
-    ? ['format']
-    : findPasswordFailures(control_value, requirements, validator_options);
+  const reasons: readonly FpPasswordErrorReason[] = isString(control_value) && isReadablePassword(control_value)
+    ? findPasswordFailures(control_value, requirements, validator_options)
+    : ['format'];
   if (reasons.length === 0) {
     return null;
   }

@@ -56,14 +56,14 @@ export const fpLocalePl = {
       };
       const sentenceTexts = {
         format: 'Wpisz hasło.',
-        maxLength: `Użyj najwyżej ${count(requirements.maxLength, 'znak', 'znaki', 'znaków')}.`,
+        maxLength: `Hasło może zawierać najwyżej ${count(requirements.maxLength, 'znak', 'znaki', 'znaków')}.`,
         whitespace: 'Usuń spacje.',
         unicode: 'Używaj tylko liter łacińskich, cyfr i znaków specjalnych.',
         repeated: `Nie powtarzaj znaku więcej niż ${count(requirements.maxRepeatedCharacters, 'raz', 'razy', 'razy')} z rzędu.`,
         common: 'To hasło jest zbyt popularne, wybierz inne.'
       };
       const needs = (['minLength', 'lowercase', 'uppercase', 'digit', 'symbol'] as const).filter((reason) => reasons.includes(reason)).map((reason) => needTexts[reason]);
-      const needsSentences = needs.length === 0 ? [] : [`Użyj co najmniej ${new Intl.ListFormat('pl', {type: 'conjunction'}).format(needs)}.`];
+      const needsSentences = needs.length === 0 ? [] : [`Hasło musi zawierać co najmniej ${new Intl.ListFormat('pl', {type: 'conjunction'}).format(needs)}.`];
       return [...needsSentences, ...(['format', 'maxLength', 'whitespace', 'unicode', 'repeated', 'common'] as const).filter((reason) => reasons.includes(reason)).map((reason) => sentenceTexts[reason])].join(' ');
     },
     fpPostCode: ({examples: [example]}) => (example === undefined

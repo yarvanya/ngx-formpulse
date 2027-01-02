@@ -33,7 +33,7 @@ export const PASSWORD_ERROR_EXAMPLE = [
   '{',
   '  reasons: [\'minLength\', \'digit\', \'common\'],',
   '  requirements: {minLength: 8, maxLength: 64, minLowercase: 0, minUppercase: 0, minDigits: 1, minSymbols: 0, maxRepeatedCharacters: null},',
-  '  message: \'Use at least 8 characters and 1 digit. This password is too common, choose another one.\'',
+  '  message: \'Use at least 8 characters and 1 digit. This password is too common. Choose another one.\'',
   '}'
 ].join('\n');
 
@@ -63,10 +63,10 @@ export const PASSWORD_OPTION_ROWS: readonly ApiRow[] = [
   {name: 'minLowercase', type: 'number', required: 'No', defaultValue: '0', description: 'The fewest lowercase letters of any script.'},
   {name: 'minUppercase', type: 'number', required: 'No', defaultValue: '0', description: 'The fewest uppercase letters of any script.'},
   {name: 'minDigits', type: 'number', required: 'No', defaultValue: '0', description: 'The fewest digits.'},
-  {name: 'minSymbols', type: 'number', required: 'No', defaultValue: '0', description: 'The fewest symbols: characters that are not letters, digits or whitespace.'},
+  {name: 'minSymbols', type: 'number', required: 'No', defaultValue: '0', description: 'The fewest symbols: characters that are not letters, digits, whitespace or invisible characters.'},
   {name: 'allowWhitespace', type: 'boolean', required: 'No', defaultValue: 'true', description: 'Accept spaces and other whitespace, as passphrases need.'},
   {name: 'allowUnicode', type: 'boolean', required: 'No', defaultValue: 'true', description: 'Accept characters outside printable ASCII, such as Cyrillic letters and emoji.'},
-  {name: 'maxRepeatedCharacters', type: 'number', required: 'No', defaultValue: 'not limited', description: 'The most times a character may repeat in a row.'},
+  {name: 'maxRepeatedCharacters', type: 'number', required: 'No', defaultValue: 'not limited', description: 'The longest run of one character, a whole number of 1 or more (3 accepts aaa).'},
   {name: 'forbiddenPasswords', type: 'readonly string[]', required: 'No', defaultValue: '[]', description: 'Passwords that are not accepted, compared with the whole value without letter case, for example fpCommonPasswords.'},
   {name: 'locale', type: 'FpLocale', required: 'No', defaultValue: 'global locale', description: 'Message language for this validator only.'},
   {name: 'message', type: 'FpMessage<FpPasswordError>', required: 'No', defaultValue: 'built-in', description: 'Custom message: text or a function of the error, for example of its reasons.'}
@@ -110,13 +110,13 @@ export const PASSWORD_IMPORT_ROWS: readonly ApiRow[] = [
 ];
 
 export const PASSWORD_RULES = [
-  'Empty values (\'\', null, undefined) are valid; use fpRequired for a required field. A value of whitespace only and a value that is not text are invalid with the single reason format.',
+  'Empty values (\'\', null, undefined) are valid; use fpRequired for a required field. A value of only whitespace or invisible characters, a value with a broken Unicode character (a lone surrogate) and a value that is not text are invalid with the single reason format.',
   'The value is checked exactly as entered and never trimmed or modified: spaces are part of a password.',
-  'Length counts Unicode code points after NFC normalization: 8 to 64 characters by default.',
+  'Length counts Unicode code points after NFC normalization: 8 to 64 characters by default. Counts are whole numbers; an invalid count warns in development and uses the default.',
   'Character classes are off by default; minLowercase, minUppercase, minDigits and minSymbols require counts. Letters of any script count.',
-  'allowWhitespace: false forbids spaces and other whitespace; allowUnicode: false allows only printable ASCII.',
+  'allowWhitespace: false forbids spaces and other whitespace; allowUnicode: false allows only printable ASCII, while whitespace follows allowWhitespace only.',
   'maxRepeatedCharacters limits how many times a character may repeat in a row.',
-  'forbiddenPasswords rejects the whole password, compared without letter case; fpCommonPasswords holds 999 common passwords.',
+  'forbiddenPasswords rejects the whole password, compared without letter case (toLowerCase); pass a new array to change the list. fpCommonPasswords holds 999 common passwords.',
   'Every rule is checked and the error lists every failed rule, so a checklist can show them all at once.',
   'Format and policy only: no breach lookup over the network, no strength score.'
 ];

@@ -56,7 +56,7 @@ export const fpLocalePt = {
         maxLength: `Utilize no máximo ${count(requirements.maxLength, 'carácter', 'caracteres')}.`,
         whitespace: 'Remova os espaços.',
         unicode: 'Utilize apenas letras latinas, dígitos e símbolos.',
-        repeated: `Não repita um carácter mais de ${count(requirements.maxRepeatedCharacters, 'vez', 'vezes')} seguidas.`,
+        repeated: `Não repita um carácter mais de ${count(requirements.maxRepeatedCharacters, 'vez seguida', 'vezes seguidas')}.`,
         common: 'Esta palavra-passe é demasiado comum, escolha outra.'
       };
       const needs = (['minLength', 'lowercase', 'uppercase', 'digit', 'symbol'] as const).filter((reason) => reasons.includes(reason)).map((reason) => needTexts[reason]);

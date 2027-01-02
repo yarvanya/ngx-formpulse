@@ -147,11 +147,11 @@ form(model, (path) => {
 ```
 
 - Error `errors.fpPassword`: `{reasons, requirements, message}`; `reasons` lists every failed rule (`minLength`, `lowercase`, `uppercase`, `digit`, `symbol`, `maxLength`, `whitespace`, `unicode`, `repeated`, `common`, or `format` alone), `requirements` holds the resolved numbers for a checklist, and `message` joins what is missing, e.g. "Use at least 8 characters and 1 digit.".
-- Length counts Unicode code points (an emoji is one character): `minLength` 8 and `maxLength` 64 by default.
+- Length counts Unicode code points (a simple emoji is one character; a flag or a family emoji is several): `minLength` 8 and `maxLength` 64 by default.
 - Character classes are off by default; `minLowercase`, `minUppercase`, `minDigits` and `minSymbols` require counts. Letters of any script count.
-- `allowWhitespace: false` forbids spaces, `allowUnicode: false` allows only printable ASCII, `maxRepeatedCharacters` limits repeats in a row.
-- `forbiddenPasswords` rejects the whole password, compared without letter case. `ngx-formpulse/common-passwords` exports `fpCommonPasswords`: the 999 most common passwords from SecLists (MIT), bundled only when imported.
-- Empty values are valid; a value of whitespace only is invalid. The value is never trimmed or modified.
+- `allowWhitespace: false` forbids spaces and other whitespace, `allowUnicode: false` allows only printable ASCII (whitespace follows `allowWhitespace` only), `maxRepeatedCharacters` limits repeats in a row.
+- `forbiddenPasswords` rejects the whole password, compared without letter case (`toLowerCase`, so `STRASSE` does not match `straße`); pass a new array to change the list. `ngx-formpulse/common-passwords` exports `fpCommonPasswords`: the 999 most common passwords from SecLists (MIT), bundled only when imported.
+- Empty values are valid; a value of only whitespace or invisible characters, or with a broken Unicode character, is invalid (`format`). Counts are whole numbers of 0 or more (`maxRepeatedCharacters` 1 or more); an invalid count warns in development and uses the default. The value is never trimmed or modified.
 - Checks the policy, not breach databases over the network; no strength score.
 
 ### fpPostCode

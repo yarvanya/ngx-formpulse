@@ -73,12 +73,12 @@ describe('fpLocalePl', () => {
 
   it('translates fpPassword needs with plural forms', () => {
     const requirements = {minLength: 12, maxLength: 64, minLowercase: 1, minUppercase: 2, minDigits: 5, minSymbols: 1, maxRepeatedCharacters: null};
-    expect(fpLocalePl.messages.fpPassword({reasons: ['minLength', 'lowercase', 'uppercase', 'digit', 'symbol'], requirements})).toBe('Użyj co najmniej 12 znaków, 1 małą literę, 2 wielkie litery, 5 cyfr i 1 znak specjalny.');
+    expect(fpLocalePl.messages.fpPassword({reasons: ['minLength', 'lowercase', 'uppercase', 'digit', 'symbol'], requirements})).toBe('Hasło musi zawierać co najmniej 12 znaków, 1 małą literę, 2 wielkie litery, 5 cyfr i 1 znak specjalny.');
   });
 
   it('translates every other fpPassword reason', () => {
     const requirements = {minLength: 8, maxLength: 64, minLowercase: 0, minUppercase: 0, minDigits: 0, minSymbols: 0, maxRepeatedCharacters: 3};
-    expect(fpLocalePl.messages.fpPassword({reasons: ['maxLength', 'whitespace', 'unicode', 'repeated', 'common'], requirements})).toBe('Użyj najwyżej 64 znaki. Usuń spacje. Używaj tylko liter łacińskich, cyfr i znaków specjalnych. Nie powtarzaj znaku więcej niż 3 razy z rzędu. To hasło jest zbyt popularne, wybierz inne.');
+    expect(fpLocalePl.messages.fpPassword({reasons: ['maxLength', 'whitespace', 'unicode', 'repeated', 'common'], requirements})).toBe('Hasło może zawierać najwyżej 64 znaki. Usuń spacje. Używaj tylko liter łacińskich, cyfr i znaków specjalnych. Nie powtarzaj znaku więcej niż 3 razy z rzędu. To hasło jest zbyt popularne, wybierz inne.');
     expect(fpLocalePl.messages.fpPassword({reasons: ['format'], requirements})).toBe('Wpisz hasło.');
   });
 });

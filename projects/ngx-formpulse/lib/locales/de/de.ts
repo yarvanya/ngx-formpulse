@@ -57,7 +57,7 @@ export const fpLocaleDe = {
         whitespace: 'Entfernen Sie die Leerzeichen.',
         unicode: 'Verwenden Sie nur lateinische Buchstaben, Ziffern und Sonderzeichen.',
         repeated: `Wiederholen Sie ein Zeichen nicht mehr als ${count(requirements.maxRepeatedCharacters, 'Mal', 'Mal')} hintereinander.`,
-        common: 'Dieses Passwort ist zu verbreitet, wählen Sie ein anderes.'
+        common: 'Dieses Passwort wird zu häufig verwendet, wählen Sie ein anderes.'
       };
       const needs = (['minLength', 'lowercase', 'uppercase', 'digit', 'symbol'] as const).filter((reason) => reasons.includes(reason)).map((reason) => needTexts[reason]);
       const needsSentences = needs.length === 0 ? [] : [`Verwenden Sie mindestens ${new Intl.ListFormat('de', {type: 'conjunction'}).format(needs)}.`];

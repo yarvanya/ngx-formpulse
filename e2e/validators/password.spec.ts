@@ -109,7 +109,7 @@ test.describe('fpPassword page', () => {
       await typeInBothFields(page, 'password');
       await expectBothErrors(page, '');
       await page.getByRole('switch', {name: 'Reject common passwords'}).click();
-      await expectBothErrors(page, 'This password is too common, choose another one.');
+      await expectBothErrors(page, 'This password is too common. Choose another one.');
       await expect(page.getByRole('list', {name: REACTIVE_CHECKLIST})).toContainText('Not a common password: not met');
       await expect(page.getByRole('figure').filter({hasText: 'Signal Forms'})).toContainText('fpPassword(path.password, {forbiddenPasswords: fpCommonPasswords})');
     });

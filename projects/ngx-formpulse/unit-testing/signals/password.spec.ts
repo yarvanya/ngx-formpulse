@@ -60,7 +60,7 @@ describe('fpPassword (Signal Forms)', () => {
     const expectedError = {
       reasons: ['minLength', 'uppercase', 'common'],
       requirements: {minLength: 8, maxLength: 64, minLowercase: 0, minUppercase: 1, minDigits: 0, minSymbols: 0, maxRepeatedCharacters: null},
-      message: 'Use at least 8 characters and 1 uppercase letter. This password is too common, choose another one.'
+      message: 'Use at least 8 characters and 1 uppercase letter. This password is too common. Choose another one.'
     };
     expect(reactiveError).toEqual(expectedError);
     expect(validationError).toMatchObject({kind: 'fpPassword', ...expectedError});

@@ -65,14 +65,14 @@ describe('checkPassword', () => {
     {value: 'пароль12', options: {allowUnicode: false}, message: 'Use only Latin letters, digits and symbols.'},
     {value: 'aaaabcde', options: {maxRepeatedCharacters: MAX_REPEATS}, message: 'Do not repeat a character more than 3 times in a row.'},
     {value: 'aabcdefg', options: {maxRepeatedCharacters: 1}, message: 'Do not repeat a character more than 1 time in a row.'},
-    {value: 'password', options: {forbiddenPasswords: ['password']}, message: 'This password is too common, choose another one.'}
+    {value: 'password', options: {forbiddenPasswords: ['password']}, message: 'This password is too common. Choose another one.'}
   ])('reports the English message "$message"', ({value, options, message}) => {
     expect(checkPassword(value, options)?.message).toBe(message);
   });
 
   it('puts the needs first, then one sentence per other reason', () => {
     const options = {minDigits: 1, allowWhitespace: false, forbiddenPasswords: ['abc def']};
-    expect(checkPassword('abc def', options)?.message).toBe('Use at least 8 characters and 1 digit. Remove the spaces. This password is too common, choose another one.');
+    expect(checkPassword('abc def', options)?.message).toBe('Use at least 8 characters and 1 digit. Remove the spaces. This password is too common. Choose another one.');
   });
 
   it('warns once when the minimum length is above the maximum length', () => {
@@ -81,13 +81,24 @@ describe('checkPassword', () => {
     expect(console.warn).toHaveBeenCalledExactlyOnceWith('[FormPulse] fpPassword received minLength 10 above maxLength 5, so no password is valid.');
   });
 
-  it('reuses the prepared list for the same forbidden passwords', () => {
+  it('reads a forbidden list again when passwords are added to the same array', () => {
     const forbiddenPasswords = ['Password1'];
-    const normalizeSpy = vi.spyOn(String.prototype, 'normalize');
-    checkPassword('password1', {forbiddenPasswords});
-    const firstCallCount = normalizeSpy.mock.calls.length;
-    checkPassword('password1', {forbiddenPasswords});
-    expect(normalizeSpy.mock.calls.length - firstCallCount).toBeLessThan(firstCallCount);
+    expect(checkPassword('password1', {forbiddenPasswords})?.reasons).toEqual(['common']);
+    expect(checkPassword('letmein123', {forbiddenPasswords})).toBeNull();
+    forbiddenPasswords.push('LetMeIn123');
+    expect(checkPassword('letmein123', {forbiddenPasswords})?.reasons).toEqual(['common']);
+    expect(checkPassword('password1', {forbiddenPasswords})?.reasons).toEqual(['common']);
+  });
+
+  it.each([
+    {name: 'minLength', options: {minLength: Number.NaN}, value: 'abc', reasons: ['minLength'], warning: 'minLength NaN, but a count is a whole number of 0 or more, so it uses 8.'},
+    {name: 'maxLength', options: {maxLength: -1}, value: 'abcdefgh', reasons: [], warning: 'maxLength -1, but a count is a whole number of 0 or more, so it uses 64.'},
+    {name: 'minDigits', options: {minDigits: 1.5}, value: 'abcdefgh', reasons: [], warning: 'minDigits 1.5, but a count is a whole number of 0 or more, so it uses 0.'},
+    {name: 'maxRepeatedCharacters', options: {maxRepeatedCharacters: 0}, value: 'aabcdefg', reasons: [], warning: 'maxRepeatedCharacters 0, but it is a whole number of 1 or more, so repetition is not limited.'}
+  ])('warns once about an invalid $name and uses the default', ({options, value, reasons, warning}) => {
+    expect(checkPassword(value, options)?.reasons ?? []).toEqual(reasons);
+    expect(checkPassword(value, options)?.requirements.maxRepeatedCharacters ?? null).toBeNull();
+    expect(console.warn).toHaveBeenCalledExactlyOnceWith(`[FormPulse] fpPassword received ${warning}`);
   });
 
   it('never trims the value', () => {

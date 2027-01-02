@@ -32,7 +32,7 @@ export function buildChecklistItems(validator_options: FpPasswordOptions, failed
   ];
   return rules
     .filter(([, , is_active]) => is_active)
-    .map(([reason, label]) => ({reason, label, isMet: !failed_reasons.includes(reason)}));
+    .map(([reason, label]) => ({reason, label, isMet: !failed_reasons.includes('format') && !failed_reasons.includes(reason)}));
 }
 
 @Component({

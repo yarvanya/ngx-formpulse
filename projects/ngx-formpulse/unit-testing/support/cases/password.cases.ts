@@ -16,6 +16,7 @@ const SHORT_MAX_LENGTH = 6;
 const CLASS_COUNT = 2;
 const MAX_REPEATS = 3;
 const LONG_PASSWORD_MIN_LENGTH = 10;
+const DEFAULT_MIN_LENGTH = 8;
 const DEFAULTS: PasswordCaseOptions = {};
 const EVERY_CLASS: PasswordCaseOptions = {minLowercase: 1, minUppercase: 1, minDigits: 1, minSymbols: 1};
 const NO_WHITESPACE: PasswordCaseOptions = {allowWhitespace: false};
@@ -72,5 +73,12 @@ export const PASSWORD_CASES: readonly PasswordCase[] = [
   {description: 'a password containing a forbidden one', value: 'password!', options: FORBIDDEN, reasons: []},
   {description: 'a forbidden password with a surrounding space', value: ' password', options: FORBIDDEN, reasons: []},
   {description: 'a short forbidden password', value: 'qwerty', options: {forbiddenPasswords: ['qwerty']}, reasons: ['minLength', 'common']},
+  {description: 'zero-width spaces only', value: '\u200B'.repeat(DEFAULT_MIN_LENGTH), options: DEFAULTS, reasons: ['format']},
+  {description: 'control characters only', value: '\u0001'.repeat(DEFAULT_MIN_LENGTH), options: DEFAULTS, reasons: ['format']},
+  {description: 'a lone surrogate', value: 'abcdefg\uD800', options: DEFAULTS, reasons: ['format']},
+  {description: 'a zero-width space is not a symbol', value: 'abcdefg\u200B', options: {minSymbols: 1}, reasons: ['symbol']},
+  {description: 'a tab when only ASCII is allowed and whitespace is allowed', value: 'abc\tdefgh', options: ASCII_ONLY, reasons: []},
+  {description: 'a no-break space when whitespace is forbidden and only ASCII is allowed', value: 'abc\u00A0defgh', options: {allowUnicode: false, allowWhitespace: false}, reasons: ['whitespace']},
+  {description: 'a sharp s is not matched by its capital spelling', value: 'STRASSE1', options: {forbiddenPasswords: ['straße1']}, reasons: []},
   {description: 'a long password with every rule failing but length', value: 'aaaa ПП', options: {minLength: 1, ...EVERY_CLASS, allowWhitespace: false, allowUnicode: false, maxRepeatedCharacters: MAX_REPEATS, forbiddenPasswords: ['aaaa пп']}, reasons: ['digit', 'symbol', 'whitespace', 'unicode', 'repeated', 'common']}
 ];
