@@ -68,14 +68,18 @@ export const CARD_NUMBER_VALIDATOR_KEY = 'fpCardNumber';
 
 const SEPARATORS = /[ -]/g;
 const DIGITS_ONLY = /^\d+$/;
+const DIGIT_GROUPS = /^\d+(?:[ -]+\d+)*$/;
 const DIGIT_ZERO_CODE = 48;
 const DOUBLING_FACTOR = 2;
 const HIGHEST_DIGIT = 9;
 const CHECK_MODULUS = 10;
 
 function readDigits(text_value: string, is_strict: boolean): string | null {
-  const digits = is_strict ? text_value : text_value.trim().replace(SEPARATORS, '');
-  return DIGITS_ONLY.test(digits) ? digits : null;
+  if (is_strict) {
+    return DIGITS_ONLY.test(text_value) ? text_value : null;
+  }
+  const trimmedText = text_value.trim();
+  return DIGIT_GROUPS.test(trimmedText) ? trimmedText.replace(SEPARATORS, '') : null;
 }
 
 function matchPrefix(digits: string, prefix: CardPrefix): Omit<BrandMatch, 'rule'> | null {
@@ -203,8 +207,10 @@ function formatEnglishMessage(error_parameters: FpErrorParameters<FpCardNumberEr
 
 /**
  * Detects the brand of a full or partial card number, e.g. to show a brand icon while the user types. Surrounding
- * whitespace, spaces and hyphens are ignored. Returns `null` for an empty value, a value with other characters, or
- * digits that several brands can still start with (e.g. `5`) or no known brand uses.
+ * whitespace is ignored, and so are spaces and hyphens between digits. Returns `null` for `null`, `undefined`, an empty
+ * value, a value with other characters or misplaced separators, or digits that several brands can still start with
+ * (e.g. `5`) or no known brand uses. When two brands claim the same prefix equally, the one with the narrower range
+ * wins, so Verve numbers (`506099`–`506198`) are Verve rather than Maestro, unlike the credit-card-type data source.
  *
  * @param card_number - Card number, full or partial.
  * @returns The detected brand, or `null`.
@@ -217,7 +223,10 @@ function formatEnglishMessage(error_parameters: FpErrorParameters<FpCardNumberEr
  *
  * @see https://github.com/yarvanya/ngx-formpulse#fpcardnumber
  */
-export function fpDetectCardBrand(card_number: string): FpCardBrand | null {
+export function fpDetectCardBrand(card_number: string | null | undefined): FpCardBrand | null {
+  if (!isString(card_number)) {
+    return null;
+  }
   const digits = readDigits(card_number, false);
   return digits === null ? null : findBrandRule(digits)?.brand ?? null;
 }

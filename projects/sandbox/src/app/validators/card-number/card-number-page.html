@@ -82,7 +82,7 @@
           </mat-card-header>
           <mat-card-content>
             <fp-reactive-live-field label="Card number (Reactive Forms)" [control]="reactiveControl" />
-            <p class="detected-brand" aria-live="polite">Detected brand (Reactive Forms): <strong>{{ reactiveBrand() }}</strong></p>
+            <p class="detected-brand" aria-live="polite" aria-atomic="true">Detected brand (Reactive Forms): <strong>{{ reactiveBrand() }}</strong></p>
             <fp-code-example title="Reactive Forms" [code]="reactiveCode()" />
           </mat-card-content>
         </mat-card>
@@ -93,7 +93,7 @@
           </mat-card-header>
           <mat-card-content>
             <fp-signal-live-field label="Card number (Signal Forms)" [field]="signalForm.cardNumber" />
-            <p class="detected-brand" aria-live="polite">Detected brand (Signal Forms): <strong>{{ signalBrand() }}</strong></p>
+            <p class="detected-brand" aria-live="polite" aria-atomic="true">Detected brand (Signal Forms): <strong>{{ signalBrand() }}</strong></p>
             <fp-code-example title="Signal Forms" [code]="signalCode()" />
           </mat-card-content>
         </mat-card>

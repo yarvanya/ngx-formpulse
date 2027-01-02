@@ -109,6 +109,7 @@ describe('fpDetectCardBrand', () => {
     expect(fpDetectCardBrand('6011')).toBe('discover');
     expect(fpDetectCardBrand('18')).toBe('jcb');
     expect(fpDetectCardBrand('5060990000000008')).toBe('verve');
+    expect(fpDetectCardBrand('650923')).toBe('troy');
   });
 
   it('returns null while several brands are possible or none is known', () => {
@@ -124,5 +125,12 @@ describe('fpDetectCardBrand', () => {
     expect(fpDetectCardBrand('')).toBeNull();
     expect(fpDetectCardBrand('   ')).toBeNull();
     expect(fpDetectCardBrand('4111a')).toBeNull();
+  });
+
+  it('returns null for null, undefined and misplaced separators', () => {
+    expect(fpDetectCardBrand(null)).toBeNull();
+    expect(fpDetectCardBrand(undefined)).toBeNull();
+    expect(fpDetectCardBrand('-41')).toBeNull();
+    expect(fpDetectCardBrand('41--')).toBeNull();
   });
 });
